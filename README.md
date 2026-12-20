@@ -1,4 +1,4 @@
-# ToolJaldi — 77 Free Online Tools, Done Fast ⚡
+# ToolJaldi — 103 Free Online Tools, Done Fast ⚡
 
 **Free tools, done jaldi.**
 
@@ -9,7 +9,7 @@ ToolJaldi is a free, in-browser tools website by [Amir Qureshi](https://github.c
 - 🌐 Live site: https://aamirqureshiji.github.io/tooljaldi/
 - 📸 Instagram: [@dubai_best_content](https://www.instagram.com/dubai_best_content/)
 
-## What's inside (77 tools)
+## What's inside (103 tools)
 
 - **PDF tools** — live PDF editor (add text, whiteout, draw, highlight, image, signature), compress, crop, redact, repair, unlock, scan to PDF, OCR, compare, fill forms, smart summary, JPG/PNG to PDF, merge, split, rotate, organize, page numbers & watermark, PDF to JPG/Word/Excel/PowerPoint/Markdown/text, Word/Excel/HTML to PDF
 - **Business tools** — invoice generator, quotation generator, resume/CV builder, signature maker
@@ -17,6 +17,11 @@ ToolJaldi is a free, in-browser tools website by [Amir Qureshi](https://github.c
 - **Excel finance templates** — monthly budget, expense tracker, invoice tracker, UAE VAT tracker, rent cheque planner, loan EMI schedule, cash book, salary & savings planner
 - **Everyday utilities** — QR code generator, image compressor, password generator, word counter, case converter, unit & color converters, JSON formatter, encoders, UUID generator, age/date calculator, markdown editor, text diff checker, pomodoro timer, text to speech
 - **Fun & viral tools** — fancy text, meme generator, spin the wheel, love calculator, Instagram caption & reel hook generators, DP maker, emoji translator, birthday wish generator, truth or dare, random name picker
+- **Image tools** — photo cropper, batch converter (JPG/PNG/WEBP/BMP), passport photo maker, text on photo, blur/pixelate, collage, filters, background colour changer
+- **UAE & India calculators** — UAE salary, notice period, visa expiry reminder, AED↔INR, GST, SIP, income tax, PPF
+- **Shop tools** — WhatsApp link + QR generator, UPI QR, barcode generator, price tag maker, offer poster maker, visiting card maker
+- **Audio & video** — voice recorder, audio cutter, video thumbnail extractor, GIF maker
+- Plus share buttons with per-tool deep links, Hindi/Urdu (Hinglish) UI toggle, favourites and recently-used tools
 
 ## Run it yourself
 

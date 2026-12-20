@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f169'/%3E%3Cpath d='M36 6 16 36h13l-5 22L46 26H32z' fill='%23101820'/%3E%3Ccircle cx='47' cy='47' r='13' fill='%23ff6b4a' stroke='%23101820' stroke-width='3'/%3E%3C/svg%3E" />
-<title>ToolJaldi — 77 Free Online Tools, Done Fast</title>
-<meta name="description" content="ToolJaldi: 77 free online tools — live PDF editor, compress, convert, OCR, redact, crop, sign and unlock PDF tools, 8 downloadable Excel finance templates, invoice &amp; quotation generators, resume builder, UAE gratuity calculator, QR generator, EMI, BMI and VAT calculators. No sign-up, everything runs in your browser." />
+<title>ToolJaldi — 103 Free Online Tools, Done Fast</title>
+<link rel="canonical" href="https://aamirqureshiji.github.io/tooljaldi/" />
+<meta property="og:url" content="https://aamirqureshiji.github.io/tooljaldi/" />
+<meta name="description" content="ToolJaldi: 103 free online tools — live PDF editor, photo crop, passport photo maker, background changer, UAE &amp; India calculators (salary, GST, SIP, income tax, PPF), WhatsApp &amp; UPI QR, barcode, price tags, posters, visiting cards, voice recorder, GIF maker, Excel templates, invoice &amp; resume builders. No sign-up, everything runs in your browser." />
 <meta property="og:title" content="ToolJaldi — Free tools, done jaldi" />
-<meta property="og:description" content="77 free tools that run entirely in your browser — a live PDF editor, full PDF toolkit, Excel finance templates, viral fun tools, calculators and business tools. No sign-up, no uploads, no fuss." />
+<meta property="og:description" content="103 free tools that run entirely in your browser — live PDF editor, photo tools, UAE &amp; India calculators, WhatsApp &amp; shop tools, audio/video tools, Excel templates and viral fun tools. No sign-up, no uploads, no fuss." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#c8f169" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1116" />
@@ -567,6 +569,28 @@
   .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
   @media(max-width:760px){.compare-grid{grid-template-columns:1fr}}
   .compare-col h3{margin:0 0 10px;font-size:16px;font-weight:900;word-break:break-all}
+
+  /* ---------- Expansion: stages, favourites, share, install ---------- */
+  .stage-canvas{width:100%;height:auto;border:2px solid var(--line);border-radius:16px;background:var(--panel2);touch-action:none;cursor:crosshair;display:block}
+  .card-wrap{position:relative;display:flex}
+  .card-wrap .card{flex:1}
+  .card h3{padding-right:36px}
+  .fav-star{position:absolute;top:13px;right:13px;width:40px;height:40px;min-height:40px;border-radius:50%;border:1.5px solid var(--soft-line);background:var(--panel);color:var(--muted);display:grid;place-items:center;padding:0;z-index:2}
+  .fav-star:hover{border-color:var(--yellow);color:#b8860b}
+  .fav-star.on{color:#b8860b;border-color:var(--yellow);background:color-mix(in srgb,var(--yellow) 22%,var(--panel))}
+  .home-actions{display:flex;gap:9px;flex-wrap:wrap;margin-left:auto}
+  .home-actions .chip{min-height:42px}
+  .tool-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+  .tool-actions .btn{min-height:44px;padding:9px 17px;font-size:14.5px}
+  .section-head{font-size:21px;font-weight:900;letter-spacing:-.02em;margin:30px 0 4px}
+  .fav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:14px 0 4px}
+  @media(max-width:960px){.fav-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.fav-grid{grid-template-columns:1fr}}
+  .install-panel{display:none;background:var(--panel);border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:22px 24px;margin:26px 0 4px}
+  .install-panel h3{margin:0 0 10px;font-size:19px;font-weight:900}
+  .install-panel p{margin:0 0 10px;color:var(--muted);font-weight:550;line-height:1.55}
+  .install-panel ol{margin:0 0 14px;padding-left:22px;line-height:1.65;font-weight:550}
+  @media(max-width:640px){.brandbar .home-actions{margin-left:0}}
 </style>
 </head>
 <body>
@@ -576,11 +600,11 @@
   <header class="hero wrap">
     <div class="brandbar">
       <a class="brand" href="#" aria-label="ToolJaldi — home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M26 4 10.5 26.5h9.8L16 44 35.5 19.5h-9.8L29 4z" fill="#101820" stroke="#101820" stroke-width="2" stroke-linejoin="round"/><circle cx="36" cy="36" r="10.5" fill="#ff6b4a" stroke="#101820" stroke-width="2.2"/><g transform="translate(29.6 29.6) scale(0.54)" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></svg></span><span><span class="wordmark">Tool<span class="jaldi">Jaldi</span></span><span class="tagline">Free tools, done jaldi.</span></span></a>
-      <span class="pill brand-note">“Jaldi” means <em>fast</em></span>
+      <span class="home-actions"><button class="chip" id="langBtn" aria-pressed="false">हिंदी / Hinglish</button><button class="chip" id="homeShareBtn">↗ Share</button><button class="chip" id="installBtn">📲 Install app</button></span>
     </div>
     <div class="hero-top">
-      <span class="pill"><span class="dot"></span> 77 tools, ready now</span>
-      <span class="pill lime">✏️ New: live PDF editor + full PDF toolkit</span>
+      <span class="pill"><span class="dot"></span> <span class="tj-count">103</span> tools, ready now</span>
+      <span class="pill lime">🆕 26 new: photo, UAE/India, shop &amp; media tools</span>
       <span class="pill lime">📊 8 new Excel finance templates</span>
       <span class="pill lime">No sign-up</span>
       <span class="pill">Runs in your browser</span>
@@ -593,7 +617,7 @@
       <kbd>/</kbd>
     </div>
     <div class="stats">
-      <div class="stat"><b>77</b><span>Free tools</span></div>
+      <div class="stat"><b class="tj-count">103</b><span>Free tools</span></div>
       <div class="stat"><b>0</b><span>Sign-ups</span></div>
       <div class="stat"><b>0</b><span>Files uploaded</span></div>
       <div class="stat"><b>100%</b><span>On your device</span></div>
@@ -603,6 +627,9 @@
   <div class="ticker" aria-hidden="true"><span class="ticker-track" id="tickerTrack"></span></div>
 
   <main class="wrap">
+    <section id="installPanel" class="install-panel" aria-label="Install ToolJaldi"><h3>📲 Add ToolJaldi to your home screen</h3><p>ToolJaldi opens like an app from your home screen — full screen, one tap away. (This single-file site cannot ship a true installable PWA package, so use your browser's Add to Home Screen — it works the same for daily use.)</p><p><strong>Android (Chrome):</strong></p><ol><li>Tap the ⋮ menu (top right)</li><li>Tap “Add to Home screen” / “Install app”</li><li>Tap “Add” — ToolJaldi icon appears on your home screen</li></ol><p><strong>iPhone (Safari):</strong></p><ol><li>Tap the Share button (square with arrow)</li><li>Scroll and tap “Add to Home Screen”</li><li>Tap “Add” — done</li></ol></section>
+    <section id="favSection" style="display:none"><h2 class="section-head" id="favHead">⭐ Your favourites</h2><div class="fav-grid" id="favGrid"></div></section>
+    <section id="recentSection" style="display:none"><h2 class="section-head" id="recentHead">🕘 Recently used</h2><div class="fav-grid" id="recentGrid"></div></section>
     <div class="filters" id="filters" role="group" aria-label="Filter tools by category">
       <button class="chip" data-cat="all" aria-pressed="true">All tools</button>
       <button class="chip" data-cat="image" aria-pressed="false">Image &amp; QR</button>
@@ -614,6 +641,7 @@
       <button class="chip" data-cat="security" aria-pressed="false">Security</button>
       <button class="chip" data-cat="excel" aria-pressed="false">📊 Excel Templates</button>
       <button class="chip" data-cat="fun" aria-pressed="false">🔥 Fun &amp; Viral</button>
+      <button class="chip" data-cat="media" aria-pressed="false">🎵 Audio &amp; Video</button>
       <span class="count-note" id="countNote"></span>
     </div>
 
@@ -630,7 +658,7 @@
   <footer>
     <div class="wrap foot">
       <span class="foot-brand"><span class="logo-mark xs" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M26 4 10.5 26.5h9.8L16 44 35.5 19.5h-9.8L29 4z" fill="#101820" stroke="#101820" stroke-width="2" stroke-linejoin="round"/><circle cx="36" cy="36" r="10.5" fill="#ff6b4a" stroke="#101820" stroke-width="2.2"/><g transform="translate(29.6 29.6) scale(0.54)" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></svg></span><span><b>ToolJaldi</b> — free tools, done jaldi.</span></span>
-      <span class="foot-right"><span class="mono">77 tools · no sign-up · in-browser</span></span>
+      <span class="foot-right"><span class="mono"><span class="tj-count">103</span> tools · no sign-up · in-browser</span></span>
     </div>
   </footer>
 </div>
@@ -651,6 +679,7 @@
       <p id="toolDesc"></p>
     </div>
   </div>
+  <div class="tool-actions" id="toolActions"></div>
   <div id="toolBody"></div>
   <section class="related">
     <h3>More free tools on ToolJaldi</h3>
@@ -791,7 +820,7 @@ var TOOLS=[
   desc:"Shrink JPG, PNG and WebP images right in your browser. Control quality and width, compare sizes, download instantly.",
   keys:"image compressor resize shrink jpg png webp photo reduce size optimize"},
  {id:"resize",name:"Image Resizer & Converter",cat:"image",catLabel:"Image & QR",tile:"#38b6d3",icon:"resize",
-  desc:"Resize images to exact dimensions — Instagram posts, stories, thumbnails — and convert between PNG, JPEG and WebP. Crop, fit or stretch, all in your browser.",
+  desc:"Resize ONE image to exact pixel dimensions — Instagram posts, stories, thumbnails — with fit/fill/stretch and PNG/JPEG/WebP output. For drag-to-crop use Photo Cropper; for many files use Batch Converter.",
   keys:"image resizer converter dimensions width height crop instagram story thumbnail png jpg webp convert format"},
  {id:"pdfeditor",name:"PDF Editor (Live)",cat:"pdf",catLabel:"PDF",tile:"#ff6b4a",icon:"pdfedit",isNew:true,
   desc:"Edit a PDF right on the page — add text, whiteout old content, draw, highlight, insert images and your signature, then download. Your PDF never leaves your phone or browser.",
@@ -1038,24 +1067,28 @@ function randInt(max){ /* unbiased, crypto-backed */
 
 /* ---------- home: cards, search, filter ---------- */
 function cardHTML(t){
-  return '<button class="card" data-open="'+t.id+'" style="--tile:'+t.tile+'" aria-label="Open '+esc(t.name)+'">'
+  var nm=(typeof displayName==="function")?displayName(t):t.name;
+  var cl=(typeof displayCat==="function")?displayCat(t):t.catLabel;
+  return '<div class="card-wrap"><button class="card" data-open="'+t.id+'" style="--tile:'+t.tile+'" aria-label="Open '+esc(t.name)+'">'
     +'<span class="tile">'+icon(ICONS[t.icon],27)+'</span>'
-    +'<h3>'+esc(t.name)+(t.isNew?'<span class="new-badge">NEW</span>':"")+'</h3><p>'+esc(t.desc)+'</p>'
-    +'<span class="meta"><span class="tag">'+esc(t.catLabel)+'</span>'
-    +'<span class="open">Open tool '+icon('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',17)+'</span></span></button>';
+    +'<h3>'+esc(nm)+(t.isNew?'<span class="new-badge">NEW</span>':"")+'</h3><p>'+esc(t.desc)+'</p>'
+    +'<span class="meta"><span class="tag">'+esc(cl)+'</span>'
+    +'<span class="open">Open tool '+icon('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',17)+'</span></span></button>'
+    +'<button class="fav-star" data-fav="'+t.id+'" aria-pressed="false" aria-label="Favourite '+esc(t.name)+'"></button></div>';
 }
 var activeCat="all";
 function renderGrid(){
   var q=($("#searchInput").value||"").trim().toLowerCase();
   var list=TOOLS.filter(function(t){
     var catOk=activeCat==="all"||t.cat===activeCat;
-    var qOk=!q||(t.name+" "+t.desc+" "+t.keys+" "+t.catLabel).toLowerCase().indexOf(q)>-1;
+    var qOk=!q||(t.name+" "+(t.hi||"")+" "+t.desc+" "+t.keys+" "+t.catLabel).toLowerCase().indexOf(q)>-1;
     return catOk&&qOk;
   });
   $("#toolGrid").innerHTML=list.map(cardHTML).join("");
   $("#emptyState").classList.toggle("show",list.length===0);
   $("#countNote").textContent=list.length+" of "+TOOLS.length+" tools";
   bindCards($("#toolGrid"));
+  if(typeof renderFavRecent==="function")renderFavRecent();
 }
 function bindCards(root){
   $$("[data-open]",root).forEach(function(el){
@@ -1087,13 +1120,15 @@ document.addEventListener("keydown",function(e){
 var currentTool=null;
 function route(){
   var id=(location.hash||"").replace("#","");
+  if(!id){try{id=new URLSearchParams(location.search).get("tool")||""}catch(e){}}
   var t=toolById(id);
   if(t){showTool(t)}
   else{
     currentTool=null;
     $("#toolView").classList.remove("show");
     $("#homeView").classList.remove("hide");
-    document.title="ToolJaldi — 77 Free Online Tools, Done Fast";
+    document.title="ToolJaldi — "+TOOLS.length+" Free Online Tools, Done Fast";
+    if(typeof tjHomeMeta==="function")tjHomeMeta();
     window.scrollTo(0,0);
   }
 }
@@ -1104,17 +1139,19 @@ function showTool(t){
   currentTool=t.id;
   $("#homeView").classList.add("hide");
   $("#toolView").classList.add("show");
-  $("#toolTitle").textContent=t.name;
+  $("#toolTitle").textContent=(typeof displayName==="function")?displayName(t):t.name;
   $("#toolDesc").textContent=t.desc;
   var tile=$("#toolTile");tile.innerHTML=icon(ICONS[t.icon],32);tile.style.setProperty("--tile",t.tile);tile.style.background=t.tile;
   $("#footTool").textContent=t.catLabel.toLowerCase()+" · free · in-browser";
   document.title=t.name+" — ToolJaldi";
+  if(typeof tjOnToolOpen==="function")tjOnToolOpen(t);
   var body=$("#toolBody");body.innerHTML="";
   BUILDERS[t.id](body);
   var rel=TOOLS.filter(function(x){return x.id!==t.id&&x.cat===t.cat})
     .concat(TOOLS.filter(function(x){return x.id!==t.id&&x.cat!==t.cat})).slice(0,3);
   $("#relatedGrid").innerHTML=rel.map(cardHTML).join("");
   bindCards($("#relatedGrid"));
+  if(typeof syncStars==="function")syncStars();
   window.scrollTo(0,0);
 }
 
@@ -8258,7 +8295,7 @@ BUILDERS.diff=function(body){
     +'<textarea id="dfA" rows="10" spellcheck="false">The quick brown fox\njumps over the lazy dog.\nToolJaldi has 28 tools.\nEverything runs in your browser.</textarea></div>'
     +'</div><div>'
     +'<div class="field"><label class="flabel" for="dfB">Changed text</label>'
-    +'<textarea id="dfB" rows="10" spellcheck="false">The quick brown fox\nleaps over the lazy dog.\nToolJaldi has 77 tools.\nEverything runs in your browser.\nNo sign-up needed.</textarea></div>'
+    +'<textarea id="dfB" rows="10" spellcheck="false">The quick brown fox\nleaps over the lazy dog.\nToolJaldi has 103 tools.\nEverything runs in your browser.\nNo sign-up needed.</textarea></div>'
     +'</div></div>'
     +'<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 16px">'
     +'<div class="togglerow" id="dfViews">'
@@ -9431,6 +9468,1830 @@ BUILDERS.namepicker=function(body){
   $("#npCopy",body).addEventListener("click",function(){copyText("🏆 Winner: "+lastWinner,"Winner copied")});
   updateCount();
 };
+
+
+/* ================= Expansion packs: image, UAE/India, shop, media ================= */
+var SITE_URL="https://aamirqureshiji.github.io/tooljaldi/";
+function tjStore(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function fmtINR(n){if(!isFinite(n))return "—";return "₹"+Math.round(n).toLocaleString("en-IN")}
+function fmtAED(n){if(!isFinite(n))return "—";return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function numVal(body,id){var v=parseFloat($("#"+id,body).value);return isFinite(v)?v:NaN}
+function F(id,label,inner){return '<div class="field"><label class="flabel" for="'+id+'">'+label+'</label>'+inner+'</div>'}
+function numF(id,label,val,attrs){return F(id,label,'<input type="number" id="'+id+'" value="'+val+'" '+(attrs||'step="any" min="0"')+'>')}
+function txtF(id,label,val,ph,type){return F(id,label,'<input type="'+(type||"text")+'" id="'+id+'" value="'+esc(val||"")+'" placeholder="'+esc(ph||"")+'">')}
+function selF(id,label,opts){return F(id,label,'<select id="'+id+'">'+opts+'</select>')}
+function rangeF(id,label,min,max,val,unit){return '<div class="field"><div class="range-head"><label class="flabel" for="'+id+'" style="margin:0">'+label+'</label><span class="range-val" id="'+id+'Val">'+val+(unit||"")+'</span></div><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'"></div>'}
+function colorF(id,label,val){return F(id,label,'<div class="color-pair"><input type="color" id="'+id+'" value="'+val+'"><input type="text" id="'+id+'Hex" value="'+val.toUpperCase()+'" maxlength="7" aria-label="'+label+' hex"></div>')}
+function bindColor(body,id,cb){var c=$("#"+id,body),h=$("#"+id+"Hex",body);c.addEventListener("input",function(){h.value=c.value.toUpperCase();if(cb)cb()});h.addEventListener("input",function(){if(/^#[0-9a-fA-F]{6}$/.test(h.value)){c.value=h.value;if(cb)cb()}})}
+function statGrid(items){return '<div class="statgrid" style="grid-template-columns:repeat('+Math.min(items.length,4)+',1fr)">'+items.map(function(i){return '<div class="statbox"><span>'+i[0]+'</span><b style="font-size:clamp(15px,4.2vw,21px);padding-top:3px;word-break:normal">'+i[1]+'</b>'+(i[2]?'<span>'+i[2]+'</span>':"")+'</div>'}).join("")+'</div>'}
+function kvRows(rows){return rows.map(function(r){return '<div class="kv"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")}
+function dropHTML(p,b,sub,accept,multi){return '<div class="dropzone" id="'+p+'Dz" role="button" tabindex="0" aria-label="'+esc(b)+'">'+icon(ICONS.image,40)+'<b>'+b+'</b><span>'+sub+'</span></div><input type="file" id="'+p+'File" accept="'+accept+'" class="sr-only"'+(multi?" multiple":"")+'>'+msgHTML(p+"Msg")}
+function bindDrop(body,p,cb){var dz=$("#"+p+"Dz",body),fi=$("#"+p+"File",body);dz.addEventListener("click",function(){fi.click()});dz.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fi.click()}});["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("drag")})});["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag")})});dz.addEventListener("drop",function(e){if(e.dataTransfer.files.length)cb(Array.prototype.slice.call(e.dataTransfer.files))});fi.addEventListener("change",function(){if(fi.files.length)cb(Array.prototype.slice.call(fi.files));fi.value=""})}
+function loadImg(file){return new Promise(function(res,rej){var url=URL.createObjectURL(file),img=new Image();img.onload=function(){res({img:img,url:url,file:file,w:img.naturalWidth,h:img.naturalHeight})};img.onerror=function(){rej(new Error("bad image"))};img.src=url})}
+function mkCanvas(w,h){var c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+function canvasBlob(c,type,q){return new Promise(function(res){c.toBlob(function(b){res(b)},type||"image/jpeg",q===undefined?0.92:q)})}
+function dlCanvas(c,name,type,q){canvasBlob(c,type,q).then(function(b){if(b){downloadBlob(b,name);toast("Downloaded "+name)}else toast("Export failed in this browser — try PNG")})}
+function drawCover(ctx,img,x,y,w,h){var s=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore()}
+function baseName(name){return (name||"tooljaldi").replace(/\.[^.]+$/,"").replace(/[^\w-]+/g,"-")||"tooljaldi"}
+function loadScriptOnce(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function renderQR(el,text,size){el.innerHTML="";if(typeof QRCode==="undefined")return false;new QRCode(el,{text:text,width:size||280,height:size||280,colorDark:"#101820",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});return true}
+function qrDownload(el,name){var c=el.querySelector("canvas"),img=el.querySelector("img");var big=mkCanvas(1024,1024),ctx=big.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,1024,1024);ctx.imageSmoothingEnabled=false;var src=c||img;if(!src){toast("Generate the QR code first");return}ctx.drawImage(src,64,64,896,896);dlCanvas(big,name,"image/png")}
+function dateStr(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function parseLocalDate(v){if(!v)return null;var p=v.split("-").map(Number);if(p.length!==3)return null;return new Date(p[0],p[1]-1,p[2])}
+function todayLocal(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function daysBetween(a,b){return Math.round((b-a)/86400000)}
+function isoDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+
+Object.assign(ICONS,{
+ sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+ blur:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="3"/><path d="m4 4 16 16"/>',
+ collage:'<rect x="3" y="3" width="12" height="12" rx="2"/><rect x="17" y="3" width="4" height="8" rx="1"/><rect x="3" y="17" width="8" height="4" rx="1"/><rect x="13" y="17" width="8" height="4" rx="1"/>',
+ idcard:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.4"/><path d="M5 17.5c.8-1.8 2-2.7 3.5-2.7s2.7.9 3.5 2.7M15 9.5h4M15 13h4"/>',
+ type:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+ bucket:'<path d="m5 11 7-7 7 7-7 7z"/><path d="M5 11v3l7 7 7-7v-3"/><path d="M19.5 16.5c.8 1.1 1.3 2 1.3 2.8a1.4 1.4 0 1 1-2.8 0c0-.8.5-1.7 1.5-2.8z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ chat:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5l1.5-1.5 3 1.5c-.5 1.5-1.5 2-3 1.8C10.5 16.5 7.5 13.5 6.8 9c-.2-1.5.3-2.5 1.8-3l1.5 3z"/>',
+ barcode:'<path d="M4 5v14M8 5v14M11 5v14M15 5v14M18 5v14M21 5v14"/>',
+ mega:'<path d="m3 11 14-5v12L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/><path d="M20 9a4 4 0 0 1 0 6"/>',
+ contact:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.4"/><path d="M5 17.5c.8-1.8 2-2.7 3.5-2.7s2.7.9 3.5 2.7M15 9.5h4M15 13h4M15 16.5h2.5"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+ wave:'<path d="M3 10v4M7.5 7v10M12 4v16M16.5 7v10M21 10v4"/>',
+ play:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+ film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/>',
+ landmark:'<path d="m3 9 9-6 9 6"/><path d="M5 9v10M9.5 9v10M14.5 9v10M19 9v10M3 21h18M3 19h18"/>'
+});
+
+var NEW_TOOLS=[
+ {id:"photocrop",name:"Photo Cropper (Drag Box)",hi:"Photo Crop Karo",cat:"image",catLabel:"Image & QR",tile:"#38b6d3",icon:"crop",isNew:true,
+  desc:"Interactive cropper the resizer cannot do: drag a crop box anywhere on the photo with 1:1, 4:5, 16:9, 9:16 or free aspect, then export by pixels or percent as JPG/PNG.",
+  keys:"crop photo image cropper aspect ratio square instagram resize cut photo trim"},
+ {id:"batchconvert",name:"Batch Image Converter (ZIP)",hi:"Photo Format Badlo (Batch)",cat:"image",catLabel:"Image & QR",tile:"#ffd23f",icon:"swap",isNew:true,
+  desc:"Convert MANY images at once (the resizer does one) between JPG, PNG, WebP and BMP — quality control, individual downloads or everything in one ZIP.",
+  keys:"image converter batch jpg to png png to jpg webp bmp gif convert multiple photos zip"},
+ {id:"passport",name:"Passport Photo Maker",hi:"Passport Photo Banao",cat:"image",catLabel:"Image & QR",tile:"#c8f169",icon:"idcard",isNew:true,
+  desc:"Make passport-size photos (35×45mm, UAE & India presets) with a crop guide and white background, then download a printable sheet of 6 or 8 copies.",
+  keys:"passport photo maker size 35x45 uae india visa photo print sheet white background id photo"},
+ {id:"textphoto",name:"Add Text on Photo",hi:"Photo Par Text Likho",cat:"image",catLabel:"Image & QR",tile:"#f27bb5",icon:"type",isNew:true,
+  desc:"Write on a photo with size, colour and outline controls — drag the text anywhere or use position presets, then download.",
+  keys:"add text on photo write on image caption photo text editor quote maker"},
+ {id:"blurphoto",name:"Blur / Pixelate Photo",hi:"Photo Blur Karo",cat:"image",catLabel:"Image & QR",tile:"#7c6cf0",icon:"blur",isNew:true,
+  desc:"Hide faces, number plates and private details — paint blur or pixelate boxes over any part of a photo, adjustable strength, then download.",
+  keys:"blur photo pixelate hide face number plate censor image privacy blur background"},
+ {id:"collage",name:"Photo Collage Maker",hi:"Photo Collage Banao",cat:"image",catLabel:"Image & QR",tile:"#ff6b4a",icon:"collage",isNew:true,
+  desc:"Combine 2–9 photos into a grid collage with spacing and background colour controls. Download a high-quality PNG or JPG.",
+  keys:"photo collage maker grid combine photos layout instagram collage"},
+ {id:"filters",name:"Photo Filters & Enhance",hi:"Photo Filter Lagao",cat:"image",catLabel:"Image & QR",tile:"#ffd23f",icon:"sliders",isNew:true,
+  desc:"Brightness, contrast, saturation, grayscale and sepia sliders plus one-tap presets — vivid, warm, mono, vintage and more.",
+  keys:"photo filters enhance brightness contrast saturation grayscale sepia edit photo effects"},
+ {id:"bgcolor",name:"Background Colour Changer",hi:"Background Colour Badlo",cat:"image",catLabel:"Image & QR",tile:"#38b6d3",icon:"bucket",isNew:true,
+  desc:"Replace a plain white or solid background with any colour using a tolerance slider. Works best on plain backgrounds like passport and product photos.",
+  keys:"background color changer replace white background photo bg change solid colour"},
+ {id:"uaesalary",name:"UAE Salary Calculator",hi:"UAE Salary Calculator",cat:"business",catLabel:"Business & Career",tile:"#c8f169",icon:"wallet",isNew:true,
+  desc:"Break down a UAE salary — basic, housing, transport and other allowances — with annual, daily and hourly figures.",
+  keys:"uae salary calculator basic allowances housing transport annual daily hourly dubai pay"},
+ {id:"notice",name:"Notice Period Calculator",hi:"Notice Period Calculator",cat:"business",catLabel:"Business & Career",tile:"#ffd23f",icon:"clock",isNew:true,
+  desc:"Find your last working day from your resignation date and notice days, with days remaining from today.",
+  keys:"notice period calculator last working day resignation date uae labour"},
+ {id:"expiry",name:"Visa / Document Expiry Reminder",hi:"Visa Expiry Reminder",cat:"business",catLabel:"Business & Career",tile:"#ff6b4a",icon:"idcard",isNew:true,
+  desc:"Enter a visa, Emirates ID, passport or licence expiry date to see days left and status — plus a calendar (.ics) reminder download.",
+  keys:"visa expiry reminder emirates id passport licence expiry days left calendar ics renewal"},
+ {id:"aedinr",name:"AED to INR Converter",hi:"AED se INR Converter",cat:"calc",catLabel:"Calculate",tile:"#38b6d3",icon:"swap",isNew:true,
+  desc:"Convert dirhams to rupees and back with your own exchange rate — enter today's rate from your exchange house, no fake live rates.",
+  keys:"aed to inr converter dirham rupee exchange rate india remittance convert"},
+ {id:"gst",name:"India GST Calculator",hi:"India GST Calculator",cat:"calc",catLabel:"Calculate",tile:"#7ed491",icon:"receipt",isNew:true,
+  desc:"Add or remove GST at 5%, 12%, 18% or 28% with CGST/SGST or IGST split shown clearly.",
+  keys:"gst calculator india cgst sgst igst add remove tax invoice"},
+ {id:"sip",name:"SIP Calculator",hi:"SIP Calculator",cat:"calc",catLabel:"Calculate",tile:"#9be15d",icon:"chart",isNew:true,
+  desc:"See how a monthly SIP grows — invested amount, estimated gains and maturity value with a year-by-year chart.",
+  keys:"sip calculator mutual fund monthly investment returns maturity india"},
+ {id:"incometax",name:"India Income Tax Calculator",hi:"India Income Tax Calculator",cat:"calc",catLabel:"Calculate",tile:"#7c6cf0",icon:"landmark",isNew:true,
+  desc:"Estimate income tax under the new regime (FY 2025-26 slabs, standard deduction and 4% cess included). Estimate only — check with a CA for filing.",
+  keys:"india income tax calculator new regime slabs fy 2025-26 salary tax estimate"},
+ {id:"ppf",name:"PPF Calculator",hi:"PPF Calculator",cat:"calc",catLabel:"Calculate",tile:"#f27bb5",icon:"piggy",isNew:true,
+  desc:"Calculate Public Provident Fund maturity from yearly deposits, years and interest rate (editable, default 7.1%).",
+  keys:"ppf calculator public provident fund maturity interest india savings"},
+ {id:"walink",name:"WhatsApp Link Generator",hi:"WhatsApp Link Banao",cat:"business",catLabel:"Business & Career",tile:"#7ed491",icon:"chat",isNew:true,
+  desc:"Create a wa.me chat link with a prefilled message — copy it, download its QR code, or open it in WhatsApp. Customers message you without saving your number.",
+  keys:"whatsapp link generator wa.me chat link prefilled message qr business"},
+ {id:"upiqr",name:"UPI QR Generator",hi:"UPI QR Banao",cat:"business",catLabel:"Business & Career",tile:"#38b6d3",icon:"qr",isNew:true,
+  desc:"Make a UPI payment QR from your own UPI ID, name and optional amount/note — download a PNG for your shop counter.",
+  keys:"upi qr generator payment qr gpay phonepe paytm shop india"},
+ {id:"barcode",name:"Barcode Generator",hi:"Barcode Banao",cat:"business",catLabel:"Business & Career",tile:"#ffd23f",icon:"barcode",isNew:true,
+  desc:"Generate Code 128 and EAN-13 barcodes for products and labels — download as PNG or SVG.",
+  keys:"barcode generator code128 ean13 product label sku"},
+ {id:"pricetag",name:"Price Tag Maker",hi:"Price Tag Banao",cat:"business",catLabel:"Business & Career",tile:"#ff6b4a",icon:"tag",isNew:true,
+  desc:"Design price tags with product name, MRP and offer price — discount % calculated automatically, printable sheet download.",
+  keys:"price tag maker mrp offer discount label shop printable tags"},
+ {id:"poster",name:"Offer Poster Maker",hi:"Offer Poster Banao",cat:"business",catLabel:"Business & Career",tile:"#f27bb5",icon:"mega",isNew:true,
+  desc:"Make a bold offer poster for your shop — square post or story size, colour themes, big offer text. Download PNG for WhatsApp status and Instagram.",
+  keys:"offer poster maker shop sale poster whatsapp status instagram design banner"},
+ {id:"visitingcard",name:"Visiting Card Maker",hi:"Visiting Card Banao",cat:"business",catLabel:"Business & Career",tile:"#c8f169",icon:"contact",isNew:true,
+  desc:"Create a visiting / business card with name, business, phone, WhatsApp and address — 3 templates plus a printable sheet of 10.",
+  keys:"visiting card maker business card design printable name card"},
+ {id:"voicerec",name:"Voice Recorder",hi:"Voice Record Karo",cat:"media",catLabel:"Audio & Video",tile:"#ff6b4a",icon:"mic",isNew:true,
+  desc:"Record your voice with the microphone, play it back and download the audio file. Nothing is uploaded.",
+  keys:"voice recorder record audio mic microphone download mp3 webm"},
+ {id:"audiocut",name:"Audio Cutter",hi:"Audio Kaato (Trim)",cat:"media",catLabel:"Audio & Video",tile:"#7c6cf0",icon:"wave",isNew:true,
+  desc:"Upload an audio file, set start and end times, preview the selection and download the trimmed clip as WAV.",
+  keys:"audio cutter trim mp3 cut song ringtone maker wav"},
+ {id:"videothumb",name:"Video Thumbnail Extractor",hi:"Video se Photo Nikalo",cat:"media",catLabel:"Audio & Video",tile:"#ffd23f",icon:"play",isNew:true,
+  desc:"Upload a video, scrub to the perfect frame and save it as a JPG or PNG thumbnail.",
+  keys:"video thumbnail extractor capture frame video to image jpg screenshot"},
+ {id:"gifmaker",name:"GIF Maker",hi:"GIF Banao",cat:"media",catLabel:"Audio & Video",tile:"#38b6d3",icon:"film",isNew:true,
+  desc:"Turn 2–20 photos into an animated GIF with frame delay control — download and share anywhere.",
+  keys:"gif maker animated gif images to gif meme gif create"}
+];
+NEW_TOOLS.forEach(function(t){TOOLS.push(t)});
+
+
+/* ----- Pack A: image tools ----- */
+function stagePointer(canvas,cb){
+  var down=false;
+  function pos(e){var r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+  canvas.addEventListener("pointerdown",function(e){down=true;canvas.setPointerCapture(e.pointerId);cb("down",pos(e))});
+  canvas.addEventListener("pointermove",function(e){if(down)cb("move",pos(e))});
+  canvas.addEventListener("pointerup",function(e){down=false;cb("up",pos(e))});
+  canvas.addEventListener("pointercancel",function(){down=false});
+}
+function whitenBg(canvas,tol,target){
+  var ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height;
+  var id=ctx.getImageData(0,0,w,h),d=id.data;
+  function px(x,y){var i=(y*w+x)*4;return[d[i],d[i+1],d[i+2]]}
+  var corners=[px(2,2),px(w-3,2),px(2,h-3),px(w-3,h-3)];
+  var bg=[0,1,2].map(function(k){return corners.reduce(function(s,c){return s+c[k]},0)/4});
+  var tr=parseInt(target.slice(1,3),16),tg=parseInt(target.slice(3,5),16),tb=parseInt(target.slice(5,7),16);
+  var soft=40;
+  for(var i=0;i<d.length;i+=4){
+    var dist=Math.sqrt(Math.pow(d[i]-bg[0],2)+Math.pow(d[i+1]-bg[1],2)+Math.pow(d[i+2]-bg[2],2));
+    if(dist<tol){d[i]=tr;d[i+1]=tg;d[i+2]=tb}
+    else if(dist<tol+soft){var a=(dist-tol)/soft;d[i]=tr+(d[i]-tr)*a;d[i+1]=tg+(d[i+1]-tg)*a;d[i+2]=tb+(d[i+2]-tb)*a}
+  }
+  ctx.putImageData(id,0,0);
+}
+
+BUILDERS.photocrop=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +dropHTML("pc","Drop a photo here, or tap to choose","JPG, PNG or WebP — drag the box to crop, drag corners to resize","image/*")
+    +'<div id="pcControls" style="display:none;margin-top:20px">'
+    +'<label class="flabel">Aspect ratio</label><div class="togglerow" id="pcRatios" style="margin-bottom:18px">'
+    +'<button class="toggle" data-r="0" aria-pressed="true">Free</button><button class="toggle" data-r="1" aria-pressed="false">1:1 Square</button>'
+    +'<button class="toggle" data-r="0.8" aria-pressed="false">4:5 Portrait</button><button class="toggle" data-r="1.7778" aria-pressed="false">16:9 Wide</button>'
+    +'<button class="toggle" data-r="0.5625" aria-pressed="false">9:16 Story</button></div>'
+    +'<div class="field-grid">'+numF("pcOutW","Output width (px)",0,'min="1" max="8000" step="1"')
+    +selF("pcFormat","Format",'<option value="image/jpeg">JPG</option><option value="image/png">PNG</option>')+'</div>'
+    +rangeF("pcPct","Or resize by percent",10,200,100,"%")
+    +'<p class="hint" id="pcInfo"></p>'
+    +'<div class="btnrow"><button class="btn accent" id="pcDownload" style="flex:1">Download cropped photo</button>'
+    +'<button class="btn secondary" id="pcReset">Reset box</button></div>'
+    +'</div></div>'
+    +'<div><canvas id="pcStage" class="stage-canvas" style="display:none"></canvas>'
+    +'<p class="hint" id="pcHint">Your photo will appear here. Drag inside the box to move it, drag a corner to resize, or drag outside to draw a new box.</p></div>'
+    +'</div>');
+  var st={src:null,box:null,ratio:0,scale:1,drag:null};
+  var stage=$("#pcStage",body);
+  bindDrop(body,"pc",function(files){
+    hideMsg("pcMsg");
+    loadImg(files[0]).then(function(s){
+      st.src=s;resetBox();
+      var dw=Math.min(1000,s.w);st.scale=dw/s.w;
+      stage.width=dw;stage.height=Math.round(s.h*st.scale);
+      stage.style.display="block";$("#pcHint",body).style.display="none";
+      $("#pcControls",body).style.display="block";
+      render();
+    }).catch(function(){showMsg("pcMsg","Could not read that image. Try a JPG or PNG file.")});
+  });
+  function resetBox(){
+    var w=st.src.w,h=st.src.h,bw=w*0.8,bh=h*0.8;
+    if(st.ratio){if(bw/bh>st.ratio)bw=bh*st.ratio;else bh=bw/st.ratio}
+    st.box={x:(w-bw)/2,y:(h-bh)/2,w:bw,h:bh};
+    syncOut();
+  }
+  function syncOut(){
+    if(!st.box)return;
+    $("#pcOutW",body).value=Math.round(st.box.w*$("#pcPct",body).value/100);
+    $("#pcInfo",body).textContent="Crop: "+Math.round(st.box.w)+" × "+Math.round(st.box.h)+" px from "+st.src.w+" × "+st.src.h+" px original.";
+  }
+  function render(){
+    if(!st.src)return;
+    var ctx=stage.getContext("2d"),s=st.scale,b=st.box;
+    ctx.drawImage(st.src.img,0,0,stage.width,stage.height);
+    ctx.fillStyle="rgba(10,15,20,.55)";
+    ctx.fillRect(0,0,stage.width,b.y*s);ctx.fillRect(0,(b.y+b.h)*s,stage.width,stage.height-(b.y+b.h)*s);
+    ctx.fillRect(0,b.y*s,b.x*s,b.h*s);ctx.fillRect((b.x+b.w)*s,b.y*s,stage.width-(b.x+b.w)*s,b.h*s);
+    ctx.strokeStyle="#c8f169";ctx.lineWidth=2.5;ctx.strokeRect(b.x*s,b.y*s,b.w*s,b.h*s);
+    ctx.fillStyle="#c8f169";
+    [[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].forEach(function(p){ctx.fillRect(p[0]*s-7,p[1]*s-7,14,14)});
+    syncOut();
+  }
+  stagePointer(stage,function(type,p){
+    if(!st.src)return;
+    var x=p.x/st.scale,y=p.y/st.scale,b=st.box,hit=26/st.scale;
+    if(type==="down"){
+      var corners=[[b.x,b.y,"nw"],[b.x+b.w,b.y,"ne"],[b.x,b.y+b.h,"sw"],[b.x+b.w,b.y+b.h,"se"]];
+      var c=corners.filter(function(k){return Math.abs(x-k[0])<hit&&Math.abs(y-k[1])<hit})[0];
+      if(c)st.drag={mode:"resize",corner:c[2],sx:x,sy:y,box:Object.assign({},b)};
+      else if(x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h)st.drag={mode:"move",sx:x,sy:y,box:Object.assign({},b)};
+      else st.drag={mode:"new",sx:x,sy:y,box:{x:x,y:y,w:1,h:1}};
+    }else if(type==="move"&&st.drag){
+      var d=st.drag,dx=x-d.sx,dy=y-d.sy,W=st.src.w,H=st.src.h;
+      if(d.mode==="move"){b.x=Math.min(Math.max(0,d.box.x+dx),W-b.w);b.y=Math.min(Math.max(0,d.box.y+dy),H-b.h)}
+      else if(d.mode==="new"){
+        b.x=Math.min(d.sx,x);b.y=Math.min(d.sy,y);b.w=Math.abs(x-d.sx);b.h=Math.abs(y-d.sy);
+        if(st.ratio){b.h=b.w/st.ratio;if(y<d.sy)b.y=d.sy-b.h}
+      }else{
+        var nb=Object.assign({},d.box);
+        if(d.corner.indexOf("e")>-1)nb.w=Math.max(20,d.box.w+dx);
+        if(d.corner.indexOf("s")>-1)nb.h=Math.max(20,d.box.h+dy);
+        if(d.corner.indexOf("w")>-1){nb.x=Math.min(d.box.x+dx,d.box.x+d.box.w-20);nb.w=d.box.w+(d.box.x-nb.x)}
+        if(d.corner.indexOf("n")>-1){nb.y=Math.min(d.box.y+dy,d.box.y+d.box.h-20);nb.h=d.box.h+(d.box.y-nb.y)}
+        if(st.ratio){nb.h=nb.w/st.ratio;if(d.corner.indexOf("n")>-1)nb.y=d.box.y+d.box.h-nb.h}
+        nb.x=Math.max(0,nb.x);nb.y=Math.max(0,nb.y);
+        nb.w=Math.min(nb.w,W-nb.x);nb.h=Math.min(nb.h,H-nb.y);
+        st.box=nb;b=nb;
+      }
+      render();
+    }else if(type==="up"){st.drag=null;if(st.box.w<10||st.box.h<10)resetBox();render()}
+  });
+  $("#pcRatios",body).addEventListener("click",function(e){
+    var btn=e.target.closest("[data-r]");if(!btn)return;
+    $$("#pcRatios .toggle",body).forEach(function(t){t.setAttribute("aria-pressed",t===btn?"true":"false")});
+    st.ratio=parseFloat(btn.getAttribute("data-r"));
+    if(st.src){resetBox();render()}
+  });
+  $("#pcPct",body).addEventListener("input",function(){$("#pcPctVal",body).textContent=this.value+"%";syncOut()});
+  $("#pcReset",body).addEventListener("click",function(){if(st.src){resetBox();render()}});
+  $("#pcDownload",body).addEventListener("click",function(){
+    if(!st.src)return;
+    var b=st.box,outW=Math.round(parseFloat($("#pcOutW",body).value))||Math.round(b.w);
+    outW=Math.min(8000,Math.max(1,outW));
+    var outH=Math.max(1,Math.round(outW*b.h/b.w));
+    var c=mkCanvas(outW,outH),ctx=c.getContext("2d"),fmt=$("#pcFormat",body).value;
+    if(fmt==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,outW,outH)}
+    ctx.drawImage(st.src.img,b.x,b.y,b.w,b.h,0,0,outW,outH);
+    dlCanvas(c,baseName(st.src.file.name)+"-cropped-"+outW+"x"+outH+(fmt==="image/png"?".png":".jpg"),fmt,0.92);
+  });
+};
+
+function encodeBMP(canvas){
+  var w=canvas.width,h=canvas.height,ctx=canvas.getContext("2d");
+  var data=ctx.getImageData(0,0,w,h).data;
+  var rowSize=Math.floor((24*w+31)/32)*4,total=54+rowSize*h;
+  var buf=new ArrayBuffer(total),v=new DataView(buf),bytes=new Uint8Array(buf);
+  bytes[0]=0x42;bytes[1]=0x4D;v.setUint32(2,total,true);v.setUint32(10,54,true);
+  v.setUint32(14,40,true);v.setInt32(18,w,true);v.setInt32(22,-h,true);
+  v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,rowSize*h,true);
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+    var si=(y*w+x)*4,di=54+y*rowSize+x*3;
+    bytes[di]=data[si+2];bytes[di+1]=data[si+1];bytes[di+2]=data[si];
+  }
+  return new Blob([buf],{type:"image/bmp"});
+}
+
+BUILDERS.batchconvert=function(body){
+  body.innerHTML=panel(
+    dropHTML("bc","Drop images here, or tap to choose","JPG, PNG, WebP, BMP or GIF (first frame) — select many at once","image/*",true)
+    +'<div class="field-grid" style="margin-top:20px">'
+    +selF("bcFormat","Convert to",'<option value="image/jpeg">JPG — photos, small</option><option value="image/png">PNG — lossless</option><option value="image/webp">WebP — smallest</option><option value="image/bmp">BMP — uncompressed</option>')
+    +'<div>'+rangeF("bcQuality","Quality (JPG / WebP)",10,100,90,"%")+'</div></div>'
+    +'<div id="bcList"></div>'
+    +'<div class="btnrow"><button class="btn accent" id="bcZip" style="flex:1" disabled>Convert all &amp; download ZIP</button>'
+    +'<button class="btn secondary" id="bcClear" disabled>Clear</button></div>'
+    +'<p class="hint">Everything converts on your device. Large photos keep their original dimensions.</p>');
+  var items=[];
+  bindDrop(body,"bc",function(files){
+    hideMsg("bcMsg");
+    var imgs=files.filter(function(f){return /^image\//.test(f.type)});
+    if(!imgs.length){showMsg("bcMsg","Those files are not images. Choose JPG, PNG, WebP, BMP or GIF files.");return}
+    imgs.forEach(function(f){
+      loadImg(f).then(function(s){items.push(s);renderList()})
+        .catch(function(){showMsg("bcMsg","Could not read "+f.name+" — skipped.")});
+    });
+  });
+  function ext(fmt){return fmt==="image/png"?"png":fmt==="image/webp"?"webp":fmt==="image/bmp"?"bmp":"jpg"}
+  function convertOne(s){
+    var fmt=$("#bcFormat",body).value,q=$("#bcQuality",body).value/100;
+    var c=mkCanvas(s.w,s.h),ctx=c.getContext("2d");
+    if(fmt==="image/jpeg"||fmt==="image/bmp"){ctx.fillStyle="#fff";ctx.fillRect(0,0,s.w,s.h)}
+    ctx.drawImage(s.img,0,0);
+    var name=baseName(s.file.name)+"."+ext(fmt);
+    if(fmt==="image/bmp")return Promise.resolve({blob:encodeBMP(c),name:name});
+    return canvasBlob(c,fmt,q).then(function(b){return{blob:b,name:name}});
+  }
+  function renderList(){
+    $("#bcZip",body).disabled=!items.length;$("#bcClear",body).disabled=!items.length;
+    $("#bcList",body).innerHTML=items.length?'<div class="file-list">'+items.map(function(s,i){
+      return '<div class="file-row"><img src="'+s.url+'" alt="" style="width:46px;height:46px;object-fit:cover;border-radius:9px;border:1.5px solid var(--soft-line)"><span class="file-meta"><b>'+esc(s.file.name)+'</b><span>'+s.w+" × "+s.h+" · "+fmtBytes(s.file.size)+'</span></span><span class="file-actions"><button class="copy-mini" data-dl="'+i+'">Download</button><button class="copy-mini" data-rm="'+i+'" aria-label="Remove">✕</button></span></div>';
+    }).join("")+"</div>":"";
+    $$("[data-dl]",body).forEach(function(b){b.addEventListener("click",function(){
+      convertOne(items[+b.getAttribute("data-dl")]).then(function(r){
+        if(r.blob){downloadBlob(r.blob,r.name);toast("Downloaded "+r.name)}else toast("Conversion failed — try PNG");
+      });
+    })});
+    $$("[data-rm]",body).forEach(function(b){b.addEventListener("click",function(){items.splice(+b.getAttribute("data-rm"),1);renderList()})});
+  }
+  $("#bcQuality",body).addEventListener("input",function(){$("#bcQualityVal",body).textContent=this.value+"%"});
+  $("#bcClear",body).addEventListener("click",function(){items=[];renderList()});
+  $("#bcZip",body).addEventListener("click",function(){
+    var btn=this;btn.disabled=true;btn.textContent="Converting…";
+    loadCdn("jszip").then(function(){
+      var zip=new JSZip(),used={};
+      return Promise.all(items.map(function(s){return convertOne(s)})).then(function(results){
+        results.forEach(function(r){
+          if(!r.blob)return;
+          var name=r.name,n=2;
+          while(used[name]){name=r.name.replace(/(\.[^.]+)$/,"-"+(n++)+"$1")}
+          used[name]=1;zip.file(name,r.blob);
+        });
+        return zip.generateAsync({type:"blob"});
+      });
+    }).then(function(blob){
+      downloadBlob(blob,"tooljaldi-images.zip");toast("ZIP downloaded");
+    }).catch(function(){showMsg("bcMsg","ZIP library could not load. Check your connection, or download files one by one.")})
+    .then(function(){btn.disabled=false;btn.textContent="Convert all & download ZIP"});
+  });
+};
+
+BUILDERS.passport=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +dropHTML("pp","Drop your photo here, or tap to choose","A clear front-facing photo — drag to position, zoom to frame your face","image/*")
+    +'<div id="ppControls" style="display:none;margin-top:20px">'
+    +selF("ppPreset","Photo size",'<option value="413,531,35×45 mm">35 × 45 mm — standard passport/visa</option><option value="600,600,51×51 mm (2×2 in)">51 × 51 mm (2 × 2 in) — India passport</option><option value="472,709,40×60 mm">40 × 60 mm — UAE visa style</option><option value="413,413,35×35 mm">35 × 35 mm — square ID</option>')
+    +rangeF("ppZoom","Zoom",100,300,100,"%")
+    +'<div class="togglerow" style="margin-bottom:16px"><button class="toggle" id="ppWhite" aria-pressed="false">Whiten plain background: off</button></div>'
+    +'<div class="field-grid">'
+    +selF("ppSheet","Print sheet",'<option value="1800,1200,6">4 × 6 in — 6 copies</option><option value="1800,1200,8">4 × 6 in — 8 copies</option><option value="2480,3508,8">A4 — 8 copies</option><option value="0,0,1">Single photo only</option>')
+    +selF("ppBg","Sheet background",'<option value="#ffffff">White</option><option value="#e8f0fe">Light blue</option>')+'</div>'
+    +'<div class="btnrow"><button class="btn accent" id="ppJpg" style="flex:1">Download sheet JPG</button>'
+    +'<button class="btn secondary" id="ppPdf">Download PDF</button></div>'
+    +'<p class="hint">Print at 100% scale (300 DPI). Always confirm the exact size and background your authority asks for — requirements differ by country and document.</p>'
+    +'</div></div>'
+    +'<div style="text-align:center"><canvas id="ppStage" class="stage-canvas" style="display:none;max-width:320px;margin:0 auto"></canvas>'
+    +'<p class="hint" id="ppHint">Your passport photo preview will appear here with a head guide.</p></div>'
+    +'</div>');
+  var st={src:null,ox:0,oy:0};
+  var stage=$("#ppStage",body);
+  function dims(){var p=$("#ppPreset",body).value.split(",");return{w:+p[0],h:+p[1],label:p[2]}}
+  bindDrop(body,"pp",function(files){
+    hideMsg("ppMsg");
+    loadImg(files[0]).then(function(s){
+      st.src=s;st.ox=0;st.oy=0;$("#ppZoom",body).value=100;$("#ppZoomVal",body).textContent="100%";
+      $("#ppControls",body).style.display="block";stage.style.display="block";$("#ppHint",body).style.display="none";
+      render();
+    }).catch(function(){showMsg("ppMsg","Could not read that image. Try a JPG or PNG file.")});
+  });
+  function drawPhoto(ctx,w,h){
+    var img=st.src.img,zoom=$("#ppZoom",body).value/100;
+    var s=Math.max(w/img.naturalWidth,h/img.naturalHeight)*zoom;
+    var dw=img.naturalWidth*s,dh=img.naturalHeight*s;
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);
+    ctx.drawImage(img,(w-dw)/2+st.ox*w,(h-dh)/2+st.oy*h,dw,dh);
+  }
+  function render(){
+    if(!st.src)return;
+    var d=dims();stage.width=d.w;stage.height=d.h;
+    var ctx=stage.getContext("2d");
+    drawPhoto(ctx,d.w,d.h);
+    if($("#ppWhite",body).getAttribute("aria-pressed")==="true")whitenBg(stage,90,"#ffffff");
+    ctx.strokeStyle="rgba(14,124,102,.85)";ctx.lineWidth=3;ctx.setLineDash([10,8]);
+    ctx.beginPath();ctx.ellipse(d.w/2,d.h*0.42,d.w*0.30,d.h*0.30,0,0,Math.PI*2);ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  var last=null;
+  stagePointer(stage,function(type,p){
+    if(!st.src)return;
+    if(type==="down")last=p;
+    else if(type==="move"&&last){
+      st.ox+=(p.x-last.x)/stage.width;st.oy+=(p.y-last.y)/stage.height;
+      st.ox=Math.max(-0.6,Math.min(0.6,st.ox));st.oy=Math.max(-0.6,Math.min(0.6,st.oy));
+      last=p;render();
+    }else if(type==="up")last=null;
+  });
+  $("#ppPreset",body).addEventListener("change",render);
+  $("#ppZoom",body).addEventListener("input",function(){$("#ppZoomVal",body).textContent=this.value+"%";render()});
+  $("#ppWhite",body).addEventListener("click",function(){
+    var on=this.getAttribute("aria-pressed")==="true";
+    this.setAttribute("aria-pressed",on?"false":"true");
+    this.textContent="Whiten plain background: "+(on?"off":"on");render();
+  });
+  function sheetCanvas(){
+    var d=dims(),sp=$("#ppSheet",body).value.split(",").map(Number);
+    var single=mkCanvas(d.w,d.h);drawPhoto(single.getContext("2d"),d.w,d.h);
+    if($("#ppWhite",body).getAttribute("aria-pressed")==="true")whitenBg(single,90,"#ffffff");
+    if(!sp[0])return single;
+    var sheet=mkCanvas(sp[0],sp[1]),ctx=sheet.getContext("2d");
+    ctx.fillStyle=$("#ppBg",body).value;ctx.fillRect(0,0,sp[0],sp[1]);
+    var copies=sp[2],cols=sp[0]>sp[1]?Math.ceil(copies/2):2,rows=Math.ceil(copies/cols);
+    var gap=36,cw=(sp[0]-gap*(cols+1))/cols,ch=cw*d.h/d.w;
+    if(ch*rows+gap*(rows+1)>sp[1]){ch=(sp[1]-gap*(rows+1))/rows;cw=ch*d.w/d.h}
+    var x0=(sp[0]-(cw*cols+gap*(cols-1)))/2,y0=(sp[1]-(ch*rows+gap*(rows-1)))/2,n=0;
+    ctx.strokeStyle="#c9d4dc";ctx.lineWidth=2;
+    for(var r=0;r<rows&&n<copies;r++)for(var c=0;c<cols&&n<copies;c++,n++){
+      var x=x0+c*(cw+gap),y=y0+r*(ch+gap);
+      ctx.drawImage(single,x,y,cw,ch);ctx.strokeRect(x,y,cw,ch);
+    }
+    return sheet;
+  }
+  $("#ppJpg",body).addEventListener("click",function(){if(st.src)dlCanvas(sheetCanvas(),"passport-photos.jpg","image/jpeg",0.95)});
+  $("#ppPdf",body).addEventListener("click",function(){
+    if(!st.src)return;
+    if(typeof PDFLib==="undefined"){showMsg("ppMsg","PDF library could not load — download the JPG sheet instead.");return}
+    var sheet=sheetCanvas();
+    canvasBlob(sheet,"image/jpeg",0.95).then(function(blob){return blob.arrayBuffer()}).then(function(bytes){
+      return PDFLib.PDFDocument.create().then(function(doc){
+        return doc.embedJpg(bytes).then(function(img){
+          var landscape=sheet.width>sheet.height;
+          var pw=landscape?841.89:595.28,ph=landscape?595.28:841.89;
+          if(sheet.width===1800){pw=432;ph=288}
+          var page=doc.addPage([pw,ph]);
+          page.drawImage(img,{x:0,y:0,width:pw,height:ph});
+          return doc.save();
+        });
+      });
+    }).then(function(out){
+      downloadBlob(new Blob([out],{type:"application/pdf"}),"passport-photos.pdf");
+      toast("PDF downloaded — print at 100% scale");
+    }).catch(function(){showMsg("ppMsg","PDF export failed — download the JPG sheet instead.")});
+  });
+};
+
+BUILDERS.textphoto=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +dropHTML("tp","Drop a photo here, or tap to choose","Then type your text and drag it into place on the photo","image/*")
+    +'<div id="tpControls" style="display:none;margin-top:20px">'
+    +txtF("tpText","Your text","Your text here","Type something…")
+    +rangeF("tpSize","Text size",3,25,9,"% of width")
+    +'<div class="field-grid"><div>'+colorF("tpColor","Text colour","#ffffff")+'</div>'
+    +selF("tpFont","Font",'<option value="Archivo, sans-serif">Bold modern</option><option value="Georgia, serif">Classic serif</option><option value="\'Caveat\', cursive">Handwritten</option><option value="\'JetBrains Mono\', monospace">Typewriter</option>')+'</div>'
+    +rangeF("tpOutline","Outline thickness",0,12,4,"")
+    +'<label class="flabel">Position</label><div class="togglerow" style="margin-bottom:16px">'
+    +'<button class="toggle" data-pos="0.5,0.12">Top</button><button class="toggle" data-pos="0.5,0.5">Centre</button><button class="toggle" data-pos="0.5,0.88">Bottom</button></div>'
+    +'<div class="btnrow"><button class="btn accent" id="tpDownload" style="flex:1">Download photo</button></div>'
+    +'</div></div>'
+    +'<div><canvas id="tpStage" class="stage-canvas" style="display:none"></canvas>'
+    +'<p class="hint" id="tpHint">Preview appears here — drag the text anywhere on the photo.</p></div>'
+    +'</div>');
+  var st={src:null,x:0.5,y:0.88};
+  var stage=$("#tpStage",body);
+  bindDrop(body,"tp",function(files){
+    hideMsg("tpMsg");
+    loadImg(files[0]).then(function(s){
+      st.src=s;$("#tpControls",body).style.display="block";
+      stage.style.display="block";$("#tpHint",body).style.display="none";render();
+    }).catch(function(){showMsg("tpMsg","Could not read that image.")});
+  });
+  function draw(ctx,w,h){
+    ctx.drawImage(st.src.img,0,0,w,h);
+    var text=$("#tpText",body).value||"";
+    if(!text)return;
+    var size=w*$("#tpSize",body).value/100;
+    ctx.font="800 "+size+"px "+$("#tpFont",body).value;
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    var lines=text.split("\n"),lh=size*1.18,y0=st.y*h-(lines.length-1)*lh/2;
+    lines.forEach(function(line,i){
+      var y=y0+i*lh,ow=+$("#tpOutline",body).value;
+      if(ow>0){ctx.lineWidth=size*ow/60;ctx.strokeStyle="rgba(10,15,20,.9)";ctx.lineJoin="round";ctx.strokeText(line,st.x*w,y)}
+      ctx.fillStyle=$("#tpColor",body).value;ctx.fillText(line,st.x*w,y);
+    });
+  }
+  function render(){
+    if(!st.src)return;
+    var dw=Math.min(1000,st.src.w);stage.width=dw;stage.height=Math.round(st.src.h*dw/st.src.w);
+    draw(stage.getContext("2d"),stage.width,stage.height);
+  }
+  var dragging=false;
+  stagePointer(stage,function(type,p){
+    if(!st.src)return;
+    if(type==="down"||type==="move"){st.x=Math.min(1,Math.max(0,p.x/stage.width));st.y=Math.min(1,Math.max(0,p.y/stage.height));render()}
+  });
+  ["tpText"].forEach(function(id){$("#"+id,body).addEventListener("input",render)});
+  $("#tpSize",body).addEventListener("input",function(){$("#tpSizeVal",body).textContent=this.value+"% of width";render()});
+  $("#tpOutline",body).addEventListener("input",function(){$("#tpOutlineVal",body).textContent=this.value;render()});
+  $("#tpFont",body).addEventListener("change",render);
+  bindColor(body,"tpColor",render);
+  $$("[data-pos]",body).forEach(function(b){b.addEventListener("click",function(){
+    var p=b.getAttribute("data-pos").split(",").map(Number);st.x=p[0];st.y=p[1];render();
+  })});
+  $("#tpDownload",body).addEventListener("click",function(){
+    if(!st.src)return;
+    var c=mkCanvas(st.src.w,st.src.h);draw(c.getContext("2d"),c.width,c.height);
+    dlCanvas(c,baseName(st.src.file.name)+"-text.jpg","image/jpeg",0.92);
+  });
+};
+
+BUILDERS.blurphoto=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +dropHTML("bl","Drop a photo here, or tap to choose","Paint over faces, number plates or private details to hide them","image/*")
+    +'<div id="blControls" style="display:none;margin-top:20px">'
+    +'<label class="flabel">Hide style</label><div class="togglerow" id="blModes" style="margin-bottom:18px">'
+    +'<button class="toggle" data-m="pixel" aria-pressed="true">Pixelate</button>'
+    +'<button class="toggle" data-m="blur" aria-pressed="false">Blur</button>'
+    +'<button class="toggle" data-m="black" aria-pressed="false">Black box</button></div>'
+    +rangeF("blBrush","Brush size",2,20,7,"% of width")
+    +rangeF("blStrength","Strength",4,60,22,"")
+    +'<div class="btnrow"><button class="btn accent" id="blDownload" style="flex:1">Download photo</button>'
+    +'<button class="btn secondary" id="blUndo">Undo</button>'
+    +'<button class="btn secondary" id="blReset">Reset</button></div>'
+    +'<p class="hint">Tip: pixelate and black box hide details permanently. Light blur can sometimes be reversed — use strong settings for sensitive info.</p>'
+    +'</div></div>'
+    +'<div><canvas id="blStage" class="stage-canvas" style="display:none"></canvas>'
+    +'<p class="hint" id="blHint">Preview appears here — paint with your finger or mouse.</p></div>'
+    +'</div>');
+  var st={src:null,work:null,mode:"pixel",history:[]};
+  var stage=$("#blStage",body);
+  bindDrop(body,"bl",function(files){
+    hideMsg("blMsg");
+    loadImg(files[0]).then(function(s){
+      st.src=s;st.history=[];
+      st.work=mkCanvas(s.w,s.h);st.work.getContext("2d").drawImage(s.img,0,0);
+      $("#blControls",body).style.display="block";stage.style.display="block";$("#blHint",body).style.display="none";
+      render();
+    }).catch(function(){showMsg("blMsg","Could not read that image.")});
+  });
+  function render(){
+    if(!st.work)return;
+    var dw=Math.min(1000,st.work.width);stage.width=dw;stage.height=Math.round(st.work.height*dw/st.work.width);
+    stage.getContext("2d").drawImage(st.work,0,0,stage.width,stage.height);
+  }
+  function snapshot(){
+    var c=mkCanvas(st.work.width,st.work.height);c.getContext("2d").drawImage(st.work,0,0);
+    st.history.push(c);if(st.history.length>12)st.history.shift();
+  }
+  function paint(cx,cy){
+    var ctx=st.work.getContext("2d"),W=st.work.width,H=st.work.height;
+    var r=W*$("#blBrush",body).value/200,strength=+$("#blStrength",body).value;
+    var x=Math.max(0,cx-r),y=Math.max(0,cy-r),w=Math.min(W-x,r*2),h=Math.min(H-y,r*2);
+    if(w<2||h<2)return;
+    if(st.mode==="black"){ctx.fillStyle="#0a0f14";ctx.fillRect(x,y,w,h)}
+    else if(st.mode==="pixel"){
+      var block=Math.max(4,strength),sw=Math.max(1,Math.round(w/block)),sh=Math.max(1,Math.round(h/block));
+      var tmp=mkCanvas(sw,sh);tmp.getContext("2d").drawImage(st.work,x,y,w,h,0,0,sw,sh);
+      ctx.imageSmoothingEnabled=false;ctx.drawImage(tmp,0,0,sw,sh,x,y,w,h);ctx.imageSmoothingEnabled=true;
+    }else{
+      var tmp2=mkCanvas(w,h),tctx=tmp2.getContext("2d");
+      try{tctx.filter="blur("+Math.max(2,strength/2)+"px)"}catch(e){}
+      tctx.drawImage(st.work,x,y,w,h,0,0,w,h);
+      ctx.drawImage(tmp2,x,y);
+    }
+    render();
+  }
+  stagePointer(stage,function(type,p){
+    if(!st.work)return;
+    var x=p.x/stage.width*st.work.width,y=p.y/stage.height*st.work.height;
+    if(type==="down"){snapshot();paint(x,y)}
+    else if(type==="move")paint(x,y);
+  });
+  $("#blModes",body).addEventListener("click",function(e){
+    var b=e.target.closest("[data-m]");if(!b)return;
+    $$("#blModes .toggle",body).forEach(function(t){t.setAttribute("aria-pressed",t===b?"true":"false")});
+    st.mode=b.getAttribute("data-m");
+  });
+  $("#blBrush",body).addEventListener("input",function(){$("#blBrushVal",body).textContent=this.value+"% of width"});
+  $("#blStrength",body).addEventListener("input",function(){$("#blStrengthVal",body).textContent=this.value});
+  $("#blUndo",body).addEventListener("click",function(){
+    var prev=st.history.pop();if(!prev){toast("Nothing to undo");return}
+    st.work=prev;render();
+  });
+  $("#blReset",body).addEventListener("click",function(){
+    if(!st.src)return;snapshot();
+    st.work=mkCanvas(st.src.w,st.src.h);st.work.getContext("2d").drawImage(st.src.img,0,0);render();
+  });
+  $("#blDownload",body).addEventListener("click",function(){
+    if(st.work)dlCanvas(st.work,baseName(st.src.file.name)+"-hidden.jpg","image/jpeg",0.92);
+  });
+};
+
+BUILDERS.collage=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +dropHTML("co","Drop 2–9 photos here, or tap to choose","Photos fill the grid in the order you pick them","image/*",true)
+    +'<div id="coControls" style="display:none;margin-top:20px">'
+    +selF("coLayout","Layout",'<option value="auto">Auto grid</option><option value="row">One row</option><option value="col">One column</option><option value="2">2 columns</option><option value="3">3 columns</option>')
+    +rangeF("coGap","Spacing",0,60,14," px")
+    +colorF("coBg","Background colour","#ffffff")
+    +'<div id="coList"></div>'
+    +'<div class="btnrow"><button class="btn accent" id="coDownload" style="flex:1">Download collage PNG</button>'
+    +'<button class="btn secondary" id="coClear">Clear</button></div>'
+    +'</div></div>'
+    +'<div><canvas id="coStage" class="stage-canvas" style="display:none"></canvas>'
+    +'<p class="hint" id="coHint">Your collage preview will appear here.</p></div>'
+    +'</div>');
+  var items=[],stage=$("#coStage",body);
+  bindDrop(body,"co",function(files){
+    hideMsg("coMsg");
+    var imgs=files.filter(function(f){return /^image\//.test(f.type)}).slice(0,9-items.length);
+    if(!imgs.length){showMsg("coMsg",items.length>=9?"Maximum 9 photos — remove one first.":"Those files are not images.");return}
+    imgs.forEach(function(f){loadImg(f).then(function(s){items.push(s);render()}).catch(function(){})});
+  });
+  function grid(){
+    var n=items.length,layout=$("#coLayout",body).value,cols;
+    if(layout==="row")cols=n;else if(layout==="col")cols=1;
+    else if(layout==="2")cols=Math.min(2,n);else if(layout==="3")cols=Math.min(3,n);
+    else cols=n<=2?n:n<=4?2:3;
+    return{cols:cols,rows:Math.ceil(n/cols)};
+  }
+  function draw(ctx,W,H){
+    var g=grid(),gap=+$("#coGap",body).value*(W/1600);
+    ctx.fillStyle=$("#coBg",body).value;ctx.fillRect(0,0,W,H);
+    var cw=(W-gap*(g.cols+1))/g.cols,ch=(H-gap*(g.rows+1))/g.rows;
+    items.forEach(function(s,i){
+      var x=gap+(i%g.cols)*(cw+gap),y=gap+Math.floor(i/g.cols)*(ch+gap);
+      drawCover(ctx,s.img,x,y,cw,ch);
+    });
+  }
+  function render(){
+    $("#coControls",body).style.display=items.length?"block":"none";
+    $("#coList",body).innerHTML=items.length?'<div class="file-list">'+items.map(function(s,i){
+      return '<div class="file-row"><img src="'+s.url+'" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px"><span class="file-meta"><b>'+esc(s.file.name)+'</b></span><span class="file-actions"><button class="copy-mini" data-rm="'+i+'">✕</button></span></div>';
+    }).join("")+"</div>":"";
+    $$("[data-rm]",body).forEach(function(b){b.addEventListener("click",function(){items.splice(+b.getAttribute("data-rm"),1);render()})});
+    if(items.length<2){stage.style.display="none";$("#coHint",body).style.display="block";$("#coHint",body).textContent=items.length?"Add at least one more photo.":"Your collage preview will appear here.";return}
+    var g=grid();stage.width=1000;stage.height=Math.round(1000*g.rows/g.cols*0.82);
+    stage.style.display="block";$("#coHint",body).style.display="none";
+    draw(stage.getContext("2d"),stage.width,stage.height);
+  }
+  $("#coLayout",body).addEventListener("change",render);
+  $("#coGap",body).addEventListener("input",function(){$("#coGapVal",body).textContent=this.value+" px";render()});
+  bindColor(body,"coBg",render);
+  $("#coClear",body).addEventListener("click",function(){items=[];render()});
+  $("#coDownload",body).addEventListener("click",function(){
+    if(items.length<2){showMsg("coMsg","Add at least 2 photos first.");return}
+    var g=grid(),W=1800,H=Math.round(W*g.rows/g.cols*0.82);
+    var c=mkCanvas(W,H);draw(c.getContext("2d"),W,H);
+    dlCanvas(c,"tooljaldi-collage.png","image/png");
+  });
+};
+
+BUILDERS.filters=function(body){
+  var sliders=[["fiBright","Brightness",40,180,100,"%"],["fiContrast","Contrast",40,180,100,"%"],["fiSat","Saturation",0,220,100,"%"],["fiGray","Grayscale",0,100,0,"%"],["fiSepia","Sepia",0,100,0,"%"],["fiHue","Hue shift",0,360,0,"°"]];
+  body.innerHTML=panel('<div class="cols"><div>'
+    +dropHTML("fi","Drop a photo here, or tap to choose","Adjust sliders or tap a preset — download when it looks right","image/*")
+    +'<div id="fiControls" style="display:none;margin-top:20px">'
+    +'<label class="flabel">One-tap presets</label><div class="togglerow" id="fiPresets" style="margin-bottom:18px">'
+    +'<button class="toggle" data-p="100,100,100,0,0,0">Original</button><button class="toggle" data-p="108,112,165,0,0,0">Vivid</button>'
+    +'<button class="toggle" data-p="106,104,118,0,38,0">Warm</button><button class="toggle" data-p="104,118,0,100,0,0">Mono</button>'
+    +'<button class="toggle" data-p="102,92,72,0,62,0">Vintage</button><button class="toggle" data-p="96,122,128,0,0,0">Punchy</button>'
+    +'<button class="toggle" data-p="114,88,82,0,12,0">Soft</button></div>'
+    +sliders.map(function(s){return rangeF(s[0],s[1],s[2],s[3],s[4],s[5])}).join("")
+    +'<div class="btnrow"><button class="btn accent" id="fiDownload" style="flex:1">Download edited photo</button></div>'
+    +'</div></div>'
+    +'<div><canvas id="fiStage" class="stage-canvas" style="display:none"></canvas>'
+    +'<p class="hint" id="fiHint">Preview appears here.</p></div>'
+    +'</div>');
+  var st={src:null},stage=$("#fiStage",body);
+  function filterStr(){
+    return "brightness("+$("#fiBright",body).value+"%) contrast("+$("#fiContrast",body).value+"%) saturate("+$("#fiSat",body).value+"%) grayscale("+$("#fiGray",body).value+"%) sepia("+$("#fiSepia",body).value+"%) hue-rotate("+$("#fiHue",body).value+"deg)";
+  }
+  function draw(ctx,w,h){ctx.filter=filterStr();ctx.drawImage(st.src.img,0,0,w,h);ctx.filter="none"}
+  function render(){
+    if(!st.src)return;
+    var dw=Math.min(1000,st.src.w);stage.width=dw;stage.height=Math.round(st.src.h*dw/st.src.w);
+    draw(stage.getContext("2d"),stage.width,stage.height);
+  }
+  bindDrop(body,"fi",function(files){
+    hideMsg("fiMsg");
+    loadImg(files[0]).then(function(s){
+      st.src=s;$("#fiControls",body).style.display="block";stage.style.display="block";$("#fiHint",body).style.display="none";render();
+    }).catch(function(){showMsg("fiMsg","Could not read that image.")});
+  });
+  sliders.forEach(function(s){
+    $("#"+s[0],body).addEventListener("input",function(){$("#"+s[0]+"Val",body).textContent=this.value+s[5];render()});
+  });
+  $("#fiPresets",body).addEventListener("click",function(e){
+    var b=e.target.closest("[data-p]");if(!b)return;
+    var vals=b.getAttribute("data-p").split(",");
+    sliders.forEach(function(s,i){$("#"+s[0],body).value=vals[i];$("#"+s[0]+"Val",body).textContent=vals[i]+s[5]});
+    render();
+  });
+  $("#fiDownload",body).addEventListener("click",function(){
+    if(!st.src)return;
+    var c=mkCanvas(st.src.w,st.src.h);draw(c.getContext("2d"),c.width,c.height);
+    dlCanvas(c,baseName(st.src.file.name)+"-edited.jpg","image/jpeg",0.92);
+  });
+};
+
+BUILDERS.bgcolor=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +dropHTML("bg","Drop a photo here, or tap to choose","Best on plain white/solid backgrounds — passport, product and document photos","image/*")
+    +'<div id="bgControls" style="display:none;margin-top:20px">'
+    +colorF("bgColor","New background colour","#2f7fd0")
+    +'<div class="togglerow" style="margin-bottom:16px">'
+    +'<button class="toggle" data-c="#ffffff">White</button><button class="toggle" data-c="#2f7fd0">Blue</button>'
+    +'<button class="toggle" data-c="#c8f169">Lime</button><button class="toggle" data-c="#ffd23f">Yellow</button>'
+    +'<button class="toggle" data-c="#f27bb5">Pink</button><button class="toggle" data-c="#101820">Black</button></div>'
+    +rangeF("bgTol","Tolerance (how much counts as background)",10,220,90,"")
+    +'<div class="btnrow"><button class="btn accent" id="bgDownload" style="flex:1">Download photo</button></div>'
+    +'<p class="hint">Honest note: this replaces colours similar to the corners. Busy backgrounds, hair edges and shadows will not cut out cleanly like AI tools — plain backgrounds work great.</p>'
+    +'</div></div>'
+    +'<div><canvas id="bgStage" class="stage-canvas" style="display:none"></canvas>'
+    +'<p class="hint" id="bgHint">Preview appears here.</p></div>'
+    +'</div>');
+  var st={src:null},stage=$("#bgStage",body),timer=null;
+  function renderFull(){
+    if(!st.src)return null;
+    var c=mkCanvas(st.src.w,st.src.h);
+    c.getContext("2d").drawImage(st.src.img,0,0);
+    whitenBg(c,+$("#bgTol",body).value,$("#bgColor",body).value);
+    return c;
+  }
+  function render(){
+    if(!st.src)return;
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      var dw=Math.min(900,st.src.w),dh=Math.round(st.src.h*dw/st.src.w);
+      stage.width=dw;stage.height=dh;
+      var ctx=stage.getContext("2d");ctx.drawImage(st.src.img,0,0,dw,dh);
+      whitenBg(stage,+$("#bgTol",body).value,$("#bgColor",body).value);
+    },60);
+  }
+  bindDrop(body,"bg",function(files){
+    hideMsg("bgMsg");
+    loadImg(files[0]).then(function(s){
+      st.src=s;$("#bgControls",body).style.display="block";stage.style.display="block";$("#bgHint",body).style.display="none";render();
+    }).catch(function(){showMsg("bgMsg","Could not read that image.")});
+  });
+  bindColor(body,"bgColor",render);
+  $$("[data-c]",body).forEach(function(b){b.addEventListener("click",function(){
+    $("#bgColor",body).value=b.getAttribute("data-c");
+    $("#bgColorHex",body).value=b.getAttribute("data-c").toUpperCase();render();
+  })});
+  $("#bgTol",body).addEventListener("input",function(){$("#bgTolVal",body).textContent=this.value;render()});
+  $("#bgDownload",body).addEventListener("click",function(){
+    var c=renderFull();if(c)dlCanvas(c,baseName(st.src.file.name)+"-bg.jpg","image/jpeg",0.92);
+  });
+};
+
+
+/* ----- Pack B: UAE + India calculators ----- */
+BUILDERS.uaesalary=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +numF("usBasic","Basic salary (AED / month)",3000)
+    +numF("usHousing","Housing allowance (AED)",1000)
+    +numF("usTransport","Transport allowance (AED)",500)
+    +numF("usOther","Other allowances (AED)",0)
+    +numF("usDeduct","Monthly deductions (AED)",0)
+    +'<p class="hint">Basic salary matters most: UAE gratuity and leave pay are calculated on basic only, not allowances.</p>'
+    +'</div><div id="usOut"></div></div>');
+  function calc(){
+    var basic=numVal(body,"usBasic")||0,house=numVal(body,"usHousing")||0,trans=numVal(body,"usTransport")||0,
+        other=numVal(body,"usOther")||0,ded=numVal(body,"usDeduct")||0;
+    var gross=basic+house+trans+other,net=gross-ded,annual=net*12;
+    var daily=annual/365,hourly=daily/8;
+    $("#usOut",body).innerHTML=
+      '<div class="result-hero"><div class="r-label">Monthly take-home</div><div class="r-value">'+fmtAED(net)+'</div></div>'
+      +'<div style="margin-top:18px">'+kvRows([
+        ["Gross monthly",fmtAED(gross)],
+        ["Annual package",fmtAED(annual)],
+        ["Per day (annual ÷ 365)",fmtAED(daily)],
+        ["Per hour (8-hour day)",fmtAED(hourly)],
+        ["Basic share of gross",gross>0?(basic/gross*100).toFixed(1)+"%":"—"],
+        ["Approx. in INR (at ₹23/AED, editable in converter)",fmtINR(net*23)]
+      ])+'</div>'
+      +'<p class="hint">A healthy structure usually keeps basic at 50%+ of gross — a higher basic means higher gratuity when you leave.</p>';
+  }
+  ["usBasic","usHousing","usTransport","usOther","usDeduct"].forEach(function(id){$("#"+id,body).addEventListener("input",calc)});
+  calc();
+};
+
+BUILDERS.notice=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +F("ntDate","Resignation date",'<input type="date" id="ntDate" value="'+isoDate(todayLocal())+'">')
+    +'<label class="flabel">Notice period</label><div class="togglerow" id="ntPresets" style="margin-bottom:18px">'
+    +'<button class="toggle" data-d="30" aria-pressed="true">30 days</button><button class="toggle" data-d="60" aria-pressed="false">60 days</button>'
+    +'<button class="toggle" data-d="90" aria-pressed="false">90 days</button></div>'
+    +numF("ntDays","Or enter notice days",30,'min="1" max="365" step="1"')
+    +'<p class="hint">Counting from the day after resignation, as most UAE contracts do. Confirm with your HR — some companies count the resignation day itself.</p>'
+    +'</div><div id="ntOut"></div></div>');
+  function calc(){
+    var start=parseLocalDate($("#ntDate",body).value),days=Math.round(numVal(body,"ntDays"));
+    if(!start||!isFinite(days)||days<1){$("#ntOut",body).innerHTML='<p class="hint">Pick a resignation date and notice days.</p>';return}
+    var last=new Date(start);last.setDate(last.getDate()+days);
+    var remaining=daysBetween(todayLocal(),last);
+    var served=days-remaining;
+    $("#ntOut",body).innerHTML=
+      '<div class="result-hero"><div class="r-label">Last working day</div><div class="r-value" style="font-size:clamp(26px,4.5vw,38px)">'+dateStr(last)+'</div>'
+      +'<div class="r-label">'+last.toLocaleDateString("en-GB",{weekday:"long"})+'</div></div>'
+      +'<div style="margin-top:18px">'+kvRows([
+        ["Notice starts",dateStr(new Date(start.getTime()+86400000))],
+        ["Total notice",days+" days ("+(days/7).toFixed(1)+" weeks)"],
+        ["Days remaining from today",remaining>0?remaining+" days":remaining===0?"Today is the last day":"Finished "+Math.abs(remaining)+" days ago"],
+        ["Progress",remaining>0?Math.max(0,Math.min(100,Math.round(served/days*100)))+"% served":"100%"]
+      ])+'</div>';
+  }
+  $("#ntPresets",body).addEventListener("click",function(e){
+    var b=e.target.closest("[data-d]");if(!b)return;
+    $$("#ntPresets .toggle",body).forEach(function(t){t.setAttribute("aria-pressed",t===b?"true":"false")});
+    $("#ntDays",body).value=b.getAttribute("data-d");calc();
+  });
+  $("#ntDate",body).addEventListener("change",calc);
+  $("#ntDays",body).addEventListener("input",calc);
+  calc();
+};
+
+BUILDERS.expiry=function(body){
+  var def=new Date(todayLocal());def.setDate(def.getDate()+180);
+  body.innerHTML=panel('<div class="cols"><div>'
+    +selF("exDoc","Document",'<option>UAE Residence Visa</option><option>Emirates ID</option><option>Passport</option><option>Driving Licence</option><option>Vehicle Registration (Mulkiya)</option><option>Tenancy / Ejari</option><option>Other document</option>')
+    +F("exDate","Expiry date",'<input type="date" id="exDate" value="'+isoDate(def)+'">')
+    +selF("exRemind","Remind me before expiry",'<option value="30">30 days before</option><option value="60" selected>60 days before</option><option value="90">90 days before</option><option value="7">7 days before</option>')
+    +'<div class="btnrow"><button class="btn accent" id="exIcs" style="flex:1">Download calendar reminder (.ics)</button></div>'
+    +'<p class="hint">The .ics file opens in Google Calendar, Apple Calendar and Outlook. Nothing is stored on any server.</p>'
+    +'</div><div id="exOut"></div></div>');
+  function calc(){
+    var exp=parseLocalDate($("#exDate",body).value);
+    if(!exp){$("#exOut",body).innerHTML="";return}
+    var left=daysBetween(todayLocal(),exp),doc=$("#exDoc",body).value;
+    var status,color;
+    if(left<0){status="EXPIRED — renew immediately";color="var(--danger)"}
+    else if(left<=30){status="Renew now — very close";color="var(--danger)"}
+    else if(left<=90){status="Renew soon — start the process";color="#d98a00"}
+    else{status="Safe for now";color="var(--ok)"}
+    var remind=new Date(exp);remind.setDate(remind.getDate()-parseInt($("#exRemind",body).value,10));
+    $("#exOut",body).innerHTML=
+      '<div class="result-hero"><div class="r-label">'+esc(doc)+' expires '+dateStr(exp)+'</div>'
+      +'<div class="r-value">'+(left>=0?left+" days left":Math.abs(left)+" days ago")+'</div>'
+      +'<div class="r-label" style="color:'+color+';font-size:15px">'+status+'</div></div>'
+      +'<div style="margin-top:18px">'+kvRows([
+        ["Expiry date",dateStr(exp)+" ("+exp.toLocaleDateString("en-GB",{weekday:"long"})+")"],
+        ["Reminder date",dateStr(remind)],
+        ["Approx. months left",left>0?(left/30.44).toFixed(1):"0"]
+      ])+'</div>';
+  }
+  ["exDoc","exRemind"].forEach(function(id){$("#"+id,body).addEventListener("change",calc)});
+  $("#exDate",body).addEventListener("change",calc);
+  $("#exIcs",body).addEventListener("click",function(){
+    var exp=parseLocalDate($("#exDate",body).value);if(!exp)return;
+    var remind=new Date(exp);remind.setDate(remind.getDate()-parseInt($("#exRemind",body).value,10));
+    var doc=$("#exDoc",body).value;
+    function icsDate(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")}
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ToolJaldi//Expiry Reminder//EN","BEGIN:VEVENT",
+      "UID:tooljaldi-"+Date.now()+"@tooljaldi","DTSTAMP:"+icsDate(todayLocal())+"T090000",
+      "DTSTART;VALUE=DATE:"+icsDate(remind),"DTEND;VALUE=DATE:"+icsDate(remind),
+      "SUMMARY:Renew "+doc+" — expires "+dateStr(exp),
+      "DESCRIPTION:Your "+doc+" expires on "+dateStr(exp)+". Start renewal now. Reminder created with ToolJaldi.",
+      "BEGIN:VALARM","TRIGGER:-PT9H","ACTION:DISPLAY","DESCRIPTION:Renew "+doc,"END:VALARM",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    downloadBlob(new Blob([ics],{type:"text/calendar"}),"expiry-reminder.ics");
+    toast("Calendar reminder downloaded");
+  });
+  calc();
+};
+
+BUILDERS.aedinr=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +numF("fxAmount","Amount (AED)",1000)
+    +numF("fxRate","Exchange rate — enter today's rate (₹ per 1 AED)",23.00,'step="0.01" min="0"')
+    +'<p class="hint">⚠️ This rate is an example, not a live rate. Check your exchange house / bank app and type today’s rate for an exact figure.</p>'
+    +'<div class="togglerow"><button class="toggle" id="fxSwap" aria-pressed="false">Switch: INR → AED</button></div>'
+    +'</div><div id="fxOut"></div></div>');
+  var reverse=false;
+  function calc(){
+    var amt=numVal(body,"fxAmount"),rate=numVal(body,"fxRate");
+    if(!isFinite(amt)||!isFinite(rate)||rate<=0){$("#fxOut",body).innerHTML='<p class="hint">Enter an amount and a rate above zero.</p>';return}
+    var result=reverse?amt/rate:amt*rate;
+    var rows=[100,500,1000,2000,5000,10000].map(function(v){
+      return [reverse?fmtINR(v):fmtAED(v),reverse?fmtAED(v/rate):fmtINR(v*rate)];
+    });
+    $("#fxOut",body).innerHTML=
+      '<div class="result-hero"><div class="r-label">'+(reverse?fmtINR(amt)+" =":fmtAED(amt)+" =")+'</div>'
+      +'<div class="r-value">'+(reverse?fmtAED(result):fmtINR(result))+'</div>'
+      +'<div class="r-label">at ₹'+rate.toFixed(2)+' per AED</div></div>'
+      +'<div style="margin-top:18px"><label class="flabel">Quick table</label>'+kvRows(rows)+'</div>';
+  }
+  $("#fxSwap",body).addEventListener("click",function(){
+    reverse=!reverse;
+    this.textContent=reverse?"Switch: AED → INR":"Switch: INR → AED";
+    this.setAttribute("aria-pressed",reverse?"true":"false");
+    $("label[for=fxAmount]",body).textContent=reverse?"Amount (INR ₹)":"Amount (AED)";
+    calc();
+  });
+  ["fxAmount","fxRate"].forEach(function(id){$("#"+id,body).addEventListener("input",calc)});
+  calc();
+};
+
+BUILDERS.gst=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +numF("gstAmt","Amount (₹)",10000)
+    +'<label class="flabel">GST rate</label><div class="togglerow" id="gstRates" style="margin-bottom:18px">'
+    +[5,12,18,28].map(function(r){return '<button class="toggle" data-r="'+r+'" aria-pressed="'+(r===18)+'">'+r+'%</button>'}).join("")+'</div>'
+    +selF("gstMode","Calculation",'<option value="add">Add GST to amount (exclusive)</option><option value="remove">Remove GST from amount (inclusive)</option>')
+    +selF("gstType","Sale type",'<option value="intra">Within state — CGST + SGST</option><option value="inter">Other state — IGST</option>')
+    +'</div><div id="gstOut"></div></div>');
+  var rate=18;
+  function calc(){
+    var amt=numVal(body,"gstAmt");
+    if(!isFinite(amt)||amt<0){$("#gstOut",body).innerHTML="";return}
+    var mode=$("#gstMode",body).value,type=$("#gstType",body).value;
+    var base,gst,total;
+    if(mode==="add"){base=amt;gst=amt*rate/100;total=amt+gst}
+    else{total=amt;base=amt/(1+rate/100);gst=total-base}
+    var rows=[["Base amount (without GST)",fmtINR(base)]];
+    if(type==="intra"){rows.push(["CGST ("+(rate/2)+"%)",fmtINR(gst/2)]);rows.push(["SGST ("+(rate/2)+"%)",fmtINR(gst/2)])}
+    else rows.push(["IGST ("+rate+"%)",fmtINR(gst)]);
+    rows.push(["Total GST",fmtINR(gst)]);
+    $("#gstOut",body).innerHTML=
+      '<div class="result-hero"><div class="r-label">Total with GST</div><div class="r-value">'+fmtINR(total)+'</div></div>'
+      +'<div style="margin-top:18px">'+kvRows(rows)+'</div>';
+  }
+  $("#gstRates",body).addEventListener("click",function(e){
+    var b=e.target.closest("[data-r]");if(!b)return;
+    $$("#gstRates .toggle",body).forEach(function(t){t.setAttribute("aria-pressed",t===b?"true":"false")});
+    rate=+b.getAttribute("data-r");calc();
+  });
+  $("#gstAmt",body).addEventListener("input",calc);
+  ["gstMode","gstType"].forEach(function(id){$("#"+id,body).addEventListener("change",calc)});
+  calc();
+};
+
+BUILDERS.sip=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +numF("sipAmt","Monthly SIP amount (₹)",5000,'min="100" step="100"')
+    +numF("sipYears","Time period (years)",15,'min="1" max="40" step="1"')
+    +numF("sipRate","Expected return (% per year)",12,'min="0" max="30" step="0.5"')
+    +'<p class="hint">Estimate only — mutual fund returns are market-linked and not guaranteed. Assumes investment at the start of each month.</p>'
+    +'</div><div id="sipOut"></div></div>');
+  function sipFV(p,years,ratePct){
+    var i=ratePct/1200,n=Math.round(years*12);
+    if(i===0)return p*n;
+    return p*((Math.pow(1+i,n)-1)/i)*(1+i);
+  }
+  function calc(){
+    var p=numVal(body,"sipAmt"),y=numVal(body,"sipYears"),r=numVal(body,"sipRate");
+    if(!isFinite(p)||!isFinite(y)||!isFinite(r)||p<=0||y<=0){$("#sipOut",body).innerHTML="";return}
+    var invested=p*y*12,maturity=sipFV(p,y,r),gains=maturity-invested;
+    var bars="",maxV=maturity;
+    for(var yr=1;yr<=y;yr++){
+      var inv=p*yr*12,val=sipFV(p,yr,r);
+      bars+='<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:130px" title="Year '+yr+': '+fmtINR(val)+'">'
+        +'<div style="background:var(--lime);border:1.5px solid var(--line);border-bottom:0;height:'+Math.max(2,(val-inv)/maxV*100)+'%"></div>'
+        +'<div style="background:var(--accent);border:1.5px solid var(--line);height:'+Math.max(2,inv/maxV*100)+'%"></div></div>';
+    }
+    $("#sipOut",body).innerHTML=
+      '<div class="result-hero"><div class="r-label">Estimated maturity value</div><div class="r-value">'+fmtINR(maturity)+'</div></div>'
+      +'<div style="margin-top:18px">'+statGrid([["You invest",fmtINR(invested)],["Est. gains",fmtINR(gains)],["Growth","+"+(invested?Math.round(gains/invested*100):0)+"%"]])+'</div>'
+      +'<div style="display:flex;gap:3px;align-items:flex-end;margin-top:22px">'+bars+'</div>'
+      +'<div class="split-legend"><span><span class="sw" style="background:var(--accent)"></span>Invested</span><span><span class="sw" style="background:var(--lime)"></span>Gains</span><span>Year 1 → '+y+'</span></div>';
+  }
+  ["sipAmt","sipYears","sipRate"].forEach(function(id){$("#"+id,body).addEventListener("input",calc)});
+  calc();
+};
+
+BUILDERS.incometax=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +numF("itGross","Gross annual salary / income (₹)",1275000,'min="0" step="1000"')
+    +numF("itStd","Standard deduction (₹)",75000,'min="0" step="1000"')
+    +numF("itOther","Other deductions (₹) — employer NPS etc.",0,'min="0" step="1000"')
+    +'<p class="hint">New regime, FY 2025-26 slabs: 0–4L nil · 4–8L 5% · 8–12L 10% · 12–16L 15% · 16–20L 20% · 20–24L 25% · above 24L 30%. Rebate up to ₹60,000 if taxable income ≤ ₹12L. Plus 4% cess. Estimate only — surcharge above ₹50L and marginal relief not included; confirm with a CA before filing.</p>'
+    +'</div><div id="itOut"></div></div>');
+  var slabs=[[400000,0],[800000,5],[1200000,10],[1600000,15],[2000000,20],[2400000,25],[Infinity,30]];
+  function calc(){
+    var gross=numVal(body,"itGross")||0,std=numVal(body,"itStd")||0,other=numVal(body,"itOther")||0;
+    var taxable=Math.max(0,gross-std-other),tax=0,prev=0,rows=[];
+    slabs.forEach(function(s){
+      var upper=s[0],rate=s[1];
+      if(taxable>prev){
+        var amt=Math.min(taxable,upper)-prev,t=amt*rate/100;tax+=t;
+        if(amt>0)rows.push([(prev/100000)+"–"+(upper===Infinity?"∞":upper/100000)+" L @ "+rate+"%",fmtINR(t)]);
+      }
+      prev=upper;
+    });
+    var rebate=taxable<=1200000?Math.min(tax,60000):0;
+    var afterRebate=tax-rebate,cess=afterRebate*0.04,total=afterRebate+cess;
+    rows.push(["Tax before rebate",fmtINR(tax)]);
+    if(rebate>0)rows.push(["Rebate u/s 87A","− "+fmtINR(rebate)]);
+    rows.push(["Health & education cess (4%)",fmtINR(cess)]);
+    $("#itOut",body).innerHTML=
+      '<div class="result-hero"><div class="r-label">Estimated total tax</div><div class="r-value">'+fmtINR(total)+'</div>'
+      +'<div class="r-label">Taxable income '+fmtINR(taxable)+' · effective rate '+(gross?((total/gross*100).toFixed(2)):"0")+'%</div></div>'
+      +'<div style="margin-top:18px">'+kvRows(rows)+'</div>'
+      +(total===0&&taxable>0?'<p class="hint">🎉 Zero tax — the 87A rebate covers you at this income under the new regime.</p>':"");
+  }
+  ["itGross","itStd","itOther"].forEach(function(id){$("#"+id,body).addEventListener("input",calc)});
+  calc();
+};
+
+BUILDERS.ppf=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +numF("ppfAmt","Yearly deposit (₹)",150000,'min="500" max="150000" step="500"')
+    +numF("ppfYears","Time period (years)",15,'min="1" max="50" step="1"')
+    +numF("ppfRate","Interest rate (% per year)",7.1,'min="0" max="15" step="0.1"')
+    +'<p class="hint">PPF rate is set by the government and can change — 7.1% is the recent rate, edit it if needed. Assumes deposit at the start of each year; deposit before the 5th of the month to earn that month\'s interest. Max ₹1.5 lakh/year.</p>'
+    +'</div><div id="ppfOut"></div></div>');
+  function calc(){
+    var dep=numVal(body,"ppfAmt"),y=Math.round(numVal(body,"ppfYears")),r=numVal(body,"ppfRate");
+    if(!isFinite(dep)||!isFinite(y)||!isFinite(r)||dep<=0||y<=0){$("#ppfOut",body).innerHTML="";return}
+    var bal=0;
+    for(var i=0;i<y;i++)bal=(bal+dep)*(1+r/100);
+    var invested=dep*y,interest=bal-invested;
+    $("#ppfOut",body).innerHTML=
+      '<div class="result-hero"><div class="r-label">Maturity amount</div><div class="r-value">'+fmtINR(bal)+'</div></div>'
+      +'<div style="margin-top:18px">'+statGrid([["You deposit",fmtINR(invested)],["Interest earned",fmtINR(interest)],["Tax","EEE — tax-free"]])+'</div>'
+      +'<p class="hint">PPF interest and maturity are fully tax-free in India. Account matures in 15 years and can be extended in 5-year blocks.</p>';
+  }
+  ["ppfAmt","ppfYears","ppfRate"].forEach(function(id){$("#"+id,body).addEventListener("input",calc)});
+  calc();
+};
+
+
+/* ----- Pack C: WhatsApp + shop tools ----- */
+BUILDERS.walink=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +'<div class="field-grid">'
+    +selF("waCode","Country code",'<option value="971">🇦🇪 +971 UAE</option><option value="91">🇮🇳 +91 India</option><option value="92">🇵🇰 +92 Pakistan</option><option value="966">🇸🇦 +966 Saudi</option><option value="880">🇧🇩 +880 Bangladesh</option><option value="94">🇱🇰 +94 Sri Lanka</option><option value="977">🇳🇵 +977 Nepal</option><option value="974">🇶🇦 +974 Qatar</option><option value="968">🇴🇲 +968 Oman</option><option value="965">🇰🇼 +965 Kuwait</option><option value="973">🇧🇭 +973 Bahrain</option>')
+    +txtF("waNum","WhatsApp number","","5x xxx xxxx","tel")+'</div>'
+    +F("waMsgText","Prefilled message (optional)",'<textarea id="waMsgText" rows="3" placeholder="Hi! I saw your offer and want to order…">Hi! I want to know more about your offer.</textarea>')
+    +msgHTML("waMsg")
+    +'<label class="flabel">Your chat link</label><div class="big-output" id="waOut" style="font-size:16px">Enter a number above</div>'
+    +'<div class="btnrow"><button class="btn accent" id="waCopy" style="flex:1">Copy link</button>'
+    +'<a class="btn secondary" id="waOpen" target="_blank" rel="noopener" href="#" style="text-decoration:none">Open in WhatsApp</a></div>'
+    +'</div><div style="text-align:center"><div class="qr-stage" id="waQr" style="min-height:260px"><p class="hint" style="margin:0">QR code for your link appears here — print it for your shop counter.</p></div>'
+    +'<div class="btnrow"><button class="btn secondary" id="waQrDl" style="flex:1">Download QR PNG</button></div></div></div>');
+  var link="";
+  function calc(){
+    var num=$("#waNum",body).value.replace(/\D/g,"").replace(/^0+/,"");
+    var code=$("#waCode",body).value,msg=$("#waMsgText",body).value.trim();
+    if(num.length<6){link="";$("#waOut",body).textContent="Enter a valid number above";return}
+    hideMsg("waMsg");
+    link="https://wa.me/"+code+num+(msg?"?text="+encodeURIComponent(msg):"");
+    $("#waOut",body).textContent=link;
+    $("#waOpen",body).href=link;
+    renderQR($("#waQr",body),link,240);
+  }
+  ["waNum","waMsgText"].forEach(function(id){$("#"+id,body).addEventListener("input",calc)});
+  $("#waCode",body).addEventListener("change",calc);
+  $("#waCopy",body).addEventListener("click",function(){
+    if(!link){showMsg("waMsg","Enter a valid WhatsApp number first.");return}
+    copyText(link,"WhatsApp link copied");
+  });
+  $("#waQrDl",body).addEventListener("click",function(){
+    if(!link){showMsg("waMsg","Enter a valid WhatsApp number first.");return}
+    qrDownload($("#waQr",body),"whatsapp-qr.png");
+  });
+};
+
+BUILDERS.upiqr=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +txtF("upiId","Your UPI ID","","yourname@okhdfcbank")
+    +txtF("upiName","Payee name (shop / your name)","","Sharma General Store")
+    +'<div class="field-grid">'+numF("upiAmt","Amount ₹ (optional)",0,'min="0" step="1"')
+    +txtF("upiNote","Note (optional)","","Payment")+'</div>'
+    +msgHTML("upiMsg")
+    +'<p class="hint">Use your own UPI ID from GPay / PhonePe / Paytm. Test with ₹1 first before printing for your counter.</p>'
+    +'<label class="flabel">UPI link inside the QR</label><div class="big-output" id="upiOut" style="font-size:14px">Enter your UPI ID above</div>'
+    +'</div><div style="text-align:center"><div class="qr-stage" id="upiQr" style="min-height:260px"><p class="hint" style="margin:0">Your payment QR appears here.</p></div>'
+    +'<div class="btnrow"><button class="btn accent" id="upiDl" style="flex:1">Download QR PNG</button></div></div></div>');
+  var link="";
+  function calc(){
+    var id=$("#upiId",body).value.trim(),name=$("#upiName",body).value.trim(),
+        amt=numVal(body,"upiAmt"),note=$("#upiNote",body).value.trim();
+    if(!/^[\w.\-]{2,}@[a-zA-Z]{2,}/.test(id)){link="";$("#upiOut",body).textContent="Enter a valid UPI ID (like name@okaxis)";return}
+    hideMsg("upiMsg");
+    link="upi://pay?pa="+encodeURIComponent(id)
+      +(name?"&pn="+encodeURIComponent(name):"")
+      +(isFinite(amt)&&amt>0?"&am="+amt.toFixed(2):"")
+      +"&cu=INR"+(note?"&tn="+encodeURIComponent(note):"");
+    $("#upiOut",body).textContent=link;
+    renderQR($("#upiQr",body),link,240);
+  }
+  ["upiId","upiName","upiAmt","upiNote"].forEach(function(id){$("#"+id,body).addEventListener("input",calc)});
+  $("#upiDl",body).addEventListener("click",function(){
+    if(!link){showMsg("upiMsg","Enter a valid UPI ID first.");return}
+    qrDownload($("#upiQr",body),"upi-qr.png");
+  });
+};
+
+BUILDERS.barcode=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +selF("bcType","Barcode type",'<option value="CODE128">Code 128 — any text / SKU</option><option value="EAN13">EAN-13 — retail products (12–13 digits)</option><option value="CODE39">Code 39 — labels</option>')
+    +txtF("bcText","Text / number","TOOLJALDI-123","Product code")
+    +msgHTML("bcErr")
+    +rangeF("bcHeight","Bar height",40,160,90," px")
+    +'<div class="btnrow"><button class="btn accent" id="bcPng" style="flex:1">Download PNG</button>'
+    +'<button class="btn secondary" id="bcSvg">Download SVG</button></div>'
+    +'<p class="hint">EAN-13: enter 12 digits and the check digit is added for you, or enter all 13 to validate.</p>'
+    +'</div><div style="text-align:center"><div class="qr-stage" style="min-height:240px;background:#ffffff"><svg id="bcStage" role="img" aria-label="Barcode preview"></svg></div></div></div>');
+  var ready=false;
+  function ean13Check(d12){
+    var sum=0;
+    for(var i=0;i<12;i++)sum+=(+d12[i])*(i%2===0?1:3);
+    return (10-(sum%10))%10;
+  }
+  function render(){
+    var type=$("#bcType",body).value,text=$("#bcText",body).value.trim();
+    hideMsg("bcErr");
+    if(!text)return;
+    if(type==="EAN13"){
+      var digits=text.replace(/\D/g,"");
+      if(digits.length===12){text=digits+ean13Check(digits);$("#bcText",body).value=text}
+      else if(digits.length===13){
+        if(ean13Check(digits.slice(0,12))!==+digits[12]){showMsg("bcErr","Invalid EAN-13 check digit — it should end with "+ean13Check(digits.slice(0,12))+".");return}
+        text=digits;
+      }else{showMsg("bcErr","EAN-13 needs 12 or 13 digits — you entered "+digits.length+".");return}
+    }
+    loadScriptOnce("https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js").then(function(){
+      try{
+        JsBarcode("#bcStage",text,{format:type,height:+$("#bcHeight",body).value,width:2.4,displayValue:true,fontSize:18,margin:14,background:"#ffffff",lineColor:"#101820"});
+        ready=true;
+      }catch(e){showMsg("bcErr","That text cannot be encoded as "+type+". Try Code 128 for mixed text.")}
+    }).catch(function(){showMsg("bcErr","Barcode library could not load. Check your connection and try again.")});
+  }
+  var timer=null;
+  function queue(){clearTimeout(timer);timer=setTimeout(render,250)}
+  $("#bcText",body).addEventListener("input",queue);
+  $("#bcType",body).addEventListener("change",render);
+  $("#bcHeight",body).addEventListener("input",function(){$("#bcHeightVal",body).textContent=this.value+" px";queue()});
+  function svgString(){
+    var svg=$("#bcStage",body).cloneNode(true);
+    svg.setAttribute("xmlns","http://www.w3.org/2000/svg");
+    return new XMLSerializer().serializeToString(svg);
+  }
+  $("#bcSvg",body).addEventListener("click",function(){
+    if(!ready){toast("Generate a barcode first");return}
+    downloadBlob(new Blob([svgString()],{type:"image/svg+xml"}),"barcode.svg");toast("SVG downloaded");
+  });
+  $("#bcPng",body).addEventListener("click",function(){
+    if(!ready){toast("Generate a barcode first");return}
+    var img=new Image();
+    img.onload=function(){
+      var c=mkCanvas(img.naturalWidth*2,img.naturalHeight*2),ctx=c.getContext("2d");
+      ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+      ctx.drawImage(img,0,0,c.width,c.height);
+      dlCanvas(c,"barcode.png","image/png");
+    };
+    img.onerror=function(){toast("PNG export failed — download the SVG instead")};
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svgString());
+  });
+  render();
+};
+
+BUILDERS.pricetag=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +txtF("ptName","Product name","Basmati Rice 5kg","Product")
+    +'<div class="field-grid">'+numF("ptMrp","MRP / old price",499)+numF("ptOffer","Offer price",399)+'</div>'
+    +'<div class="field-grid">'
+    +selF("ptCur","Currency",'<option value="₹">₹ Rupee</option><option value="AED ">AED Dirham</option><option value="$">$ Dollar</option>')
+    +selF("ptCount","Tags on sheet",'<option value="8">8 tags</option><option value="12">12 tags</option><option value="4">4 big tags</option>')+'</div>'
+    +colorF("ptColor","Tag colour","#e0522e")
+    +'<div class="btnrow"><button class="btn accent" id="ptDownload" style="flex:1">Download printable sheet PNG</button></div>'
+    +'<p class="hint">Print on A4, cut along the lines. Discount % is calculated automatically.</p>'
+    +'</div><div style="text-align:center"><canvas id="ptStage" class="stage-canvas" style="max-width:340px;margin:0 auto"></canvas>'
+    +'<p class="hint">Single tag preview</p></div></div>');
+  var stage=$("#ptStage",body);
+  function drawTag(ctx,x,y,w,h){
+    var name=$("#ptName",body).value||"Product",mrp=numVal(body,"ptMrp")||0,offer=numVal(body,"ptOffer")||0,
+        cur=$("#ptCur",body).value,color=$("#ptColor",body).value;
+    var off=mrp>offer&&mrp>0?Math.round((mrp-offer)/mrp*100):0;
+    ctx.save();
+    ctx.fillStyle="#ffffff";ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle="#101820";ctx.lineWidth=Math.max(2,w*0.006);ctx.strokeRect(x,y,w,h);
+    ctx.fillStyle=color;ctx.fillRect(x,y,w,h*0.30);
+    ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.font="900 "+h*0.17+"px Archivo, sans-serif";
+    ctx.fillText(off>0?off+"% OFF":"SPECIAL PRICE",x+w/2,y+h*0.155);
+    ctx.fillStyle="#101820";ctx.font="800 "+h*0.13+"px Archivo, sans-serif";
+    var label=name;while(ctx.measureText(label).width>w*0.9&&label.length>4)label=label.slice(0,-2);
+    ctx.fillText(label,x+w/2,y+h*0.43);
+    ctx.font="900 "+h*0.24+"px Archivo, sans-serif";ctx.fillStyle=color;
+    ctx.fillText(cur+offer.toLocaleString("en-IN"),x+w/2,y+h*0.66);
+    if(mrp>offer){
+      ctx.font="700 "+h*0.12+"px Archivo, sans-serif";ctx.fillStyle="#5b6a75";
+      var mrpText="MRP "+cur+mrp.toLocaleString("en-IN");
+      ctx.fillText(mrpText,x+w/2,y+h*0.86);
+      var tw=ctx.measureText(mrpText).width;
+      ctx.strokeStyle="#e0522e";ctx.lineWidth=Math.max(2,h*0.012);
+      ctx.beginPath();ctx.moveTo(x+w/2-tw/2,y+h*0.86);ctx.lineTo(x+w/2+tw/2,y+h*0.86);ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function render(){stage.width=680;stage.height=440;drawTag(stage.getContext("2d"),4,4,672,432)}
+  ["ptName","ptMrp","ptOffer"].forEach(function(id){$("#"+id,body).addEventListener("input",render)});
+  $("#ptCur",body).addEventListener("change",render);
+  bindColor(body,"ptColor",render);
+  $("#ptDownload",body).addEventListener("click",function(){
+    var count=+$("#ptCount",body).value,cols=2,rows=count/2;
+    var W=1654,H=2339,gap=40; /* A4 @200dpi */
+    var c=mkCanvas(W,H),ctx=c.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+    var tw=(W-gap*(cols+1))/cols,th=(H-gap*(rows+1))/rows;
+    for(var r=0;r<rows;r++)for(var col=0;col<cols;col++)
+      drawTag(ctx,gap+col*(tw+gap),gap+r*(th+gap),tw,th);
+    dlCanvas(c,"price-tags.png","image/png");
+  });
+  render();
+};
+
+BUILDERS.poster=function(body){
+  var themes=[["#101820","#c8f169","#ffffff"],["#e0522e","#ffd23f","#ffffff"],["#0e7c66","#ffffff","#ffd23f"],["#7c6cf0","#ffffff","#ffd23f"],["#ffd23f","#101820","#e0522e"]];
+  body.innerHTML=panel('<div class="cols"><div>'
+    +txtF("poShop","Shop / business name","Fresh Mart","Your shop")
+    +txtF("poHead","Big offer text","50% OFF","e.g. BUY 1 GET 1 FREE")
+    +txtF("poSub","Sub text","On all groceries — this weekend only","Details")
+    +txtF("poPhone","Phone / WhatsApp (optional)","","+971 5x xxx xxxx","tel")
+    +'<label class="flabel">Colour theme</label><div class="togglerow" id="poThemes" style="margin-bottom:18px">'
+    +themes.map(function(t,i){return '<button class="toggle" data-t="'+i+'" aria-pressed="'+(i===0)+'" style="background:'+t[0]+';color:'+t[1]+';border-color:var(--line)">Theme '+(i+1)+'</button>'}).join("")+'</div>'
+    +selF("poSize","Size",'<option value="1080,1080">Square post 1080×1080</option><option value="1080,1920">Story / status 1080×1920</option><option value="1200,628">Wide banner 1200×628</option>')
+    +'<div class="btnrow"><button class="btn accent" id="poDownload" style="flex:1">Download poster PNG</button></div>'
+    +'</div><div style="text-align:center"><canvas id="poStage" class="stage-canvas" style="max-width:360px;margin:0 auto"></canvas></div></div>');
+  var theme=0,stage=$("#poStage",body);
+  function wrap(ctx,text,maxW){
+    var words=text.split(/\s+/),lines=[],line="";
+    words.forEach(function(w){
+      var test=line?line+" "+w:w;
+      if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test;
+    });
+    if(line)lines.push(line);
+    return lines;
+  }
+  function draw(ctx,W,H){
+    var t=themes[theme],shop=$("#poShop",body).value||"Your Shop",
+        head=$("#poHead",body).value||"BIG OFFER",sub=$("#poSub",body).value||"",phone=$("#poPhone",body).value.trim();
+    ctx.fillStyle=t[0];ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=t[1];
+    ctx.beginPath();ctx.arc(W*0.92,H*0.06,W*0.34,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(W*0.04,H*0.97,W*0.26,0,Math.PI*2);ctx.fill();
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillStyle=t[2];ctx.font="800 "+W*0.052+"px Archivo, sans-serif";
+    ctx.fillText(shop.toUpperCase(),W/2,H*0.14);
+    ctx.fillStyle=t[1];ctx.fillRect(W*0.42,H*0.185,W*0.16,Math.max(4,H*0.008));
+    var size=W*0.17;ctx.font="900 "+size+"px Archivo, sans-serif";
+    while(wrap(ctx,head,W*0.86).length>3&&size>W*0.06){size*=0.9;ctx.font="900 "+size+"px Archivo, sans-serif"}
+    var lines=wrap(ctx,head,W*0.86),lh=size*1.08,y=H*0.44-(lines.length-1)*lh/2;
+    lines.forEach(function(l,i){ctx.fillText(l,W/2,y+i*lh)});
+    ctx.fillStyle=t[2];ctx.font="650 "+W*0.045+"px Archivo, sans-serif";
+    wrap(ctx,sub,W*0.82).slice(0,3).forEach(function(l,i){ctx.fillText(l,W/2,H*0.70+i*W*0.06)});
+    if(phone){
+      ctx.font="900 "+W*0.05+"px Archivo, sans-serif";
+      var tw=ctx.measureText(phone).width+W*0.1;
+      ctx.fillStyle=t[1];
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(W/2-tw/2,H*0.845,tw,H*0.075,H*0.04);else ctx.rect(W/2-tw/2,H*0.845,tw,H*0.075);
+      ctx.fill();
+      ctx.fillStyle=t[0];ctx.fillText(phone,W/2,H*0.883);
+    }
+  }
+  function render(){
+    var p=$("#poSize",body).value.split(",").map(Number);
+    stage.width=p[0];stage.height=p[1];
+    draw(stage.getContext("2d"),p[0],p[1]);
+  }
+  ["poShop","poHead","poSub","poPhone"].forEach(function(id){$("#"+id,body).addEventListener("input",render)});
+  $("#poSize",body).addEventListener("change",render);
+  $("#poThemes",body).addEventListener("click",function(e){
+    var b=e.target.closest("[data-t]");if(!b)return;
+    theme=+b.getAttribute("data-t");
+    $$("#poThemes .toggle",body).forEach(function(t){t.setAttribute("aria-pressed",t===b?"true":"false")});
+    render();
+  });
+  $("#poDownload",body).addEventListener("click",function(){dlCanvas(stage,"offer-poster.png","image/png")});
+  render();
+};
+
+BUILDERS.visitingcard=function(body){
+  var templates=[["#101820","#c8f169","#ffffff"],["#ffffff","#0e7c66","#101820"],["#0e7c66","#ffd23f","#ffffff"]];
+  body.innerHTML=panel('<div class="cols"><div>'
+    +txtF("vcName","Your name","Amir Qureshi","Full name")
+    +txtF("vcBiz","Business / role","ToolJaldi — Free Online Tools","Business name")
+    +'<div class="field-grid">'+txtF("vcPhone","Phone","","+971 5x xxx xxxx","tel")
+    +txtF("vcWa","WhatsApp (optional)","","Same as phone","tel")+'</div>'
+    +txtF("vcAddr","Address / city (optional)","","Al Ain, UAE")
+    +'<label class="flabel">Template</label><div class="togglerow" id="vcTpls" style="margin-bottom:18px">'
+    +templates.map(function(t,i){return '<button class="toggle" data-t="'+i+'" aria-pressed="'+(i===0)+'" style="background:'+t[0]+';color:'+t[2]+';border-color:var(--line)">Design '+(i+1)+'</button>'}).join("")+'</div>'
+    +'<div class="btnrow"><button class="btn accent" id="vcSingle" style="flex:1">Download card PNG</button>'
+    +'<button class="btn secondary" id="vcSheet">Printable sheet (10)</button></div>'
+    +'<p class="hint">Standard 3.5 × 2 inch card at 300 DPI. Print the sheet on A4 and cut, or send the single PNG to a print shop.</p>'
+    +'</div><div style="text-align:center"><canvas id="vcStage" class="stage-canvas" style="margin:0 auto"></canvas></div></div>');
+  var tpl=0,stage=$("#vcStage",body);
+  function draw(ctx,W,H){
+    var t=templates[tpl],name=$("#vcName",body).value||"Your Name",biz=$("#vcBiz",body).value||"",
+        phone=$("#vcPhone",body).value.trim(),wa=$("#vcWa",body).value.trim(),addr=$("#vcAddr",body).value.trim();
+    ctx.fillStyle=t[0];ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=t[1];ctx.fillRect(0,0,W*0.045,H);ctx.fillRect(0,H*0.90,W,H*0.10);
+    ctx.textAlign="left";ctx.textBaseline="middle";
+    var x=W*0.11;
+    ctx.fillStyle=t[2];ctx.font="900 "+H*0.155+"px Archivo, sans-serif";
+    ctx.fillText(name,x,H*0.30);
+    ctx.fillStyle=t[1];ctx.font="800 "+H*0.082+"px Archivo, sans-serif";
+    ctx.fillText(biz,x,H*0.47);
+    ctx.fillStyle=t[2];ctx.font="650 "+H*0.078+"px Archivo, sans-serif";
+    var lines=[];
+    if(phone)lines.push("📞 "+phone);
+    if(wa&&wa!==phone)lines.push("💬 WhatsApp "+wa);
+    if(addr)lines.push("📍 "+addr);
+    lines.forEach(function(l,i){ctx.fillText(l,x,H*0.63+i*H*0.115)});
+  }
+  function render(){stage.width=1050;stage.height=600;draw(stage.getContext("2d"),1050,600)}
+  ["vcName","vcBiz","vcPhone","vcWa","vcAddr"].forEach(function(id){$("#"+id,body).addEventListener("input",render)});
+  $("#vcTpls",body).addEventListener("click",function(e){
+    var b=e.target.closest("[data-t]");if(!b)return;
+    tpl=+b.getAttribute("data-t");
+    $$("#vcTpls .toggle",body).forEach(function(t){t.setAttribute("aria-pressed",t===b?"true":"false")});
+    render();
+  });
+  $("#vcSingle",body).addEventListener("click",function(){dlCanvas(stage,"visiting-card.png","image/png")});
+  $("#vcSheet",body).addEventListener("click",function(){
+    var W=2480,H=3508,c=mkCanvas(W,H),ctx=c.getContext("2d");
+    ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+    var cw=1050,ch=600,gapX=(W-cw*2)/3,gapY=(H-ch*5)/6;
+    for(var r=0;r<5;r++)for(var col=0;col<2;col++){
+      ctx.save();ctx.translate(gapX+col*(cw+gapX),gapY+r*(ch+gapY));
+      ctx.beginPath();ctx.rect(0,0,cw,ch);ctx.clip();
+      draw(ctx,cw,ch);ctx.restore();
+      ctx.strokeStyle="#c9d4dc";ctx.lineWidth=2;
+      ctx.strokeRect(gapX+col*(cw+gapX),gapY+r*(ch+gapY),cw,ch);
+    }
+    dlCanvas(c,"visiting-cards-sheet.png","image/png");
+  });
+  render();
+};
+
+/* ----- Pack D: audio / video ----- */
+BUILDERS.voicerec=function(body){
+  body.innerHTML=panel(
+    '<div class="pomo-stage" id="vrStage"><div class="pomo-mode" id="vrMode">Ready to record</div>'
+    +'<div class="r-value" id="vrTime" style="font-size:52px;font-weight:900;letter-spacing:-.02em;margin:10px 0">00:00</div>'
+    +'<div class="btnrow" style="justify-content:center"><button class="btn accent" id="vrRec" style="min-width:170px">● Start recording</button>'
+    +'<button class="btn secondary" id="vrStop" disabled>■ Stop</button></div>'
+    +msgHTML("vrMsg")
+    +'<div id="vrResult" style="margin-top:18px"></div></div>'
+    +'<p class="hint">Your browser will ask for microphone permission. The recording stays on your device — download it as an audio file when done.</p>');
+  var recorder=null,chunks=[],stream=null,timer=null,startAt=0,blob=null,ext="webm";
+  function fmtTime(ms){var s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+  $("#vrRec",body).addEventListener("click",function(){
+    hideMsg("vrMsg");
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+      showMsg("vrMsg","Voice recording is not supported in this browser. Try Chrome or Safari on your phone.");return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      stream=s;chunks=[];
+      var mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].filter(function(m){
+        return typeof MediaRecorder.isTypeSupported!=="function"||MediaRecorder.isTypeSupported(m);
+      })[0];
+      recorder=mime?new MediaRecorder(s,{mimeType:mime}):new MediaRecorder(s);
+      ext=(recorder.mimeType||"").indexOf("mp4")>-1?"m4a":(recorder.mimeType||"").indexOf("ogg")>-1?"ogg":"webm";
+      recorder.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+      recorder.onstop=function(){
+        blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+        var url=URL.createObjectURL(blob);
+        $("#vrResult",body).innerHTML='<audio controls src="'+url+'" style="width:100%"></audio>'
+          +'<div class="btnrow" style="justify-content:center"><button class="btn accent" id="vrDl">Download recording ('+ext+", "+fmtBytes(blob.size)+')</button></div>';
+        $("#vrDl",body).addEventListener("click",function(){downloadBlob(blob,"voice-recording."+ext);toast("Recording downloaded")});
+        $("#vrMode",body).textContent="Recording ready";
+        if(stream)stream.getTracks().forEach(function(t){t.stop()});
+      };
+      recorder.start();
+      startAt=Date.now();
+      $("#vrMode",body).textContent="● Recording…";
+      $("#vrRec",body).disabled=true;$("#vrStop",body).disabled=false;
+      timer=setInterval(function(){$("#vrTime",body).textContent=fmtTime(Date.now()-startAt)},250);
+    }).catch(function(){
+      showMsg("vrMsg","Microphone permission was denied. Allow microphone access in your browser settings, then tap Start again.");
+    });
+  });
+  $("#vrStop",body).addEventListener("click",function(){
+    if(recorder&&recorder.state!=="inactive")recorder.stop();
+    clearInterval(timer);
+    $("#vrRec",body).disabled=false;$("#vrStop",body).disabled=true;
+    $("#vrRec",body).textContent="● Record again";
+  });
+};
+
+function encodeWAV(buffer,startSec,endSec){
+  var rate=buffer.sampleRate,channels=Math.min(2,buffer.numberOfChannels);
+  var start=Math.floor(startSec*rate),end=Math.min(buffer.length,Math.floor(endSec*rate));
+  var frames=Math.max(0,end-start),bytes=44+frames*channels*2;
+  var buf=new ArrayBuffer(bytes),v=new DataView(buf);
+  function wstr(off,s){for(var i=0;i<s.length;i++)v.setUint8(off+i,s.charCodeAt(i))}
+  wstr(0,"RIFF");v.setUint32(4,bytes-8,true);wstr(8,"WAVEfmt ");
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,channels,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*channels*2,true);
+  v.setUint16(32,channels*2,true);v.setUint16(34,16,true);
+  wstr(36,"data");v.setUint32(40,frames*channels*2,true);
+  var chans=[];for(var c=0;c<channels;c++)chans.push(buffer.getChannelData(c));
+  var off=44;
+  for(var i=0;i<frames;i++)for(var ch=0;ch<channels;ch++){
+    var s=Math.max(-1,Math.min(1,chans[ch][start+i]));
+    v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2;
+  }
+  return new Blob([buf],{type:"audio/wav"});
+}
+
+BUILDERS.audiocut=function(body){
+  body.innerHTML=panel(
+    dropHTML("ac","Drop an audio file here, or tap to choose","MP3, WAV, M4A, OGG — trimmed clip downloads as WAV","audio/*")
+    +'<div id="acControls" style="display:none;margin-top:20px">'
+    +'<canvas id="acWave" class="stage-canvas" style="height:110px"></canvas>'
+    +'<div class="field-grid" style="margin-top:18px">'
+    +numF("acStart","Start (seconds)",0,'min="0" step="0.1"')
+    +numF("acEnd","End (seconds)",0,'min="0" step="0.1"')+'</div>'
+    +rangeF("acStartR","Start position",0,1000,0,"")
+    +rangeF("acEndR","End position",0,1000,1000,"")
+    +'<p class="hint" id="acInfo"></p>'
+    +'<div class="btnrow"><button class="btn secondary" id="acPlay">▶ Preview selection</button>'
+    +'<button class="btn accent" id="acDownload" style="flex:1">Download trimmed WAV</button></div>'
+    +'</div>');
+  var st={buffer:null,file:null,ctx:null,source:null};
+  bindDrop(body,"ac",function(files){
+    hideMsg("acMsg");
+    var file=files[0];
+    if(!/^audio\//.test(file.type)&&!/\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(file.name)){
+      showMsg("acMsg","That is not an audio file. Choose an MP3, WAV or M4A file.");return;
+    }
+    file.arrayBuffer().then(function(bytes){
+      st.ctx=st.ctx||new (window.AudioContext||window.webkitAudioContext)();
+      return st.ctx.decodeAudioData(bytes);
+    }).then(function(buffer){
+      st.buffer=buffer;st.file=file;
+      $("#acControls",body).style.display="block";
+      $("#acStart",body).value=0;$("#acEnd",body).value=buffer.duration.toFixed(1);
+      $("#acStartR",body).value=0;$("#acEndR",body).value=1000;
+      drawWave();updateInfo();
+    }).catch(function(){showMsg("acMsg","Could not decode that audio file. Try an MP3 or WAV file.")});
+  });
+  function sel(){
+    var s=parseFloat($("#acStart",body).value)||0,e=parseFloat($("#acEnd",body).value)||0;
+    if(st.buffer){s=Math.max(0,Math.min(s,st.buffer.duration));e=Math.max(s,Math.min(e,st.buffer.duration))}
+    return{s:s,e:e};
+  }
+  function drawWave(){
+    var canvas=$("#acWave",body),dpr=1;
+    canvas.width=1000;canvas.height=220;
+    var ctx=canvas.getContext("2d"),data=st.buffer.getChannelData(0),W=canvas.width,H=canvas.height;
+    var selct=sel(),dur=st.buffer.duration;
+    ctx.clearRect(0,0,W,H);
+    var bars=160,step=Math.floor(data.length/bars);
+    for(var i=0;i<bars;i++){
+      var max=0;
+      for(var j=0;j<step;j+=Math.max(1,Math.floor(step/40))){var v=Math.abs(data[i*step+j]||0);if(v>max)max=v}
+      var x=i/bars*W,t=i/bars*dur;
+      ctx.fillStyle=(t>=selct.s&&t<=selct.e)?"#0e7c66":"rgba(120,140,150,.45)";
+      var bh=Math.max(4,max*H*0.92);
+      ctx.fillRect(x,(H-bh)/2,W/bars-2,bh);
+    }
+  }
+  function updateInfo(){
+    if(!st.buffer)return;
+    var s=sel();
+    $("#acInfo",body).textContent="File: "+st.file.name+" · total "+st.buffer.duration.toFixed(1)+"s · selection "+(s.e-s.s).toFixed(1)+"s ("+s.s.toFixed(1)+"s → "+s.e.toFixed(1)+"s)";
+    drawWave();
+  }
+  function syncFromRange(){
+    if(!st.buffer)return;
+    $("#acStart",body).value=($("#acStartR",body).value/1000*st.buffer.duration).toFixed(1);
+    $("#acEnd",body).value=($("#acEndR",body).value/1000*st.buffer.duration).toFixed(1);
+    updateInfo();
+  }
+  ["acStartR","acEndR"].forEach(function(id){
+    $("#"+id,body).addEventListener("input",function(){
+      $("#"+id+"Val",body).textContent="";
+      if(+$("#acStartR",body).value>+$("#acEndR",body).value){
+        if(id==="acStartR")$("#acEndR",body).value=$("#acStartR",body).value;
+        else $("#acStartR",body).value=$("#acEndR",body).value;
+      }
+      syncFromRange();
+    });
+  });
+  ["acStart","acEnd"].forEach(function(id){
+    $("#"+id,body).addEventListener("input",function(){
+      if(!st.buffer)return;
+      var s=sel();
+      $("#acStartR",body).value=Math.round(s.s/st.buffer.duration*1000);
+      $("#acEndR",body).value=Math.round(s.e/st.buffer.duration*1000);
+      updateInfo();
+    });
+  });
+  $("#acPlay",body).addEventListener("click",function(){
+    if(!st.buffer)return;
+    if(st.source){try{st.source.stop()}catch(e){}st.source=null;this.textContent="▶ Preview selection";return}
+    var s=sel();
+    if(st.ctx.state==="suspended")st.ctx.resume();
+    var src=st.ctx.createBufferSource();src.buffer=st.buffer;src.connect(st.ctx.destination);
+    src.start(0,s.s,Math.max(0.1,s.e-s.s));
+    st.source=src;this.textContent="■ Stop preview";
+    var btn=this;
+    src.onended=function(){st.source=null;btn.textContent="▶ Preview selection"};
+  });
+  $("#acDownload",body).addEventListener("click",function(){
+    if(!st.buffer)return;
+    var s=sel();
+    if(s.e-s.s<0.1){showMsg("acMsg","Selection is too short — move the end point further.");return}
+    downloadBlob(encodeWAV(st.buffer,s.s,s.e),baseName(st.file.name)+"-trimmed.wav");
+    toast("Trimmed WAV downloaded");
+  });
+};
+
+BUILDERS.videothumb=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +dropHTML("vt","Drop a video here, or tap to choose","MP4, WebM or MOV — scrub to the frame you want","video/*")
+    +'<div id="vtControls" style="display:none;margin-top:20px">'
+    +rangeF("vtSeek","Position in video",0,1000,0,"")
+    +'<div class="btnrow"><button class="btn secondary" id="vtPlay">▶ Play / Pause</button>'
+    +'<button class="btn secondary" id="vtBack">−1s</button><button class="btn secondary" id="vtFwd">+1s</button></div>'
+    +selF("vtFormat","Image format",'<option value="image/jpeg">JPG</option><option value="image/png">PNG</option>')
+    +'<div class="btnrow"><button class="btn accent" id="vtCapture" style="flex:1">Capture this frame</button></div>'
+    +'<p class="hint" id="vtInfo"></p>'
+    +'</div></div>'
+    +'<div><video id="vtVideo" class="stage-canvas" style="display:none;background:#000" playsinline muted></video>'
+    +'<p class="hint" id="vtHint">Video preview appears here.</p>'
+    +'<div id="vtResult" style="margin-top:16px"></div></div></div>');
+  var video=$("#vtVideo",body),file=null;
+  bindDrop(body,"vt",function(files){
+    hideMsg("vtMsg");
+    file=files[0];
+    if(!/^video\//.test(file.type)&&!/\.(mp4|webm|mov|m4v)$/i.test(file.name)){
+      showMsg("vtMsg","That is not a video file. Choose an MP4 or WebM video.");return;
+    }
+    video.src=URL.createObjectURL(file);
+    video.style.display="block";$("#vtHint",body).style.display="none";
+    $("#vtControls",body).style.display="block";
+  });
+  video.addEventListener("loadedmetadata",function(){
+    $("#vtInfo",body).textContent=file.name+" · "+video.videoWidth+" × "+video.videoHeight+" · "+video.duration.toFixed(1)+" seconds";
+  });
+  video.addEventListener("timeupdate",function(){
+    if(video.duration)$("#vtSeek",body).value=Math.round(video.currentTime/video.duration*1000);
+    $("#vtSeekVal",body).textContent=video.currentTime.toFixed(1)+"s";
+  });
+  $("#vtSeek",body).addEventListener("input",function(){
+    if(video.duration){video.pause();video.currentTime=this.value/1000*video.duration}
+  });
+  $("#vtPlay",body).addEventListener("click",function(){
+    if(video.paused)video.play();else video.pause();
+  });
+  $("#vtBack",body).addEventListener("click",function(){video.currentTime=Math.max(0,video.currentTime-1)});
+  $("#vtFwd",body).addEventListener("click",function(){video.currentTime=Math.min(video.duration||0,video.currentTime+1)});
+  $("#vtCapture",body).addEventListener("click",function(){
+    if(!video.videoWidth){showMsg("vtMsg","Load a video first.");return}
+    video.pause();
+    var c=mkCanvas(video.videoWidth,video.videoHeight);
+    c.getContext("2d").drawImage(video,0,0);
+    var fmt=$("#vtFormat",body).value,ext=fmt==="image/png"?"png":"jpg";
+    var name=baseName(file.name)+"-frame-"+video.currentTime.toFixed(1)+"s."+ext;
+    canvasBlob(c,fmt,0.92).then(function(blob){
+      var url=URL.createObjectURL(blob);
+      $("#vtResult",body).innerHTML='<img class="preview-img" src="'+url+'" alt="Captured video frame">'
+        +'<div class="btnrow"><button class="btn accent" id="vtDl" style="flex:1">Download '+esc(name)+' ('+fmtBytes(blob.size)+')</button></div>';
+      $("#vtDl",body).addEventListener("click",function(){downloadBlob(blob,name);toast("Frame downloaded")});
+    });
+  });
+};
+
+BUILDERS.gifmaker=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +dropHTML("gf","Drop 2–20 photos here, or tap to choose","Photos become GIF frames in the order you pick them","image/*",true)
+    +'<div id="gfControls" style="display:none;margin-top:20px">'
+    +rangeF("gfDelay","Frame delay",100,1500,400," ms")
+    +selF("gfSize","GIF width",'<option value="480">480 px — small file</option><option value="640" selected>640 px — balanced</option><option value="800">800 px — sharper</option>')
+    +'<div id="gfList"></div>'
+    +msgHTML("gfErr")
+    +'<div class="btnrow"><button class="btn accent" id="gfMake" style="flex:1">Make GIF</button>'
+    +'<button class="btn secondary" id="gfClear">Clear</button></div>'
+    +'<div class="progress-wrap" id="gfProgress" style="display:none"><div class="progress-head"><span>Making your GIF…</span><span id="gfPct">0%</span></div><div class="progress-bar"><i id="gfBar"></i></div></div>'
+    +'</div></div>'
+    +'<div style="text-align:center"><div id="gfResult"><p class="hint">Your animated GIF will appear here.</p></div></div></div>');
+  var items=[];
+  bindDrop(body,"gf",function(files){
+    hideMsg("gfMsg");hideMsg("gfErr");
+    var imgs=files.filter(function(f){return /^image\//.test(f.type)}).slice(0,20-items.length);
+    if(!imgs.length){showMsg("gfMsg",items.length>=20?"Maximum 20 frames.":"Those files are not images.");return}
+    imgs.forEach(function(f){loadImg(f).then(function(s){items.push(s);render()}).catch(function(){})});
+  });
+  function render(){
+    $("#gfControls",body).style.display=items.length?"block":"none";
+    $("#gfList",body).innerHTML=items.length?'<p class="hint">'+items.length+' frame'+(items.length===1?"":"s")+' ready.</p><div style="display:flex;flex-wrap:wrap;gap:8px">'+items.map(function(s,i){
+      return '<span style="position:relative"><img src="'+s.url+'" alt="Frame '+(i+1)+'" style="width:62px;height:62px;object-fit:cover;border-radius:10px;border:1.5px solid var(--soft-line)"><button class="copy-mini" data-rm="'+i+'" aria-label="Remove frame '+(i+1)+'" style="position:absolute;top:-8px;right:-8px;min-height:26px;padding:2px 8px;border-radius:999px">✕</button></span>';
+    }).join("")+"</div>":"";
+    $$("[data-rm]",body).forEach(function(b){b.addEventListener("click",function(){items.splice(+b.getAttribute("data-rm"),1);render()})});
+  }
+  $("#gfDelay",body).addEventListener("input",function(){$("#gfDelayVal",body).textContent=this.value+" ms"});
+  $("#gfClear",body).addEventListener("click",function(){items=[];render();$("#gfResult",body).innerHTML='<p class="hint">Your animated GIF will appear here.</p>'});
+  $("#gfMake",body).addEventListener("click",function(){
+    if(items.length<2){showMsg("gfErr","Add at least 2 photos to make a GIF.");return}
+    hideMsg("gfErr");
+    var btn=this;btn.disabled=true;
+    $("#gfProgress",body).style.display="block";
+    var workerURL=null;
+    loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js")
+    .then(function(){
+      return fetch("https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js").then(function(r){
+        if(!r.ok)throw new Error("worker");
+        return r.text();
+      });
+    }).then(function(code){
+      workerURL=URL.createObjectURL(new Blob([code],{type:"application/javascript"}));
+      var W=+$("#gfSize",body).value;
+      var ratio=items[0].h/items[0].w,H=Math.round(W*ratio);
+      var gif=new GIF({workers:2,quality:10,width:W,height:H,workerScript:workerURL});
+      items.forEach(function(s){
+        var c=mkCanvas(W,H),ctx=c.getContext("2d");
+        ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+        drawCover(ctx,s.img,0,0,W,H);
+        gif.addFrame(c,{delay:+$("#gfDelay",body).value,copy:true});
+      });
+      gif.on("progress",function(p){
+        $("#gfBar",body).style.width=Math.round(p*100)+"%";
+        $("#gfPct",body).textContent=Math.round(p*100)+"%";
+      });
+      gif.on("finished",function(blob){
+        var url=URL.createObjectURL(blob);
+        $("#gfResult",body).innerHTML='<img class="preview-img" src="'+url+'" alt="Your animated GIF">'
+          +'<p class="hint">'+W+" × "+H+" · "+items.length+" frames · "+fmtBytes(blob.size)+'</p>'
+          +'<div class="btnrow"><button class="btn accent" id="gfDl" style="flex:1">Download GIF</button></div>';
+        $("#gfDl",body).addEventListener("click",function(){downloadBlob(blob,"tooljaldi.gif");toast("GIF downloaded")});
+        $("#gfProgress",body).style.display="none";btn.disabled=false;
+      });
+      gif.render();
+    }).catch(function(){
+      $("#gfProgress",body).style.display="none";btn.disabled=false;
+      showMsg("gfErr","GIF library could not load. Check your connection and try again.");
+    });
+  });
+};
+
+
+/* ----- Pack E: traffic features ----- */
+var HI_NAMES={
+ fancytext:"Fancy Text Generator",meme:"Meme Banao",wheel:"Wheel Ghumao",love:"Love Calculator",
+ caption:"Instagram Caption Generator",hook:"Reel Hook Generator",dpmaker:"DP / Profile Photo Maker",
+ lifedays:"Age in Days",emojify:"Emoji Translator",birthday:"Birthday Wish Generator",
+ truthdare:"Truth or Dare",namepicker:"Random Name Picker",qr:"QR Code Banao",
+ compress:"Photo Size Kam Karo",resize:"Photo Resize & Convert",pdfeditor:"PDF Editor (Live)",
+ compresspdf:"PDF Size Kam Karo",croppdf:"PDF Crop Karo",redactpdf:"PDF me Chhupao (Redact)",
+ pdfjpg:"PDF se JPG",pdfword:"PDF se Word",pdfexcel:"PDF se Excel",pdfppt:"PDF se PowerPoint",
+ wordpdf:"Word se PDF",excelpdf:"Excel se PDF",htmlpdf:"HTML se PDF",scanpdf:"Scan karke PDF",
+ ocrpdf:"OCR — Scan se Text",comparepdf:"Do PDF Compare Karo",fillform:"PDF Form Bharo",
+ pdfmarkdown:"PDF se Markdown",repairpdf:"Kharab PDF Theek Karo",unlockpdf:"PDF Unlock Karo",
+ pdfsummary:"PDF Summary",imgpdf:"Photo se PDF",mergepdf:"PDF Jodo (Merge)",splitpdf:"PDF Todo (Split)",
+ rotatepdf:"PDF Ghumao",organizepdf:"PDF Pages Set Karo",stamppdf:"Page Number & Watermark",
+ invoice:"Invoice Banao",resume:"Resume / CV Banao",quotation:"Quotation Banao",
+ gratuity:"UAE Gratuity Calculator",rentcheque:"Dubai Rent Cheque Calculator",zakat:"Zakat Calculator",
+ signature:"Signature Banao",pdftext:"PDF se Text",tts:"Text Suno (Text to Speech)",
+ markdown:"Markdown Editor",diff:"Text Compare Karo",pomodoro:"Pomodoro Timer",
+ password:"Password Generator",wordcount:"Word Counter",case:"Case Converter",
+ slug:"URL Slug Generator",username:"Username Generator",hashtag:"Hashtag Generator",
+ units:"Unit Converter",color:"Colour Converter",json:"JSON Formatter",
+ encoder:"Base64 & URL Encoder",uuid:"UUID Generator",percent:"Percentage Calculator",
+ age:"Age Calculator",emi:"EMI / Loan Calculator",bmi:"BMI Calculator",
+ discount:"Discount Calculator",vat:"VAT Calculator",
+ budgetplanner:"Budget Planner (Excel)",expensetracker:"Kharcha Tracker (Excel)",
+ invoicetracker:"Invoice Tracker (Excel)",vattracker:"UAE VAT Tracker (Excel)",
+ rentplanner:"Rent Cheque Planner (Excel)",emischedule:"Loan EMI Schedule (Excel)",
+ cashbook:"Cash Book (Excel)",salaryplanner:"Salary & Savings Planner (Excel)"
+};
+var HI_CATS={all:"Saare Tools",image:"Photo & QR",pdf:"PDF",text:"Text",dev:"Developer",calc:"Calculator",
+ business:"Business & Naukri",security:"Security",excel:"📊 Excel Templates",fun:"🔥 Fun & Viral",media:"🎵 Audio & Video"};
+var HI_CATLABEL={"Image & QR":"Photo & QR","PDF":"PDF","Text":"Text","Developer":"Developer","Calculate":"Calculator",
+ "Business & Career":"Business & Naukri","Security":"Security","Excel Templates":"Excel Templates","Fun & Viral":"Fun & Viral","Audio & Video":"Audio & Video"};
+var tjLang=tjStore("tj_lang")==="hi"?"hi":"en";
+function displayName(t){return tjLang==="hi"?(t.hi||HI_NAMES[t.id]||t.name):t.name}
+function displayCat(t){return tjLang==="hi"?(HI_CATLABEL[t.catLabel]||t.catLabel):t.catLabel}
+var UI_TEXT={
+ en:{tagline:"Free tools, done jaldi.",hero:'Free tools.<br><span class="mark">Zero</span> uploads.<br><span class="coral">Zero</span> fuss.',
+  sub:'PDF editor, photo tools, UAE &amp; India calculators, WhatsApp &amp; shop tools, Excel templates, invoices, resumes and viral fun tools. <strong>Everything happens on your device</strong>; your files and text never leave this page.',
+  search:"Search tools — try “pdf”, “passport”, “gst”, “whatsapp”, “gratuity”…",
+  favs:"⭐ Your favourites",recent:"🕘 Recently used",share:"Share",install:"📲 Install app",
+  empty:'No tool matches that search yet.<br>Try “pdf”, “passport”, “gst”, “whatsapp” or “invoice”.',
+  why:[["Private by design","Images, PDFs, passwords and text are processed locally in your browser tab. Nothing is sent to a server, so there is nothing to leak."],
+       ["Actually free","No accounts, no watermarks, no “3 free uses left”. Open a tool, use it as many times as you like, download your result."],
+       ["Fast on any phone","Every tool works on mobile and desktop, in light or dark mode, with big tap targets and instant results as you type."]]},
+ hi:{tagline:"Free tools, jaldi kaam.",hero:'Free tools.<br><span class="mark">Zero</span> upload.<br><span class="coral">Zero</span> jhanjhat.',
+  sub:'PDF editor, photo tools, UAE &amp; India calculator, WhatsApp &amp; dukaan ke tools, Excel template, invoice, resume aur viral fun tools. <strong>Sab kuch tumhare phone me hota hai</strong> — file kahin upload nahi hoti.',
+  search:"Tool dhundho — “pdf”, “passport”, “gst”, “whatsapp”, “gratuity” likho…",
+  favs:"⭐ Tumhare favourite tools",recent:"🕘 Haal me use kiye",share:"Share karo",install:"📲 App lagao",
+  empty:'Is naam ka tool nahi mila.<br>“pdf”, “passport”, “gst”, “whatsapp” ya “invoice” try karo.',
+  why:[["Privacy pakki","Photo, PDF, password aur text — sab tumhare browser me process hota hai. Server par kuch nahi jata, to leak hone ka dar hi nahi."],
+       ["Sach me free","Na account, na watermark, na “3 baar free” wala chakkar. Tool kholo, jitni baar chaho use karo, result download karo."],
+       ["Har phone par fast","Har tool mobile aur computer dono par chalta hai, light/dark mode me, bade buttons aur turant result ke saath."]]}
+};
+function applyLang(){
+  var u=UI_TEXT[tjLang];
+  var tag=$(".tagline");if(tag)tag.textContent=u.tagline;
+  var hero=$("h1.hero-title");if(hero)hero.innerHTML=u.hero;
+  var sub=$(".hero-sub");if(sub)sub.innerHTML=u.sub;
+  var search=$("#searchInput");if(search)search.placeholder=u.search;
+  var empty=$("#emptyState");if(empty)empty.innerHTML=u.empty;
+  $$("#filters .chip").forEach(function(chip){
+    var cat=chip.getAttribute("data-cat");
+    chip.textContent=tjLang==="hi"?(HI_CATS[cat]||chip.textContent)
+      :({all:"All tools",image:"Image & QR",pdf:"PDF",text:"Text",dev:"Developer",calc:"Calculate",business:"Business & Career",security:"Security",excel:"📊 Excel Templates",fun:"🔥 Fun & Viral",media:"🎵 Audio & Video"}[cat]||chip.textContent);
+  });
+  $$(".why-item").forEach(function(item,i){
+    if(!u.why[i])return;
+    var h=item.querySelector("h3"),p=item.querySelector("p");
+    if(h)h.textContent=u.why[i][0];if(p)p.textContent=u.why[i][1];
+  });
+  var fh=$("#favHead");if(fh)fh.textContent=u.favs;
+  var rh=$("#recentHead");if(rh)rh.textContent=u.recent;
+  var sb=$("#homeShareBtn");if(sb)sb.textContent="↗ "+u.share;
+  var ib=$("#installBtn");if(ib)ib.textContent=u.install;
+  var lb=$("#langBtn");if(lb){lb.textContent=tjLang==="hi"?"EN":"हिंदी / Hinglish";lb.setAttribute("aria-pressed",tjLang==="hi"?"true":"false")}
+  document.documentElement.lang=tjLang==="hi"?"hi":"en";
+  renderGrid();
+}
+function getFavs(){var f=tjStore("tj_favs");return Array.isArray(f)?f:[]}
+function getRecent(){var r=tjStore("tj_recent");return Array.isArray(r)?r:[]}
+function starSVG(on){return '<svg width="19" height="19" viewBox="0 0 24 24" fill="'+(on?"#ffd23f":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'}
+function syncStars(){
+  var favs=getFavs();
+  $$("[data-fav]").forEach(function(b){
+    var on=favs.indexOf(b.getAttribute("data-fav"))>-1;
+    b.innerHTML=starSVG(on);b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+function renderFavRecent(){
+  var favs=getFavs().map(toolById).filter(Boolean);
+  var recent=getRecent().map(toolById).filter(Boolean).slice(0,6);
+  var fs=$("#favSection"),rs=$("#recentSection");
+  if(fs){fs.style.display=favs.length?"block":"none";$("#favGrid").innerHTML=favs.map(cardHTML).join("");bindCards($("#favGrid"))}
+  if(rs){rs.style.display=recent.length?"block":"none";$("#recentGrid").innerHTML=recent.map(cardHTML).join("");bindCards($("#recentGrid"))}
+  syncStars();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-fav]");
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  var id=b.getAttribute("data-fav"),favs=getFavs(),i=favs.indexOf(id);
+  if(i>-1){favs.splice(i,1);toast("Removed from favourites")}
+  else{favs.unshift(id);toast("⭐ Added to favourites")}
+  tjStore("tj_favs",favs);
+  renderFavRecent();
+});
+function toolLink(id){return SITE_URL+"?tool="+encodeURIComponent(id)}
+function sharePayload(t){
+  if(t)return{title:t.name+" — ToolJaldi",text:"Try "+t.name+" free on ToolJaldi — no sign-up, files stay on your phone:",url:toolLink(t.id)};
+  return{title:"ToolJaldi — "+TOOLS.length+" Free Online Tools",text:"ToolJaldi: "+TOOLS.length+" free tools — PDF editor, photo tools, calculators, WhatsApp tools. No sign-up, no uploads:",url:SITE_URL};
+}
+function doShare(t){
+  var p=sharePayload(t);
+  if(navigator.share){
+    navigator.share(p).catch(function(){});
+  }else{
+    copyText(p.text+" "+p.url,"Share text + link copied");
+  }
+}
+function renderToolActions(t){
+  var box=$("#toolActions");if(!box)return;
+  var p=sharePayload(t),favs=getFavs(),on=favs.indexOf(t.id)>-1;
+  box.innerHTML=
+    '<button class="btn secondary" id="taShare">↗ Share this tool</button>'
+    +'<a class="btn secondary" target="_blank" rel="noopener" style="text-decoration:none" href="'+waShareURL(p.text+" "+p.url)+'">💬 WhatsApp</a>'
+    +'<button class="btn secondary" id="taCopy">Copy link</button>'
+    +'<button class="btn secondary" id="taFav" aria-pressed="'+on+'">'+(on?"⭐ Favourited":"☆ Favourite")+'</button>';
+  $("#taShare",box).addEventListener("click",function(){doShare(t)});
+  $("#taCopy",box).addEventListener("click",function(){copyText(p.url,"Tool link copied")});
+  $("#taFav",box).addEventListener("click",function(){
+    var favs=getFavs(),i=favs.indexOf(t.id);
+    if(i>-1)favs.splice(i,1);else favs.unshift(t.id);
+    tjStore("tj_favs",favs);renderToolActions(t);renderFavRecent();
+    toast(i>-1?"Removed from favourites":"⭐ Added to favourites");
+  });
+}
+function setMeta(desc){
+  var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",desc);
+  var og=document.querySelector('meta[property="og:description"]');if(og)og.setAttribute("content",desc);
+}
+function tjOnToolOpen(t){
+  document.title=t.name+" — Free Online Tool | ToolJaldi";
+  setMeta(t.desc+" Free on ToolJaldi — no sign-up, runs in your browser.");
+  renderToolActions(t);
+  var recent=getRecent().filter(function(id){return id!==t.id});
+  recent.unshift(t.id);tjStore("tj_recent",recent.slice(0,12));
+}
+function tjHomeMeta(){
+  setMeta("ToolJaldi: "+TOOLS.length+" free online tools — live PDF editor, photo crop & passport maker, UAE & India calculators, WhatsApp & shop tools, Excel templates, invoice & resume builders. No sign-up, everything runs in your browser.");
+}
+var deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e});
+(function initTraffic(){
+  $$(".tj-count").forEach(function(el){el.textContent=TOOLS.length});
+  var names="TOOLJALDI  ✦  FREE · NO SIGN-UP · IN-BROWSER  ✦  "
+    +TOOLS.map(function(t){return t.name.toUpperCase()}).join("  ✦  ")+"  ✦  ";
+  var ticker=$("#tickerTrack");if(ticker)ticker.textContent=names+names;
+  var ld=document.createElement("script");ld.type="application/ld+json";
+  ld.textContent=JSON.stringify({
+    "@context":"https://schema.org","@type":"WebSite",name:"ToolJaldi",url:SITE_URL,
+    description:TOOLS.length+" free online tools that run in your browser — no sign-up, no uploads.",
+    hasPart:TOOLS.map(function(t){return{"@type":"WebApplication",name:t.name,url:toolLink(t.id),applicationCategory:t.catLabel,operatingSystem:"Any",offers:{"@type":"Offer",price:"0",priceCurrency:"USD"}}})
+  });
+  document.head.appendChild(ld);
+  var langBtn=$("#langBtn");
+  if(langBtn)langBtn.addEventListener("click",function(){
+    tjLang=tjLang==="hi"?"en":"hi";tjStore("tj_lang",tjLang);applyLang();
+    toast(tjLang==="hi"?"Hinglish mode on 🇮🇳":"English mode on");
+  });
+  var shareBtn=$("#homeShareBtn");
+  if(shareBtn)shareBtn.addEventListener("click",function(){doShare(null)});
+  var installBtn=$("#installBtn"),panelEl=$("#installPanel");
+  if(installBtn)installBtn.addEventListener("click",function(){
+    if(deferredInstall){
+      deferredInstall['prompt']();
+      deferredInstall.userChoice.then(function(){deferredInstall=null});
+    }else if(panelEl){
+      panelEl.style.display=panelEl.style.display==="block"?"none":"block";
+      if(panelEl.style.display==="block")panelEl.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  });
+  applyLang();
+})();
+
 
 renderGrid();
 route();
