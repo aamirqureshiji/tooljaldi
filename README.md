@@ -1,4 +1,4 @@
-# ToolJaldi — 58 Free Online Tools, Done Fast ⚡
+# ToolJaldi — 77 Free Online Tools, Done Fast ⚡
 
 **Free tools, done jaldi.**
 
@@ -6,12 +6,12 @@ ToolJaldi is a free, in-browser tools website by [Amir Qureshi](https://github.c
 
 ## Try it live
 
-- 🌐 Live site: https://muse.ai/s/free-tools-website-sf79v0xi9xlxl4/xrATRoaNCFFZqvB6BmQXT8NQGT9PDhLlD-V7dHR1VGA
+- 🌐 Live site: https://aamirqureshiji.github.io/tooljaldi/
 - 📸 Instagram: [@dubai_best_content](https://www.instagram.com/dubai_best_content/)
 
-## What's inside (58 tools)
+## What's inside (77 tools)
 
-- **PDF tools** — JPG/PNG to PDF, merge, split, rotate, organize, page numbers & watermark, PDF to text
+- **PDF tools** — live PDF editor (add text, whiteout, draw, highlight, image, signature), compress, crop, redact, repair, unlock, scan to PDF, OCR, compare, fill forms, smart summary, JPG/PNG to PDF, merge, split, rotate, organize, page numbers & watermark, PDF to JPG/Word/Excel/PowerPoint/Markdown/text, Word/Excel/HTML to PDF
 - **Business tools** — invoice generator, quotation generator, resume/CV builder, signature maker
 - **UAE & finance calculators** — UAE gratuity, Dubai rent cheque, VAT, EMI, zakat, percentage
 - **Excel finance templates** — monthly budget, expense tracker, invoice tracker, UAE VAT tracker, rent cheque planner, loan EMI schedule, cash book, salary & savings planner
