@@ -1,4 +1,4 @@
-# ToolJaldi — 121 Free Online Tools, Done Fast ⚡
+# ToolJaldi — 176 Free Online Tools, Done Fast ⚡
 
 **Free tools, done jaldi.**
 
@@ -9,7 +9,9 @@ ToolJaldi is a free, in-browser tools website by [Amir Qureshi](https://github.c
 - 🌐 Live site: https://aamirqureshiji.github.io/tooljaldi/
 - 📸 Instagram: [@dubai_best_content](https://www.instagram.com/dubai_best_content/)
 
-## What's inside (121 tools)
+## What's inside (176 tools)
+
+- **New packs** — FormPhoto India (exam photo/signature/thumb resizer), Gulf Job CV builder, UAE Expat Money calculators, ShopWala (udhaar khata, GST bill), Shaadi posters and ledger, Cricket Fan tools
 
 - **PDF tools** — live PDF editor (add text, whiteout, draw, highlight, image, signature), compress, crop, redact, repair, unlock, scan to PDF, OCR, compare, fill forms, smart summary, JPG/PNG to PDF, merge, split, rotate, organize, page numbers & watermark, PDF to JPG/Word/Excel/PowerPoint/Markdown/text, Word/Excel/HTML to PDF
 - **Business tools** — invoice generator, quotation generator, resume/CV builder, signature maker
