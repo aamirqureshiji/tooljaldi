@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aamirqureshiji.github.io/tooljaldi/sitemap.xml
