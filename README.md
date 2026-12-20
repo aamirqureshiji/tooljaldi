@@ -1,0 +1,31 @@
+# ToolJaldi — 58 Free Online Tools, Done Fast ⚡
+
+**Free tools, done jaldi.**
+
+ToolJaldi is a free, in-browser tools website by [Amir Qureshi](https://github.com/aamirqureshiji). No sign-up, no uploads to a server — every tool runs locally in your browser, so your files and data stay on your device.
+
+## Try it live
+
+- 🌐 Live site: https://muse.ai/s/free-tools-website-sf79v0xi9xlxl4/xrATRoaNCFFZqvB6BmQXT8NQGT9PDhLlD-V7dHR1VGA
+- 📸 Instagram: [@dubai_best_content](https://www.instagram.com/dubai_best_content/)
+
+## What's inside (58 tools)
+
+- **PDF tools** — JPG/PNG to PDF, merge, split, rotate, organize, page numbers & watermark, PDF to text
+- **Business tools** — invoice generator, quotation generator, resume/CV builder, signature maker
+- **UAE & finance calculators** — UAE gratuity, Dubai rent cheque, VAT, EMI, zakat, percentage
+- **Excel finance templates** — monthly budget, expense tracker, invoice tracker, UAE VAT tracker, rent cheque planner, loan EMI schedule, cash book, salary & savings planner
+- **Everyday utilities** — QR code generator, image compressor, password generator, word counter, case converter, unit & color converters, JSON formatter, encoders, UUID generator, age/date calculator, markdown editor, text diff checker, pomodoro timer, text to speech
+- **Fun & viral tools** — fancy text, meme generator, spin the wheel, love calculator, Instagram caption & reel hook generators, DP maker, emoji translator, birthday wish generator, truth or dare, random name picker
+
+## Run it yourself
+
+It's a single self-contained file — just open `index.html` in any browser. No build step, no dependencies to install.
+
+## Privacy
+
+Tools run client-side. Files you process (PDFs, images, invoices) are not uploaded anywhere by ToolJaldi.
+
+---
+
+Made with ❤️ in the UAE. Suggestions for new tools are welcome — open an issue!
