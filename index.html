@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f169'/%3E%3Cpath d='M36 6 16 36h13l-5 22L46 26H32z' fill='%23101820'/%3E%3Ccircle cx='47' cy='47' r='13' fill='%23ff6b4a' stroke='%23101820' stroke-width='3'/%3E%3C/svg%3E" />
-<title>ToolJaldi — 103 Free Online Tools, Done Fast</title>
+<title>ToolJaldi — 121 Free Online Tools, Done Fast</title>
 <link rel="canonical" href="https://aamirqureshiji.github.io/tooljaldi/" />
 <meta property="og:url" content="https://aamirqureshiji.github.io/tooljaldi/" />
-<meta name="description" content="ToolJaldi: 103 free online tools — live PDF editor, photo crop, passport photo maker, background changer, UAE &amp; India calculators (salary, GST, SIP, income tax, PPF), WhatsApp &amp; UPI QR, barcode, price tags, posters, visiting cards, voice recorder, GIF maker, Excel templates, invoice &amp; resume builders. No sign-up, everything runs in your browser." />
+<meta name="description" content="ToolJaldi: 121 free online tools — live PDF editor, photo tools, UAE &amp; India calculators, WhatsApp &amp; shop tools, Excel templates, invoice &amp; resume builders, plus 18 viral fun tools: blow the candles, voice changer, reaction &amp; CPS tests, roast &amp; shayari generators, invitation &amp; certificate makers, memory game. No sign-up, everything runs in your browser." />
 <meta property="og:title" content="ToolJaldi — Free tools, done jaldi" />
-<meta property="og:description" content="103 free tools that run entirely in your browser — live PDF editor, photo tools, UAE &amp; India calculators, WhatsApp &amp; shop tools, audio/video tools, Excel templates and viral fun tools. No sign-up, no uploads, no fuss." />
+<meta property="og:description" content="121 free tools that run entirely in your browser — live PDF editor, photo tools, UAE &amp; India calculators, WhatsApp &amp; shop tools, Excel templates and 30 viral fun tools. No sign-up, no uploads, no fuss." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#c8f169" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1116" />
@@ -591,6 +591,30 @@
   .install-panel p{margin:0 0 10px;color:var(--muted);font-weight:550;line-height:1.55}
   .install-panel ol{margin:0 0 14px;padding-left:22px;line-height:1.65;font-weight:550}
   @media(max-width:640px){.brandbar .home-actions{margin-left:0}}
+
+  /* ---------- Viral pack (18 tools) ---------- */
+  .v-stage{border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);padding:26px 20px;text-align:center;background:var(--panel2);transition:background .15s}
+  .v-stage .v-big{font-size:clamp(30px,7vw,52px);font-weight:900;letter-spacing:-.025em;line-height:1.12;word-break:break-word}
+  .v-stage .v-sub{color:var(--muted);font-weight:650;font-size:16px;margin-top:8px;line-height:1.5}
+  .v-pad{width:100%;min-height:230px;border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);background:var(--panel2);color:var(--ink);font-weight:900;font-size:clamp(26px,6vw,42px);letter-spacing:-.02em;padding:24px;touch-action:manipulation;user-select:none;-webkit-user-select:none;line-height:1.2}
+  .v-pad small{display:block;font-size:16px;font-weight:700;color:var(--muted);margin-top:10px;letter-spacing:0}
+  .v-pad.wait{background:var(--coral);color:#fff}
+  .v-pad.wait small{color:rgba(255,255,255,.85)}
+  .v-pad.go{background:#22c55e;color:#06280f}
+  .v-pad.go small{color:rgba(6,40,15,.75)}
+  .v-pad:active{transform:translate(1px,1px)}
+  .v-meter{height:34px;border:2px solid var(--line);border-radius:999px;background:var(--panel);overflow:hidden;position:relative;margin:16px 0 6px}
+  .v-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--yellow) 55%,var(--coral));transition:width .08s linear}
+  .v-meter .peak{position:absolute;top:0;bottom:0;width:4px;background:var(--ink);transition:left .15s}
+  .type-target{font-size:clamp(18px,3.6vw,23px);line-height:1.65;font-weight:650;background:var(--panel2);border:1.5px solid var(--soft-line);border-radius:16px;padding:20px;word-break:break-word}
+  .quiz-opt{display:block;width:100%;text-align:left;background:var(--panel2);border:2px solid var(--soft-line);border-radius:16px;padding:16px 18px;font-weight:750;font-size:16.5px;margin-bottom:11px;min-height:56px;transition:border-color .12s,transform .12s}
+  .quiz-opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:430px;margin:0 auto}
+  .mem-pad{aspect-ratio:1.25;border:2.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);font-size:40px;display:grid;place-items:center;opacity:.55;transition:opacity .12s,transform .12s;touch-action:manipulation;user-select:none;-webkit-user-select:none;min-height:110px}
+  .mem-pad.lit{opacity:1;transform:scale(1.04)}
+  .mem-pad:active{transform:scale(.98)}
+  .v-canvas{width:100%;height:auto;border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);display:block;background:var(--panel2)}
+  .v-swatch{display:inline-block;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);vertical-align:-5px;margin-right:8px}
 </style>
 </head>
 <body>
@@ -603,21 +627,21 @@
       <span class="home-actions"><button class="chip" id="langBtn" aria-pressed="false">हिंदी / Hinglish</button><button class="chip" id="homeShareBtn">↗ Share</button><button class="chip" id="installBtn">📲 Install app</button></span>
     </div>
     <div class="hero-top">
-      <span class="pill"><span class="dot"></span> <span class="tj-count">103</span> tools, ready now</span>
-      <span class="pill lime">🆕 26 new: photo, UAE/India, shop &amp; media tools</span>
+      <span class="pill"><span class="dot"></span> <span class="tj-count">121</span> tools, ready now</span>
+      <span class="pill lime">🔥 18 new viral tools: candles, voice changer, roast, quiz &amp; more</span>
       <span class="pill lime">📊 8 new Excel finance templates</span>
       <span class="pill lime">No sign-up</span>
       <span class="pill">Runs in your browser</span>
     </div>
     <h1 class="hero-title">Free tools.<br><span class="mark">Zero</span> uploads.<br><span class="coral">Zero</span> fuss.</h1>
-    <p class="hero-sub">Downloadable Excel finance templates — budget planner, expense &amp; VAT trackers, rent cheque planner, EMI schedule and cash book — plus fancy text, memes, invoices, resumes, UAE gratuity calculator, QR codes and a full PDF toolkit with a live editor. <strong>Everything happens on your device</strong>; your files and text never leave this page.</p>
+    <p class="hero-sub">A full PDF toolkit with a live editor, downloadable Excel finance templates, UAE &amp; India calculators, invoices and resumes — plus 30 viral fun tools: blow the candles, voice changer, roast generator, shayari, quizzes and games. <strong>Everything happens on your device</strong>; your files and text never leave this page.</p>
     <div class="searchbar" role="search">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="searchInput" type="text" placeholder="Search tools — try “excel”, “budget”, “vat”, “meme”, “gratuity”, “pdf”…" autocomplete="off" aria-label="Search tools">
+      <input id="searchInput" type="text" placeholder="Search tools — try “candles”, “roast”, “shayari”, “pdf”, “gst”, “meme”…" autocomplete="off" aria-label="Search tools">
       <kbd>/</kbd>
     </div>
     <div class="stats">
-      <div class="stat"><b class="tj-count">103</b><span>Free tools</span></div>
+      <div class="stat"><b class="tj-count">121</b><span>Free tools</span></div>
       <div class="stat"><b>0</b><span>Sign-ups</span></div>
       <div class="stat"><b>0</b><span>Files uploaded</span></div>
       <div class="stat"><b>100%</b><span>On your device</span></div>
@@ -658,7 +682,7 @@
   <footer>
     <div class="wrap foot">
       <span class="foot-brand"><span class="logo-mark xs" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M26 4 10.5 26.5h9.8L16 44 35.5 19.5h-9.8L29 4z" fill="#101820" stroke="#101820" stroke-width="2" stroke-linejoin="round"/><circle cx="36" cy="36" r="10.5" fill="#ff6b4a" stroke="#101820" stroke-width="2.2"/><g transform="translate(29.6 29.6) scale(0.54)" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></svg></span><span><b>ToolJaldi</b> — free tools, done jaldi.</span></span>
-      <span class="foot-right"><span class="mono"><span class="tj-count">103</span> tools · no sign-up · in-browser</span></span>
+      <span class="foot-right"><span class="mono"><span class="tj-count">121</span> tools · no sign-up · in-browser</span></span>
     </div>
   </footer>
 </div>
@@ -8295,7 +8319,7 @@ BUILDERS.diff=function(body){
     +'<textarea id="dfA" rows="10" spellcheck="false">The quick brown fox\njumps over the lazy dog.\nToolJaldi has 28 tools.\nEverything runs in your browser.</textarea></div>'
     +'</div><div>'
     +'<div class="field"><label class="flabel" for="dfB">Changed text</label>'
-    +'<textarea id="dfB" rows="10" spellcheck="false">The quick brown fox\nleaps over the lazy dog.\nToolJaldi has 103 tools.\nEverything runs in your browser.\nNo sign-up needed.</textarea></div>'
+    +'<textarea id="dfB" rows="10" spellcheck="false">The quick brown fox\nleaps over the lazy dog.\nToolJaldi has 121 tools.\nEverything runs in your browser.\nNo sign-up needed.</textarea></div>'
     +'</div></div>'
     +'<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 16px">'
     +'<div class="togglerow" id="dfViews">'
@@ -11106,6 +11130,1660 @@ BUILDERS.gifmaker=function(body){
 };
 
 
+
+/* ================= VIRAL PACK: 18 new fun tools ================= */
+Object.assign(ICONS,{
+ cake:'<path d="M4 21h16"/><path d="M5 21v-5a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v5"/><path d="M5 18c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 5 0"/><path d="M8.5 15v-3M12 15V9M15.5 15v-3"/><path d="M12 5.5a1.6 1.6 0 1 0 0 .01zM8.5 9.5a1.4 1.4 0 1 0 0 .01zM15.5 9.5a1.4 1.4 0 1 0 0 .01z"/>',
+ zap:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/>',
+ click:'<path d="m9 9 5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2l.8 2.8M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2"/>',
+ keyboard:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/>',
+ flame:'<path d="M12 22c4.4 0 7.5-3 7.5-7.2 0-3-1.8-5.3-3.4-7.3-.5 1.2-1.3 2-2.3 2.5C13.6 7.6 13 4.6 10.8 2.5c.2 3-.9 4.6-2.2 6.3C7.3 10.4 6 12.2 6 14.8 6 18.9 8.6 22 12 22z"/>',
+ award:'<circle cx="12" cy="9" r="6"/><path d="m8.8 14-2 8 5.2-2.8L17.2 22l-2-8"/><path d="m12 6.2 1 2 2.2.3-1.6 1.6.4 2.2-2-1-2 1 .4-2.2-1.6-1.6 2.2-.3z"/>',
+ news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/>',
+ invite:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+ key:'<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M17 6l3 3M14.5 8.5l2.5 2.5"/>'
+});
+
+var VIRAL_TOOLS=[
+ {id:"candles",name:"Blow the Candles",hi:"Mombatti Bujhao 🎂",cat:"fun",catLabel:"Fun & Viral",tile:"#ffd23f",icon:"cake",isNew:true,
+  desc:"A birthday cake with real lit candles — blow into your mic to put them out, confetti included. No mic? Tap to blow. Perfect for birthday reels.",
+  keys:"blow candles birthday cake blow out candles mic birthday reel wish mombatti bujhao"},
+ {id:"voicechanger",name:"Voice Changer",hi:"Awaaz Badlo 🎙️",cat:"fun",catLabel:"Fun & Viral",tile:"#7c6cf0",icon:"mic",isNew:true,
+  desc:"Record up to 10 seconds and hear yourself as a chipmunk, a monster or a robot. Play it, download it, send it to your friends.",
+  keys:"voice changer chipmunk monster robot voice record funny awaaz badlo audio effect"},
+ {id:"reaction",name:"Reaction Test",hi:"Reaction Test ⚡",cat:"fun",catLabel:"Fun & Viral",tile:"#ff6b4a",icon:"zap",isNew:true,
+  desc:"Wait for green, then tap as fast as you can. Your score in milliseconds, your rank, and your best score saved on this device.",
+  keys:"reaction test reaction time speed tap reflex ms game rank"},
+ {id:"cps",name:"CPS Test (Click Speed)",hi:"CPS Test — Click Speed",cat:"fun",catLabel:"Fun & Viral",tile:"#38b6d3",icon:"click",isNew:true,
+  desc:"How many clicks or taps can you do in 5 seconds? Try 1s, 5s or 10s, get your CPS and rank, and challenge your friends.",
+  keys:"cps test click speed test clicks per second tap speed gaming kohi"},
+ {id:"typing",name:"Typing Speed Test",hi:"Typing Speed Test ⌨️",cat:"fun",catLabel:"Fun & Viral",tile:"#c8f169",icon:"keyboard",isNew:true,
+  desc:"Type the sentence in 30 seconds — English or Hinglish — and get your words-per-minute and accuracy with a shareable result.",
+  keys:"typing speed test wpm typing test keyboard speed accuracy hinglish"},
+ {id:"shor",name:"Shor Meter (Scream Meter)",hi:"Shor Meter 🔊",cat:"fun",catLabel:"Fun & Viral",tile:"#f27bb5",icon:"mega",isNew:true,
+  desc:"How loud can you scream? A live mic meter with peak hold and funny ranks. Relative level only — not a calibrated decibel meter.",
+  keys:"shor meter scream meter loudness mic meter awaaz chillao volume test"},
+ {id:"roast",name:"Roast Generator",hi:"Dost ko Roast Karo 😂",cat:"fun",catLabel:"Fun & Viral",tile:"#ff6b4a",icon:"flame",isNew:true,
+  desc:"Enter a friend's name and get clean, friendly Hinglish or English roasts — no gaali, only pyaar. Copy or send on WhatsApp.",
+  keys:"roast generator funny roast dost friend hinglish comedy whatsapp"},
+ {id:"shayari",name:"Shayari Generator",hi:"Shayari Generator 🌙",cat:"fun",catLabel:"Fun & Viral",tile:"#7c6cf0",icon:"book",isNew:true,
+  desc:"Fresh two-line shayari by mood — Love, Dosti, Attitude, Sad and Funny. Shuffle, copy and share on WhatsApp or Instagram.",
+  keys:"shayari generator hindi urdu love dosti attitude sad funny poetry status"},
+ {id:"status",name:"Attitude Status Generator",hi:"Attitude Status 😎",cat:"fun",catLabel:"Fun & Viral",tile:"#101820",icon:"chat",isNew:true,
+  desc:"Ready-made WhatsApp and Instagram status lines — Attitude, Motivation, Funny and Love. Tap copy, paste, done.",
+  keys:"attitude status generator whatsapp status instagram bio lines motivation funny love"},
+ {id:"biogen",name:"Bio Generator",hi:"Bio Generator ✨",cat:"fun",catLabel:"Fun & Viral",tile:"#38b6d3",icon:"atsign",isNew:true,
+  desc:"Stylish Instagram bios by category — Attitude, Business, Student, Funny, Islamic — personalised with your name and interest.",
+  keys:"bio generator instagram bio attitude business student funny islamic stylish"},
+ {id:"namesecret",name:"Name Secret",hi:"Naam ka Secret 🔮",cat:"fun",catLabel:"Fun & Viral",tile:"#ffd23f",icon:"key",isNew:true,
+  desc:"Your name hides a secret: lucky number, superpower, lucky colour and day. Same name always gives the same result — try your friends.",
+  keys:"name secret lucky number superpower lucky colour personality name meaning fun"},
+ {id:"invisible",name:"Invisible Message",hi:"Invisible Message 🫥",cat:"fun",catLabel:"Fun & Viral",tile:"#c8f169",icon:"redact",isNew:true,
+  desc:"Hide a secret message inside a normal-looking message with invisible characters, send it anywhere, and decode it here.",
+  keys:"invisible message secret message hidden text zero width encode decode whatsapp trick"},
+ {id:"invitation",name:"Invitation Maker",hi:"Invitation Card Banao 💌",cat:"fun",catLabel:"Fun & Viral",tile:"#f27bb5",icon:"invite",isNew:true,
+  desc:"Birthday, wedding and Eid invitation posters with names, date and venue — square post or story size PNG, ready to share.",
+  keys:"invitation maker birthday wedding eid card poster invite design whatsapp"},
+ {id:"certificate",name:"Funny Certificate Maker",hi:"Funny Certificate Banao 🏆",cat:"fun",catLabel:"Fun & Viral",tile:"#ffd23f",icon:"award",isNew:true,
+  desc:"Award your dost the World's Best Dost certificate — or invent your own award — with seal, signature and a downloadable PNG.",
+  keys:"funny certificate maker award best dost certificate generator prank"},
+ {id:"newspaper",name:"Fake Newspaper Headline",hi:"Akhbaar Headline Banao 📰",cat:"fun",catLabel:"Fun & Viral",tile:"#e8e2d4",icon:"news",isNew:true,
+  desc:"Put your name in a breaking-news front page. Clearly a fun parody poster — download the PNG and prank your friends.",
+  keys:"fake newspaper headline maker breaking news poster prank akhbaar"},
+ {id:"countdown",name:"Countdown Poster",hi:"Countdown Poster ⏳",cat:"fun",catLabel:"Fun & Viral",tile:"#38b6d3",icon:"clock",isNew:true,
+  desc:"Days and hours left for a birthday, Eid, wedding or New Year — as a bold shareable poster PNG for status and stories.",
+  keys:"countdown poster days left birthday eid wedding new year timer poster"},
+ {id:"quiz",name:"Personality Quiz",hi:"Personality Quiz 🎬",cat:"fun",catLabel:"Fun & Viral",tile:"#ff6b4a",icon:"truthdare",isNew:true,
+  desc:"Which Bollywood character are you? Seven fun questions, one filmy result — hero, villain, comedy king or romantic soul.",
+  keys:"personality quiz bollywood character which are you fun quiz filmy"},
+ {id:"memory",name:"Memory Game",hi:"Memory Game 🧠",cat:"fun",catLabel:"Fun & Viral",tile:"#7c6cf0",icon:"organize",isNew:true,
+  desc:"Watch the colour sequence, repeat it from memory, level up. How far can you go? Challenge your friends with your score.",
+  keys:"memory game simon sequence colours brain game level score challenge"}
+];
+VIRAL_TOOLS.forEach(function(t){TOOLS.push(t)});
+
+/* ----- viral helpers ----- */
+function vAlive(body,id){var el=$("#"+id,body);return !!(el&&document.body.contains(el))}
+function vShareBtns(prefix){
+  return '<div class="btnrow"><button class="btn secondary" id="'+prefix+'Copy">Copy result</button>'
+    +'<a class="btn secondary" id="'+prefix+'Wa" target="_blank" rel="noopener" style="text-decoration:none" href="#">💬 WhatsApp</a></div>';
+}
+function vBindShare(body,prefix,getText){
+  var wa=$("#"+prefix+"Wa",body);
+  function sync(){if(wa)wa.href=waShareURL(getText())}
+  sync();
+  var cp=$("#"+prefix+"Copy",body);
+  if(cp)cp.addEventListener("click",function(){copyText(getText(),"Copied — paste it anywhere")});
+  return sync;
+}
+function vWrap(ctx,text,maxW){
+  var words=String(text||"").split(/\s+/).filter(Boolean),lines=[],line="";
+  words.forEach(function(w){
+    var test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test;
+  });
+  if(line)lines.push(line);
+  return lines.length?lines:[""];
+}
+function vFit(ctx,text,maxW,weight,size,family){
+  var s=size;
+  ctx.font=weight+" "+s+"px "+(family||"Archivo, sans-serif");
+  while(ctx.measureText(text).width>maxW&&s>18){s*=0.94;ctx.font=weight+" "+s+"px "+(family||"Archivo, sans-serif")}
+  return s;
+}
+function vShareCanvas(canvas,filename,text){
+  canvas.toBlob(function(blob){
+    if(!blob){toast("Export failed in this browser");return}
+    var file=null;
+    try{file=new File([blob],filename,{type:"image/png"})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      navigator.share({files:[file],title:"ToolJaldi",text:text||""}).catch(function(){});
+    }else{
+      downloadBlob(blob,filename);toast("PNG downloaded — share it anywhere");
+    }
+  },"image/png");
+}
+function vHash(str){
+  var h=2166136261,s=String(str||"").trim().toLowerCase();
+  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+  return h>>>0;
+}
+function vMicLevel(onLevel,onErr){
+  var stopped=false,stream=null,ctx=null,raf=null;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    onErr("Microphone is not available in this browser. Use the tap option below, or try Chrome/Safari.");
+    return function(){};
+  }
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}}).then(function(s){
+    if(stopped){s.getTracks().forEach(function(t){t.stop()});return}
+    stream=s;
+    var AC=window.AudioContext||window.webkitAudioContext;
+    ctx=new AC();
+    var src=ctx.createMediaStreamSource(s),an=ctx.createAnalyser();
+    an.fftSize=1024;src.connect(an);
+    var buf=new Uint8Array(an.fftSize);
+    (function loop(){
+      if(stopped)return;
+      an.getByteTimeDomainData(buf);
+      var sum=0;
+      for(var i=0;i<buf.length;i++){var v=(buf[i]-128)/128;sum+=v*v}
+      onLevel(Math.sqrt(sum/buf.length));
+      raf=requestAnimationFrame(loop);
+    })();
+  }).catch(function(){
+    onErr("Microphone permission was denied. Allow mic access in your browser settings — or use the tap option, it works too.");
+  });
+  return function(){
+    stopped=true;
+    if(raf)cancelAnimationFrame(raf);
+    if(stream)stream.getTracks().forEach(function(t){t.stop()});
+    if(ctx&&ctx.close)ctx.close().catch(function(){});
+  };
+}
+function vBest(key,val,lowerBetter){
+  var cur=tjStore(key);
+  if(typeof cur!=="number"||(lowerBetter?val<cur:val>cur)){tjStore(key,val);return val}
+  return cur;
+}
+
+/* ----- 1. Blow the Candles ----- */
+BUILDERS.candles=function(body){
+  body.innerHTML=panel(
+    '<div class="field-grid">'+txtF("cdName","Birthday name (optional)","","e.g. Ayesha")
+    +'<div class="field"><label class="flabel">Candles</label>'+toggleGroupHTML("cdCount",["3","5","7","9"],"5")+'</div></div>'
+    +'<canvas id="cdStage" class="v-canvas" width="900" height="620" aria-label="Birthday cake with lit candles"></canvas>'
+    +'<div class="btnrow"><button class="btn accent" id="cdMic" style="flex:1">🎤 Blow with mic</button>'
+    +'<button class="btn secondary" id="cdTap">🌬️ Tap to blow</button>'
+    +'<button class="btn secondary" id="cdRelight">🔥 Relight</button></div>'
+    +msgHTML("cdMsg")
+    +'<div id="cdDone" style="display:none;margin-top:16px"><div class="winner-banner show"><div class="w-label">All candles out</div><div class="w-name" id="cdDoneText">Happy Birthday! 🎉</div></div>'
+    +vShareBtns("cd")+'</div>'
+    +'<p class="hint">Tap “Blow with mic”, allow microphone, then blow towards your phone like real candles. No mic or permission denied? “Tap to blow” works just as well for the reel.</p>'
+  );
+  var cv=$("#cdStage",body),ctx=cv.getContext("2d");
+  var count=5,lit=[],lean=0,confetti=[],stopMic=null,micOn=false,celebrated=false;
+  var COLS=["#ff6b4a","#ffd23f","#38b6d3","#f27bb5","#7c6cf0","#c8f169","#ff9f43","#4cc3de","#f58fc0"];
+  function reset(){lit=[];for(var i=0;i<count;i++)lit.push(true);celebrated=false;confetti=[];
+    $("#cdDone",body).style.display="none";hideMsg("cdMsg")}
+  function litCount(){return lit.filter(Boolean).length}
+  function extinguish(n){
+    var done=0;
+    for(var i=0;i<lit.length&&done<n;i++)if(lit[i]&&Math.random()<0.75){lit[i]=false;done++}
+    for(var j=0;j<lit.length&&done<n;j++)if(lit[j]){lit[j]=false;done++}
+    if(litCount()===0&&!celebrated)celebrate();
+  }
+  function celebrate(){
+    celebrated=true;
+    for(var i=0;i<160;i++)confetti.push({x:Math.random()*900,y:-20-Math.random()*260,
+      vx:(Math.random()-0.5)*3,vy:2.4+Math.random()*3.4,s:6+Math.random()*8,
+      c:COLS[i%COLS.length],r:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3});
+    var name=$("#cdName",body).value.trim();
+    $("#cdDoneText",body).textContent=name?("Happy Birthday, "+name+"! 🎉"):"Happy Birthday! 🎉";
+    $("#cdDone",body).style.display="block";
+    if(stopMic){stopMic();stopMic=null;micOn=false;$("#cdMic",body).textContent="🎤 Blow with mic"}
+  }
+  var syncShare=vBindShare(body,"cd",function(){
+    var name=$("#cdName",body).value.trim();
+    return "🎂 Happy Birthday"+(name?", "+name:"")+"! I blew out "+count+" candles on ToolJaldi — try it: "+toolLink("candles");
+  });
+  function draw(t){
+    var W=900,H=620;
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,"#1b1035");g.addColorStop(1,"#3b1d5e");
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle="rgba(255,255,255,.75)";
+    for(var s=0;s<46;s++){var sx=(s*197)%W,sy=(s*89)%300;ctx.beginPath();ctx.arc(sx,sy,s%3===0?2.4:1.4,0,Math.PI*2);ctx.fill()}
+    var name=$("#cdName",body).value.trim();
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillStyle="#ffd23f";
+    var title=name?("Happy Birthday, "+name+"!"):"Happy Birthday!";
+    vFit(ctx,title,W-90,"900",54);
+    ctx.fillText(title,W/2,62);
+    /* plate + cake */
+    ctx.fillStyle="#e8eef2";ctx.beginPath();ctx.ellipse(W/2,556,330,30,0,0,Math.PI*2);ctx.fill();
+    var layers=[[520,104,452,"#7c4a21"],[430,96,356,"#a05a2c"],[340,90,266,"#c47a3d"]];
+    layers.forEach(function(L,i){
+      var w=L[0],h=L[1],y=L[2];
+      ctx.fillStyle=L[3];
+      if(ctx.roundRect){ctx.beginPath();ctx.roundRect(W/2-w/2,y,w,h,16);ctx.fill()}else ctx.fillRect(W/2-w/2,y,w,h);
+      ctx.fillStyle=i===2?"#f27bb5":(i===1?"#ffd23f":"#38b6d3");
+      if(ctx.roundRect){ctx.beginPath();ctx.roundRect(W/2-w/2,y,w,30,15);ctx.fill()}else ctx.fillRect(W/2-w/2,y,w,30);
+      for(var d=0;d<9;d++){ctx.beginPath();ctx.arc(W/2-w/2+34+d*(w-68)/8,y+32+((d*37)%16),9,0,Math.PI*2);ctx.fill()}
+    });
+    /* candles */
+    var topY=266,span=Math.min(280,44*count);
+    for(var i=0;i<count;i++){
+      var x=count===1?W/2:W/2-span/2+span*i/(count-1);
+      ctx.fillStyle=COLS[i%COLS.length];
+      ctx.fillRect(x-9,topY-74,18,74);
+      ctx.fillStyle="rgba(255,255,255,.55)";
+      ctx.fillRect(x-9,topY-58,18,7);ctx.fillRect(x-9,topY-38,18,7);ctx.fillRect(x-9,topY-18,18,7);
+      ctx.strokeStyle="#3a2a18";ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(x,topY-74);ctx.lineTo(x,topY-84);ctx.stroke();
+      if(lit[i]){
+        var fl=Math.sin(t/90+i*1.7)*3,fx=x+lean*26+fl,fy=topY-104;
+        var fg=ctx.createRadialGradient(fx,fy,2,fx,fy,30);
+        fg.addColorStop(0,"rgba(255,240,180,.95)");fg.addColorStop(0.45,"rgba(255,170,40,.75)");fg.addColorStop(1,"rgba(255,110,40,0)");
+        ctx.fillStyle=fg;ctx.beginPath();ctx.arc(fx,fy,30,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle="#ffb020";
+        ctx.beginPath();ctx.ellipse(fx,fy,8.5,15+fl,lean*0.7,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle="#fff3c4";
+        ctx.beginPath();ctx.ellipse(fx,fy+4,4,8,lean*0.7,0,Math.PI*2);ctx.fill();
+      }else{
+        ctx.strokeStyle="rgba(220,220,220,.55)";ctx.lineWidth=2.5;
+        ctx.beginPath();ctx.moveTo(x,topY-86);
+        ctx.quadraticCurveTo(x+7,topY-104,x-2,topY-122);ctx.stroke();
+      }
+    }
+    ctx.fillStyle="rgba(255,255,255,.92)";
+    ctx.font="800 25px Archivo, sans-serif";
+    ctx.fillText(litCount()>0?(litCount()+" candle"+(litCount()>1?"s":"")+" still lit — blow!"):"Make a wish! ✨",W/2,600);
+    /* confetti */
+    confetti.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+      ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();
+    });
+    confetti=confetti.filter(function(p){return p.y<H+30});
+    lean*=0.9;
+  }
+  (function loop(t){
+    if(!vAlive(body,"cdStage")){if(stopMic)stopMic();return}
+    draw(t||0);
+    requestAnimationFrame(loop);
+  })(0);
+  bindToggleGroup(body,"cdCount",function(v){count=parseInt(v,10)||5;reset();syncShare()});
+  $("#cdName",body).addEventListener("input",syncShare);
+  $("#cdTap",body).addEventListener("click",function(){
+    if(litCount()===0){toast("All out! Tap Relight to play again");return}
+    lean=1;extinguish(1+randInt(2));
+  });
+  $("#cdRelight",body).addEventListener("click",function(){reset();toast("Candles relit 🔥")});
+  $("#cdMic",body).addEventListener("click",function(){
+    if(micOn){if(stopMic)stopMic();stopMic=null;micOn=false;this.textContent="🎤 Blow with mic";return}
+    hideMsg("cdMsg");
+    if(litCount()===0)reset();
+    var btn=this,level=0,lastBlow=0;
+    stopMic=vMicLevel(function(rms){
+      level=level*0.7+rms*0.3;
+      lean=Math.min(1,level*4);
+      var now=Date.now();
+      if(level>0.10&&now-lastBlow>420&&litCount()>0){
+        lastBlow=now;
+        extinguish(level>0.22?2:1);
+      }
+    },function(err){
+      micOn=false;btn.textContent="🎤 Blow with mic";
+      showMsg("cdMsg",err);
+    });
+    micOn=true;btn.textContent="🎤 Listening… blow now! (tap to stop)";
+  });
+  reset();syncShare();
+};
+
+/* ----- 2. Voice Changer ----- */
+BUILDERS.voicechanger=function(body){
+  body.innerHTML=panel(
+    '<div class="v-stage"><div class="big-label mono" style="font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Voice Changer</div>'
+    +'<div class="v-big" id="vcTime">00:00</div><div class="v-sub" id="vcStatus">Record up to 10 seconds, then pick a voice</div>'
+    +'<div class="btnrow" style="justify-content:center"><button class="btn accent" id="vcRec" style="min-width:180px">● Start recording</button>'
+    +'<button class="btn secondary" id="vcStop" disabled>■ Stop</button></div>'
+    +msgHTML("vcMsg")+'</div>'
+    +'<div class="field" style="margin-top:20px"><label class="flabel">Or upload an audio file</label>'
+    +'<input type="file" id="vcFile" accept="audio/*" aria-label="Upload audio file"></div>'
+    +'<label class="flabel">Voice effect</label>'+toggleGroupHTML("vcFx",["Normal","Chipmunk 🐿️","Monster 👹","Robot 🤖"],"Chipmunk 🐿️")
+    +'<div class="btnrow"><button class="btn accent" id="vcPlay" disabled style="flex:1">▶ Play with effect</button>'
+    +'<button class="btn secondary" id="vcDl" disabled>⬇ Download WAV</button></div>'
+    +'<p class="hint">Chipmunk speeds your voice up, Monster slows it right down, Robot adds a ring-modulated robot tone. Everything happens on your device — nothing is uploaded.</p>'
+  );
+  var recorder=null,chunks=[],stream=null,timer=null,startAt=0,buffer=null,fx="Chipmunk 🐿️",playCtx=null,playSrc=null;
+  function fmt(ms){var s=Math.min(10,Math.floor(ms/1000));return "00:"+String(s).padStart(2,"0")}
+  function setReady(dur){
+    $("#vcStatus",body).textContent="Got it — "+dur.toFixed(1)+"s of audio. Pick a voice and press Play!";
+    $("#vcPlay",body).disabled=false;$("#vcDl",body).disabled=false;
+  }
+  function decode(blob){
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var c=new AC();
+    blob.arrayBuffer().then(function(ab){return c.decodeAudioData(ab)}).then(function(buf){
+      buffer=buf;setReady(buf.duration);
+      if(c.close)c.close().catch(function(){});
+    }).catch(function(){
+      showMsg("vcMsg","That audio could not be read in this browser. Try recording instead, or a WAV/MP3 file.");
+    });
+  }
+  function fxGraph(ctx,src,dest){
+    if(fx.indexOf("Chipmunk")===0){src.playbackRate.value=1.85;src.connect(dest);return 1.85}
+    if(fx.indexOf("Monster")===0){
+      src.playbackRate.value=0.55;
+      var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;
+      src.connect(lp);lp.connect(dest);return 0.55;
+    }
+    if(fx.indexOf("Robot")===0){
+      src.playbackRate.value=0.92;
+      var ring=ctx.createGain();ring.gain.value=0.5;
+      var osc=ctx.createOscillator();osc.frequency.value=52;
+      var og=ctx.createGain();og.gain.value=0.5;
+      osc.connect(og);og.connect(ring.gain);
+      var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1400;bp.Q.value=0.6;
+      src.connect(ring);ring.connect(bp);bp.connect(dest);
+      osc.start();src.onended=function(){try{osc.stop()}catch(e){}};
+      return 0.92;
+    }
+    src.connect(dest);return 1;
+  }
+  bindToggleGroup(body,"vcFx",function(v){fx=v});
+  $("#vcFile",body).addEventListener("change",function(){
+    if(this.files.length){hideMsg("vcMsg");decode(this.files[0])}
+  });
+  function stopRec(){
+    if(recorder&&recorder.state!=="inactive")recorder.stop();
+    clearInterval(timer);
+    $("#vcRec",body).disabled=false;$("#vcStop",body).disabled=true;
+    $("#vcRec",body).textContent="● Record again";
+  }
+  $("#vcRec",body).addEventListener("click",function(){
+    hideMsg("vcMsg");
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+      showMsg("vcMsg","Recording is not supported in this browser. Upload an audio file instead, or try Chrome/Safari.");return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      stream=s;chunks=[];
+      var mime=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].filter(function(m){
+        return typeof MediaRecorder.isTypeSupported!=="function"||MediaRecorder.isTypeSupported(m);
+      })[0];
+      recorder=mime?new MediaRecorder(s,{mimeType:mime}):new MediaRecorder(s);
+      recorder.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+      recorder.onstop=function(){
+        if(stream)stream.getTracks().forEach(function(t){t.stop()});
+        decode(new Blob(chunks,{type:recorder.mimeType||"audio/webm"}));
+      };
+      recorder.start();
+      startAt=Date.now();
+      $("#vcStatus",body).textContent="● Recording… say something funny!";
+      $("#vcRec",body).disabled=true;$("#vcStop",body).disabled=false;
+      timer=setInterval(function(){
+        $("#vcTime",body).textContent=fmt(Date.now()-startAt);
+        if(Date.now()-startAt>=10000)stopRec();
+      },200);
+    }).catch(function(){
+      showMsg("vcMsg","Microphone permission was denied. Allow mic access in your browser settings, or upload an audio file instead.");
+    });
+  });
+  $("#vcStop",body).addEventListener("click",stopRec);
+  $("#vcPlay",body).addEventListener("click",function(){
+    if(!buffer)return;
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!playCtx)playCtx=new AC();
+    if(playCtx.state==="suspended")playCtx.resume();
+    if(playSrc){try{playSrc.stop()}catch(e){}}
+    playSrc=playCtx.createBufferSource();playSrc.buffer=buffer;
+    fxGraph(playCtx,playSrc,playCtx.destination);
+    playSrc.start();
+    toast("Playing: "+fx);
+  });
+  $("#vcDl",body).addEventListener("click",function(){
+    if(!buffer)return;
+    var rate=fx.indexOf("Chipmunk")===0?1.85:fx.indexOf("Monster")===0?0.55:fx.indexOf("Robot")===0?0.92:1;
+    var dur=buffer.duration/rate+0.1;
+    var off=new OfflineAudioContext(Math.min(2,buffer.numberOfChannels),
+      Math.ceil(dur*buffer.sampleRate),buffer.sampleRate);
+    var src=off.createBufferSource();src.buffer=buffer;
+    fxGraph(off,src,off.destination);
+    src.start();
+    off.startRendering().then(function(rendered){
+      downloadBlob(encodeWAV(rendered,0,rendered.duration),
+        "voice-"+fx.split(" ")[0].toLowerCase()+".wav");
+      toast("WAV downloaded — send it to your friends");
+    }).catch(function(){showMsg("vcMsg","Download render failed in this browser. Playback still works.")});
+  });
+};
+
+/* ----- 3. Reaction Test ----- */
+BUILDERS.reaction=function(body){
+  var best=tjStore("tj_reaction_best");
+  body.innerHTML=panel(
+    '<button class="v-pad" id="rtPad">Tap to start<small>Wait for green… then tap as fast as you can!</small></button>'
+    +'<div id="rtResult" style="margin-top:18px"></div>'
+    +'<p class="hint">Best score is saved on this device only.'+(typeof best==="number"?' Your best so far: <b>'+best+' ms</b>.':"")+' Under 200 ms is seriously fast.</p>'
+  );
+  var pad=$("#rtPad",body),state="idle",timer=null,goAt=0,tries=[];
+  function rank(ms){
+    if(ms<180)return "⚡ Lightning!";
+    if(ms<230)return "🔥 Pro level";
+    if(ms<300)return "👍 Above average";
+    if(ms<400)return "🙂 Average";
+    return "😴 Sleepy fingers";
+  }
+  function setPad(cls,main,sub){
+    pad.className="v-pad"+(cls?" "+cls:"");
+    pad.innerHTML=esc(main)+"<small>"+esc(sub)+"</small>";
+  }
+  pad.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    if(state==="idle"||state==="done"||state==="early"){
+      state="waiting";
+      setPad("wait","Wait for green…","Don't tap yet!");
+      timer=setTimeout(function(){
+        state="go";goAt=performance.now();
+        setPad("go","TAP!","Now now now!");
+      },1200+Math.random()*2800);
+    }else if(state==="waiting"){
+      clearTimeout(timer);state="early";
+      setPad("","Too soon! 😅","Tap to try again — wait for green");
+    }else if(state==="go"){
+      var ms=Math.round(performance.now()-goAt);
+      state="done";tries.push(ms);
+      var bestNow=vBest("tj_reaction_best",ms,true);
+      var avg=Math.round(tries.reduce(function(a,b){return a+b},0)/tries.length);
+      setPad("",ms+" ms — "+rank(ms),"Tap to go again");
+      $("#rtResult",body).innerHTML=
+        statGrid([["Your score",ms+" ms"],["Rank",rank(ms)],["Best",bestNow+" ms"],["Average ("+tries.length+")",avg+" ms"]])
+        +vShareBtns("rt");
+      vBindShare(body,"rt",function(){
+        return "⚡ My reaction time is "+ms+" ms ("+rank(ms)+") on ToolJaldi! Can you beat it? "+toolLink("reaction");
+      });
+    }
+  });
+};
+
+/* ----- 4. CPS Test ----- */
+BUILDERS.cps=function(body){
+  body.innerHTML=panel(
+    '<label class="flabel">Test duration</label>'+toggleGroupHTML("cpsDur",["1 second","5 seconds","10 seconds"],"5 seconds")
+    +'<div style="height:16px"></div>'
+    +'<button class="v-pad" id="cpsPad">Tap here to start<small>First tap starts the timer — then tap as fast as you can!</small></button>'
+    +'<div id="cpsResult" style="margin-top:18px"></div>'
+    +'<p class="hint">Best CPS for each duration is saved on this device only. Gamers: 8+ CPS is butterfly-click territory.</p>'
+  );
+  var pad=$("#cpsPad",body),dur=5,clicks=0,running=false,endAt=0,timer=null;
+  function rank(cps){
+    if(cps>=10)return "👑 CPS God";
+    if(cps>=8)return "🔥 Butterfly pro";
+    if(cps>=6.5)return "⚡ Very fast";
+    if(cps>=5)return "👍 Above average";
+    if(cps>=3.5)return "🙂 Average";
+    return "🐢 Warming up";
+  }
+  bindToggleGroup(body,"cpsDur",function(v){
+    dur=parseInt(v,10)||5;running=false;clicks=0;clearInterval(timer);
+    pad.innerHTML="Tap here to start<small>"+dur+" second test — first tap starts the timer!</small>";
+    $("#cpsResult",body).innerHTML="";
+  });
+  function finish(){
+    running=false;clearInterval(timer);
+    var cps=Math.round((clicks/dur)*100)/100;
+    var best=vBest("tj_cps_best_"+dur,cps,false);
+    pad.innerHTML=cps+" CPS — "+rank(cps)+"<small>"+clicks+" taps in "+dur+"s · tap to retry</small>";
+    $("#cpsResult",body).innerHTML=
+      statGrid([["CPS",String(cps)],["Taps",String(clicks)],["Rank",rank(cps)],["Best ("+dur+"s)",String(best)]])
+      +vShareBtns("cps");
+    vBindShare(body,"cps",function(){
+      return "🖱️ I scored "+cps+" CPS ("+clicks+" taps in "+dur+"s) — "+rank(cps)+" on ToolJaldi! Beat that: "+toolLink("cps");
+    });
+  }
+  pad.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    if(running&&Date.now()>=endAt){finish();return}
+    if(!running){
+      running=true;clicks=0;endAt=Date.now()+dur*1000;
+      $("#cpsResult",body).innerHTML="";
+      timer=setInterval(function(){
+        var left=Math.max(0,(endAt-Date.now())/1000);
+        pad.innerHTML=clicks+" taps<small>"+left.toFixed(1)+"s left — keep going!</small>";
+        if(left<=0)finish();
+      },50);
+    }
+    clicks++;
+    pad.innerHTML=clicks+" taps<small>"+Math.max(0,(endAt-Date.now())/1000).toFixed(1)+"s left — keep going!</small>";
+  });
+};
+
+/* ----- 5. Typing Speed Test ----- */
+BUILDERS.typing=function(body){
+  var SENT={
+    English:[
+      "The quick brown fox jumps over the lazy dog near the river bank",
+      "Practice every day and your typing speed will grow faster than you think",
+      "Good tools save time and make hard work feel simple and fun",
+      "She sells fresh mangoes at the market every morning before sunrise",
+      "Learning a new skill takes patience but the result is always worth it",
+      "Please remember to save your work before you close the laptop tonight"],
+    Hinglish:[
+      "Aaj mausam bahut achha hai chalo chai peete hain aur baatein karte hain",
+      "Mehnat karne walon ki kabhi haar nahi hoti bas hosla rakhna padta hai",
+      "Mummy ke haath ka khana duniya ka sabse best khana hota hai",
+      "Dost wohi jo mushkil waqt mein hamesha saath khada rahe",
+      "Subah jaldi uthna aur exercise karna sehat ke liye bahut achha hai",
+      "Padhai mein dhyaan do aur apne sapne poore karne ki koshish karo"]
+  };
+  body.innerHTML=panel(
+    '<label class="flabel">Language</label>'+toggleGroupHTML("tyLang",["English","Hinglish"],"English")
+    +'<div style="height:16px"></div><div class="type-target" id="tyTarget"></div>'
+    +'<div class="field" style="margin-top:16px"><label class="flabel" for="tyInput">Type here — timer starts on first key</label>'
+    +'<textarea id="tyInput" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Start typing the sentence above…"></textarea></div>'
+    +'<div id="tyStats"></div>'
+    +'<div class="btnrow"><button class="btn secondary" id="tyNew">🔀 New sentence</button></div>'
+    +'<div id="tyResult" style="margin-top:16px"></div>'
+    +'<p class="hint">30 seconds on the clock. WPM counts correct characters (5 chars = 1 word). Finish the sentence early for a bonus-fast score.</p>'
+  );
+  var lang="English",target="",startedAt=0,timer=null,done=false,lastIdx=-1;
+  function newSentence(){
+    var arr=SENT[lang],i;
+    do{i=randInt(arr.length)}while(arr.length>1&&i===lastIdx);
+    lastIdx=i;target=arr[i];
+    $("#tyTarget",body).textContent=target;
+    var inp=$("#tyInput",body);inp.value="";inp.disabled=false;
+    startedAt=0;done=false;clearInterval(timer);
+    $("#tyResult",body).innerHTML="";
+    renderStats(30,0,100);
+  }
+  function stats(){
+    var typed=$("#tyInput",body).value;
+    var correct=0;
+    for(var i=0;i<typed.length;i++)if(typed[i]===target[i])correct++;
+    var acc=typed.length?Math.round(correct/typed.length*100):100;
+    var elapsed=startedAt?(Date.now()-startedAt)/1000:0;
+    var wpm=elapsed>1?Math.round((correct/5)/(elapsed/60)):0;
+    return{typed:typed,correct:correct,acc:acc,elapsed:elapsed,wpm:wpm};
+  }
+  function renderStats(left,wpm,acc){
+    $("#tyStats",body).innerHTML=statGrid([
+      ["Time left",Math.max(0,Math.ceil(left))+"s"],["WPM",String(wpm)],["Accuracy",acc+"%"]]);
+  }
+  function finish(reason){
+    if(done)return;done=true;clearInterval(timer);
+    var s=stats();
+    var mins=Math.max(s.elapsed,1)/60;
+    var wpm=Math.round((s.correct/5)/mins);
+    $("#tyInput",body).disabled=true;
+    renderStats(0,wpm,s.acc);
+    var rank=wpm>=60?"⌨️ Keyboard ninja":wpm>=45?"🔥 Fast fingers":wpm>=35?"👍 Above average":wpm>=22?"🙂 Average":"🐢 Keep practising";
+    $("#tyResult",body).innerHTML=
+      '<div class="winner-banner show"><div class="w-label">'+esc(reason)+'</div>'
+      +'<div class="w-name">'+wpm+' WPM · '+s.acc+'% accuracy</div>'
+      +'<div style="font-weight:800;margin-top:4px">'+rank+'</div></div>'
+      +vShareBtns("ty");
+    vBindShare(body,"ty",function(){
+      return "⌨️ I type at "+wpm+" WPM with "+s.acc+"% accuracy ("+lang+") on ToolJaldi! Try it: "+toolLink("typing");
+    });
+  }
+  $("#tyInput",body).addEventListener("input",function(){
+    if(done)return;
+    if(!startedAt){
+      startedAt=Date.now();
+      timer=setInterval(function(){
+        if(!vAlive(body,"tyInput")){clearInterval(timer);return}
+        var left=30-(Date.now()-startedAt)/1000;
+        var s=stats();renderStats(left,s.wpm,s.acc);
+        if(left<=0)finish("Time up!");
+      },250);
+    }
+    var s=stats();
+    renderStats(30-s.elapsed,s.wpm,s.acc);
+    if(s.elapsed>=30)finish("Time up!");
+    else if(this.value.length>=target.length)finish("Sentence complete!");
+  });
+  bindToggleGroup(body,"tyLang",function(v){lang=v;lastIdx=-1;newSentence()});
+  $("#tyNew",body).addEventListener("click",newSentence);
+  newSentence();
+};
+
+/* ----- 6. Shor Meter ----- */
+BUILDERS.shor=function(body){
+  body.innerHTML=panel(
+    '<div class="v-stage"><div class="mono" style="font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Shor Meter · relative level</div>'
+    +'<div class="v-big" id="shLevel">0%</div>'
+    +'<div class="v-meter"><i id="shBar"></i><span class="peak" id="shPeakMark" style="left:0"></span></div>'
+    +'<div class="v-sub" id="shRank">Press start and make some shor!</div>'
+    +'<div class="btnrow" style="justify-content:center"><button class="btn accent" id="shMic" style="min-width:190px">🎤 Start mic meter</button>'
+    +'<button class="btn secondary" id="shTap">👆 Tap to simulate</button>'
+    +'<button class="btn secondary" id="shReset">Reset peak</button></div>'
+    +msgHTML("shMsg")+'</div>'
+    +'<div id="shResult" style="margin-top:18px"></div>'
+    +'<p class="hint">This shows a <b>relative level (0–100%)</b> from your mic — it is <b>not</b> a calibrated decibel (dB) meter, so don\'t use it for safety measurements. No mic? The tap simulation shows how it works.</p>'
+  );
+  var level=0,peak=0,stopMic=null,micOn=false,decay=null;
+  function rank(p){
+    if(p<8)return "🤫 Library mode";
+    if(p<25)return "🗣️ Normal baat-cheet";
+    if(p<45)return "📢 Full volume dost";
+    if(p<65)return "🔊 Shor macha diya!";
+    if(p<85)return "🏟️ Stadium level!";
+    return "🚨 Siren se bhi tez!";
+  }
+  function render(){
+    $("#shLevel",body).textContent=Math.round(level)+"%";
+    $("#shBar",body).style.width=Math.min(100,level)+"%";
+    $("#shPeakMark",body).style.left="calc("+Math.min(100,peak)+"% - 2px)";
+    $("#shRank",body).textContent="Peak: "+Math.round(peak)+"% — "+rank(peak);
+    if(peak>0){
+      $("#shResult",body).innerHTML=vShareBtns("sh");
+      vBindShare(body,"sh",function(){
+        return "🔊 My shor level hit "+Math.round(peak)+"% — "+rank(peak)+" on ToolJaldi Shor Meter! Kitna shor macha sakte ho? "+toolLink("shor");
+      });
+    }
+  }
+  function setLevel(p){
+    level=Math.max(0,Math.min(100,p));
+    if(level>peak)peak=level;
+    render();
+  }
+  $("#shReset",body).addEventListener("click",function(){peak=0;level=0;render();
+    $("#shRank",body).textContent="Press start and make some shor!";$("#shResult",body).innerHTML=""});
+  $("#shTap",body).addEventListener("click",function(){
+    hideMsg("shMsg");
+    setLevel(Math.min(100,level+22+Math.random()*18));
+    clearInterval(decay);
+    decay=setInterval(function(){
+      if(!vAlive(body,"shLevel")){clearInterval(decay);return}
+      if(level<=0){clearInterval(decay);return}
+      setLevel(level-4);
+    },90);
+    toast("Simulation tap — real shor needs the mic 🎤");
+  });
+  $("#shMic",body).addEventListener("click",function(){
+    var btn=this;
+    if(micOn){
+      if(stopMic)stopMic();stopMic=null;micOn=false;
+      btn.textContent="🎤 Start mic meter";setLevel(0);return;
+    }
+    hideMsg("shMsg");
+    var smooth=0;
+    stopMic=vMicLevel(function(rms){
+      if(!vAlive(body,"shLevel")){if(stopMic)stopMic();return}
+      var pct=Math.min(100,Math.pow(rms,0.62)*215);
+      smooth=smooth*0.55+pct*0.45;
+      setLevel(smooth);
+    },function(err){
+      micOn=false;btn.textContent="🎤 Start mic meter";
+      showMsg("shMsg",err+" Tap simulation is ready below.");
+    });
+    micOn=true;btn.textContent="🎤 Listening… chillao! (tap to stop)";
+  });
+  render();
+};
+
+/* ----- 7. Roast Generator ----- */
+BUILDERS.roast=function(body){
+  var ROASTS={
+    Hinglish:[
+      "{n} ka confidence dekh ke lagta hai, mirror bhi roz salaam karta hoga 😎",
+      "{n} itna late aata hai, ki party khatam hone par entry hoti hai — phir kehta hai 'main toh time par tha' ⏰",
+      "{n} ki selfie dekh ke phone ka front camera bhi bolta hai: bhai, ek din rest de de 📸",
+      "{n} padhai mein itna tez hai, ki book khulte hi neend aa jati hai — talent hai bhai 😴",
+      "{n} ka dance dekh ke DJ ne volume kam kar diya, bola 'bhai sahab, beat ko bhi sharam aa rahi hai' 🕺",
+      "{n} gym jaata hai sirf mirror mein photo lene, dumbbell toh bas prop hai 🏋️",
+      "{n} ki cooking itni kamaal hai, ki Maggi bhi bolti hai 'mujhe akela chhod do' 🍜",
+      "{n} itna bada foodie hai, ki menu dekh ke hi pet bhar jata hai — order phir bhi full karta hai 🍔",
+      "{n} ka phone battery 1% par bhi zinda rehta hai, bilkul {n} ki tarah — last moment hero 🔋",
+      "{n} gaana gaata hai toh padosi bhi taaliyan bajate hain… band karne ki khushi mein 🎤",
+      "{n} ki driving dekh ke Google Maps bhi bolta hai 'bhai, main haar gaya' 🗺️",
+      "{n} itna punctual hai, ki alarm bhi usse pehle uthne ki koshish karta hai aur fail ho jata hai ⏰",
+      "{n} ke jokes par hasi nahi aati, hasi ko bulana padta hai — phir bhi dost has dete hain, pyaar hai 😂",
+      "{n} ka style itna unique hai, ki fashion wale bhi confuse ho jate hain — trendsetter ya galti? 😎",
+      "{n} cricket mein itna bada player hai, ki ball bhi usse bach ke nikalti hai 🏏",
+      "{n} ki neend itni gehri hai, ki alarm snooze hote hote khud so jata hai 😴"],
+    English:[
+      "{n}'s confidence is so high, even the mirror asks for an autograph 😎",
+      "{n} is never late — everyone else is just early, every single time ⏰",
+      "{n}'s cooking is so legendary, instant noodles file a complaint 🍜",
+      "{n} goes to the gym for mirror selfies; the dumbbells are just props 🏋️",
+      "{n}'s dance moves made the DJ turn the volume down out of respect 🕺",
+      "{n} can fall asleep anywhere — meetings, movies, probably mid-sentence 😴",
+      "{n}'s jokes need a laugh track, but friends laugh anyway. That's love 😂",
+      "{n} treats 1% battery like a personality trait — last-minute hero 🔋",
+      "{n}'s singing is so powerful, the neighbours applaud when it stops 🎤",
+      "{n} reads the menu like a novel and still orders the same thing 🍔",
+      "{n}'s driving makes Google Maps say 'you know what, good luck' 🗺️",
+      "{n} is so stylish, fashion itself takes notes and gets confused 😎",
+      "{n} studies so hard that the book falls asleep first 📚",
+      "{n}'s selfie game is strong — the front camera asked for a day off 📸",
+      "{n} plays cricket so well, the ball avoids the bat out of fear 🏏",
+      "{n} is the friend who says '5 minutes' and means next week ⏰"]
+  };
+  body.innerHTML=panel(
+    '<div class="field-grid">'+txtF("roName","Friend's name","Rahul","Kiska roast karna hai?")
+    +'<div class="field"><label class="flabel">Style</label>'+toggleGroupHTML("roStyle",["Hinglish","English"],"Hinglish")+'</div></div>'
+    +'<div class="btnrow"><button class="btn accent" id="roGo" style="flex:1">🔥 Roast karo!</button>'
+    +'<button class="btn secondary" id="roMore">🔀 Aur roasts</button></div>'
+    +'<div class="fun-list" id="roList"></div>'
+    +'<p class="hint">100% clean, friendly roasts — no gaali, no mean jokes. Sirf doston wali masti. Tap copy or send straight to WhatsApp.</p>'
+  );
+  var style="Hinglish";
+  function render(){
+    var name=$("#roName",body).value.trim()||"Dost";
+    var list=pickN(ROASTS[style],5).map(function(t){return t.split("{n}").join(name)});
+    $("#roList",body).innerHTML=list.map(function(t){return funRowHTML(t,"Roast 🔥",true)}).join("");
+    bindCopyRows($("#roList",body));
+  }
+  bindToggleGroup(body,"roStyle",function(v){style=v;render()});
+  $("#roGo",body).addEventListener("click",render);
+  $("#roMore",body).addEventListener("click",render);
+  $("#roName",body).addEventListener("input",render);
+  render();
+};
+
+/* ----- 8. Shayari Generator ----- */
+BUILDERS.shayari=function(body){
+  var SHAYARI={
+    Love:[
+      "Teri muskurahat se roshan hai meri duniya,\nTu jo mile toh har lamha lage jannat jaisa. ❤️",
+      "Chand ko dekha toh teri yaad aayi,\nHar sitare mein teri hi parchhai nazar aayi. 🌙",
+      "Dil ki har dhadkan mein tera hi naam hai,\nTu hi meri subah, tu hi meri shaam hai. 💕",
+      "Bas tu muskura de ek baar, wahi kaafi hai,\nMeri har khushi teri ek hasi se judi hai. 😊",
+      "Teri aankhon mein jo sukoon mila,\nWoh duniya ki kisi daulat se na mila. ✨",
+      "Haath thaam le mera, safar lamba hai,\nTere saath har raasta aasan lagta hai. 🤝"],
+    Dosti:[
+      "Dost woh nahi jo duniya mein saath de,\nDost woh hai jo duniya se lad ke saath de. 🤝",
+      "Chai ki pyaali aur doston ki baatein,\nYahi toh hain zindagi ki sabse haseen raatein. ☕",
+      "Waqt badal jata hai, log badal jate hain,\nSachche dost har mod par saath nibhate hain. 💛",
+      "Hasna bhi sikha diya, rona bhi bhula diya,\nDost tune zindagi ko jeena sikha diya. 😊",
+      "Na daulat chahiye, na shohrat chahiye,\nBas doston ka saath aur thodi si chai chahiye. ☕",
+      "Doori kitni bhi ho, dil se dil mila rehta hai,\nSachcha dost har dua mein yaad rehta hai. 🌟"],
+    Attitude:[
+      "Hum woh hain jo apni kismat khud likhte hain,\nLogon ki baaton se hum kabhi nahi rukte hain. 😎",
+      "Meri khamoshi ko kamzori mat samajhna,\nSher bhi shikaar se pehle chup rehta hai. 🦁",
+      "Log jalte hain meri kamyabi se,\nMain toh bas apni mehnat se aage badhta hun. 🔥",
+      "Naam banana hai toh kaam aisa karo,\nKi log khud tumhari misaal diya karein. 👑",
+      "Main apni duniya ka raja hun,\nKisi ke taaj ka mohtaaj nahi hun. 😎",
+      "Waqt mera bhi aayega, bas sabr rakho,\nJo aaj has rahe hain, kal salaam karenge. ⏳"],
+    Sad:[
+      "Kuch zakhm waqt bhi nahi bhar pata,\nBas insaan unke saath jeena seekh jata hai. 💔",
+      "Muskaan ke peeche chhupa hai dard mera,\nKoi samjhe toh sahi, ye dil hai akela mera. 🌧️",
+      "Jo apne the, wohi ajnabi ho gaye,\nWaqt ke saath saaye bhi juda ho gaye. 🍂",
+      "Aankhon mein nami hai, dil mein khamoshi hai,\nKuch kahaniyan adhoori hi reh jati hain. 🌙",
+      "Tanhaai mein bhi ek sukoon milta hai,\nJab dil apne dard se dosti kar leta hai. 🕯️",
+      "Har raat ek nayi umeed lekar sota hun,\nHar subah wahi purani yaadon se jagta hun. 🌅"],
+    Funny:[
+      "Padhai ka mann nahi, neend ka bahana hai,\nExam kal hai, aur syllabus anjaana hai. 😂",
+      "Diet kal se pakka, aaj biryani kha lete hain,\nKal wali diet roz kal par taal dete hain. 🍗",
+      "Salary aate hi raja, mahine ke end mein fakir,\nYe hai hum sab ki ek hi taqdeer. 💸",
+      "WiFi band ho jaye toh ghar mein sannata,\nJaise bina bijli ke purana zamana. 📶",
+      "Subah ka alarm aur mera rishta ajeeb hai,\nWoh bajta hai, main snooze dabata hun. ⏰",
+      "Gym jaane ka plan roz banta hai,\nPar bistar jeet jata hai, yehi sach hai. 🏋️"]
+  };
+  body.innerHTML=panel(
+    '<label class="flabel">Mood</label>'+toggleGroupHTML("shMood",["Love","Dosti","Attitude","Sad","Funny"],"Love")
+    +'<div class="big-card" id="shCard" style="margin-top:18px"><div class="big-label" id="shLabel">Love Shayari</div>'
+    +'<div class="big-text" id="shText" style="white-space:pre-line"></div></div>'
+    +'<div class="btnrow"><button class="btn accent" id="shShuffle" style="flex:1">🔀 Aur shayari</button></div>'
+    +vShareBtns("shy")
+    +'<div class="fun-list" id="shList"></div>'
+    +'<p class="hint">Fresh shayari written for ToolJaldi — copy karke WhatsApp status ya Instagram caption mein lagao.</p>'
+  );
+  var mood="Love",current="",lastIdx=-1;
+  var syncShare=vBindShare(body,"shy",function(){return current+"\n\n— ToolJaldi Shayari Generator"});
+  function show(idx){
+    var arr=SHAYARI[mood];
+    lastIdx=idx;current=arr[idx];
+    $("#shLabel",body).textContent=mood+" Shayari";
+    $("#shText",body).textContent=current;
+    var card=$("#shCard",body);
+    card.classList.remove("pop");void card.offsetWidth;card.classList.add("pop");
+    $("#shList",body).innerHTML=arr.map(function(t,i){
+      return i===idx?"":funRowHTML(t,mood,true);
+    }).join("");
+    bindCopyRows($("#shList",body));
+    syncShare();
+  }
+  function shuffle(){
+    var arr=SHAYARI[mood],i;
+    do{i=randInt(arr.length)}while(arr.length>1&&i===lastIdx);
+    show(i);
+  }
+  bindToggleGroup(body,"shMood",function(v){mood=v;lastIdx=-1;shuffle()});
+  $("#shShuffle",body).addEventListener("click",shuffle);
+  shuffle();
+};
+
+/* ----- 9. Attitude Status Generator ----- */
+BUILDERS.status=function(body){
+  var STATUS={
+    Attitude:[
+      "😎 Meri zindagi, mere rules. Baaki sab side mein.",
+      "🔥 Log kya kahenge, ye sochna chhod diya hai.",
+      "👑 Main apni duniya ka raja hun, kisi ka ghulam nahi.",
+      "🦁 Sher akela chalta hai, bheed mein kutte chalte hain — main sher hun.",
+      "😏 Attitude toh bachpan se hai, jab paida hua toh dedh saal kisi se baat nahi ki.",
+      "💯 Jo mujhe samajh gaya, woh khaas hai. Jo nahi samjha, woh bhi theek hai.",
+      "🚀 Meri kamyabi hi mera jawab hai, bolna mera kaam nahi.",
+      "😎 Naam aur pehchan chhoti ho ya badi, apni honi chahiye."],
+    Motivation:[
+      "🌅 Har subah ek naya mauka hai, kal ki galtiyon ko bhool jao.",
+      "💪 Mehnat itni khamoshi se karo ki kamyabi shor macha de.",
+      "🎯 Sapne woh nahi jo neend mein aate hain, sapne woh hain jo neend uda dete hain.",
+      "⏳ Waqt sabka aata hai, bas mehnat aur sabr rakho.",
+      "🔥 Gir kar uthna hi asal jeet hai, haar manna option nahi.",
+      "📚 Aaj ki mehnat, kal ki pehchan banegi.",
+      "🌟 Khud par yakeen rakho, duniya khud yakeen kar legi.",
+      "🏆 Manzil unhi ko milti hai jo chalte rehte hain."],
+    Funny:[
+      "😂 Main lazy nahi hun, energy saving mode par hun.",
+      "🍗 Diet kal se, aaj biryani pakki.",
+      "😴 Neend meri pehli mohabbat hai, baaki sab baad mein.",
+      "💸 Salary aayi, salary gayi, pata bhi nahi chala.",
+      "📶 WiFi ke bina ghar, ghar nahi lagta.",
+      "🤣 Mera mood aur mausam, dono ka koi bharosa nahi.",
+      "☕ Chai bina din shuru nahi hota, ye official hai.",
+      "😅 Plan banaya tha padhne ka, phone ne mana kar diya."],
+    Love:[
+      "❤️ Teri muskurahat hi meri sabse badi daulat hai.",
+      "💕 Dil ki har dhadkan mein bas tera hi naam hai.",
+      "🌙 Chand se zyada roshan hai tera chehra.",
+      "✨ Mohabbat mein lafzon ki zaroorat nahi, aankhein bolti hain.",
+      "🤝 Haath thaam liya hai, ab chhodna mat.",
+      "💖 Tu mile toh laga, dua qubool ho gayi.",
+      "🌹 Har pal tere saath, ek nayi kahani hai.",
+      "😊 Teri khushi mein hi meri khushi hai."]
+  };
+  body.innerHTML=panel(
+    '<label class="flabel">Category</label>'+toggleGroupHTML("stCat",["Attitude","Motivation","Funny","Love"],"Attitude")
+    +'<div class="btnrow"><button class="btn accent" id="stShuffle" style="flex:1">🔀 Aur status dikhao</button></div>'
+    +'<div class="fun-list" id="stList"></div>'
+    +'<p class="hint">Tap copy, phir WhatsApp status ya Instagram bio mein paste karo. WhatsApp button se seedha kisi ko bhej bhi sakte ho.</p>'
+  );
+  var cat="Attitude";
+  function render(){
+    $("#stList",body).innerHTML=pickN(STATUS[cat],6).map(function(t){
+      return funRowHTML(t,cat+" status",true);
+    }).join("");
+    bindCopyRows($("#stList",body));
+  }
+  bindToggleGroup(body,"stCat",function(v){cat=v;render()});
+  $("#stShuffle",body).addEventListener("click",render);
+  render();
+};
+
+/* ----- 10. Bio Generator ----- */
+BUILDERS.biogen=function(body){
+  var BIOS={
+    Attitude:[
+      "😎 {n} | Apni duniya ka raja 👑\n🔥 {i} lover | No attitude, just standard",
+      "👑 Naam: {n}\n😏 Kaam: {i} | Logon ki parwah nahi",
+      "🦁 {n} — sher akela chalta hai\n💯 {i} | Self-made",
+      "😎 {n} | Born to stand out\n🔥 {i} | Waqt mera aayega",
+      "👑 {n} | Royal entry, silent exit\n✨ {i} lover",
+      "🔥 {n} | Attitude mera, rules mere\n😎 {i} is life"],
+    Business:[
+      "💼 {n} | {i}\n📩 DM for orders & enquiries\n🇦🇪 UAE | 🇮🇳 India",
+      "🚀 {n} — {i}\n✅ Quality | ✅ Trust | ✅ Fast service\n📞 WhatsApp for details",
+      "🏪 {n} | {i}\n🛍️ Best price, best service\n📍 DM to order",
+      "💡 {n} | Helping you with {i}\n📩 Business enquiries open",
+      "🤝 {n} — {i}\n⭐ Trusted by happy customers\n📲 Order on WhatsApp",
+      "📈 {n} | {i} expert\n💼 Work with me — DM open"],
+    Student:[
+      "📚 {n} | Student life\n🎯 Dream: {i}\n☕ Chai + padhai = zindagi",
+      "🎓 {n} | Future {i}\n📖 Learning every day\n✨ Mehnat rang layegi",
+      "📝 {n} | Class mein top, dil se simple\n💡 {i} lover",
+      "🌟 {n} | Student by day, dreamer by night\n🎯 Goal: {i}",
+      "📚 {n} | Padhai + dost + chai\n🚀 {i} banne ka sapna",
+      "✏️ {n} | Notes, exams aur umeed\n💪 {i} — one day InshaAllah"],
+    Funny:[
+      "😂 {n} | Professional timepasser\n🍗 {i} lover | Diet kal se",
+      "🤣 {n} — hasna mana hai? Toh main yahin hun\n☕ {i} + chai = perfect day",
+      "😴 {n} | Neend ka aashiq\n💸 Salary gayi, pata nahi chala\n🍔 {i} expert",
+      "😂 {n} | Lazy but talented\n📶 WiFi mera best friend\n🎮 {i} lover",
+      "🤪 {n} | Mood: {i}\n🍗 Khana pehle, baaki baad mein",
+      "😅 {n} | Plan banata hun, follow nahi karta\n✨ {i} is my therapy"],
+    Islamic:[
+      "🤲 {n} | Alhamdulillah for everything\n🌙 {i} | Deen over duniya",
+      "🕌 {n} | Sabr, Shukr, Tawakkul\n✨ {i} | Allah is enough",
+      "🌙 {n} | Muslim | {i}\n🤲 Duaon mein yaad rakhna",
+      "📿 {n} | Alhamdulillah\n💚 {i} | Jummah Mubarak",
+      "🤲 {n} | Allah par bharosa hai\n🌟 {i} | Sabr ka phal meetha",
+      "🕋 {n} | Deen is life\n🌙 {i} | Alhamdulillah always"]
+  };
+  body.innerHTML=panel(
+    '<div class="field-grid">'+txtF("bgName","Your name","Amir","Your name")
+    +txtF("bgInterest","Interest / work / dream","cricket","e.g. cricket, business, doctor")+'</div>'
+    +'<label class="flabel">Category</label>'+toggleGroupHTML("bgCat",["Attitude","Business","Student","Funny","Islamic"],"Attitude")
+    +'<div class="btnrow"><button class="btn accent" id="bgGo" style="flex:1">✨ Bio banao</button>'
+    +'<button class="btn secondary" id="bgMore">🔀 Aur options</button></div>'
+    +'<div class="fun-list" id="bgList"></div>'
+    +'<p class="hint">Tap copy on any bio and paste it into your Instagram profile. Name aur interest badlo, bio khud update ho jayega.</p>'
+  );
+  var cat="Attitude";
+  function render(){
+    var name=$("#bgName",body).value.trim()||"Your Name";
+    var interest=$("#bgInterest",body).value.trim()||"good vibes";
+    $("#bgList",body).innerHTML=pickN(BIOS[cat],5).map(function(t){
+      var bio=t.split("{n}").join(name).split("{i}").join(interest);
+      return funRowHTML(bio,cat+" bio",false);
+    }).join("");
+    bindCopyRows($("#bgList",body));
+  }
+  bindToggleGroup(body,"bgCat",function(v){cat=v;render()});
+  $("#bgGo",body).addEventListener("click",render);
+  $("#bgMore",body).addEventListener("click",render);
+  $("#bgName",body).addEventListener("input",render);
+  $("#bgInterest",body).addEventListener("input",render);
+  render();
+};
+
+/* ----- 11. Name Secret ----- */
+BUILDERS.namesecret=function(body){
+  var POWERS=["Mind reading 🧠","Time control ⏳","Super speed ⚡","Invisibility 🫥","Super strength 💪",
+    "Flying 🕊️","Healing touch 💚","Luck magnet 🍀","Dream walker 🌙","Voice of truth 🎤",
+    "Memory master 📚","Calm aura 🌊"];
+  var COLOURS=[["Lucky Red","#e0522e"],["Royal Blue","#2563eb"],["Emerald Green","#0e9f6e"],
+    ["Golden Yellow","#f5b301"],["Royal Purple","#7c3aed"],["Rose Pink","#ec4899"],
+    ["Sky Blue","#0ea5e9"],["Sunset Orange","#f97316"],["Mint Green","#10b981"],["Midnight Black","#1f2937"]];
+  var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  var LINES=[
+    "Dil ka saaf, dimaag ka tez — log tumse jaldi dosti kar lete hain.",
+    "Khamosh rehte ho, par jab bolte ho toh sab sunte hain.",
+    "Mehnat tumhari pehchan hai, kamyabi tumhara muqaddar.",
+    "Hasna-hansana tumhari superpower hai, tension tumse darti hai.",
+    "Sabr tumhari taqat hai, waqt tumhara saath deta hai.",
+    "Leader wali quality hai — bheed mein bhi alag dikhte ho.",
+    "Dil bada hai tumhara, doston ke liye kuch bhi kar sakte ho.",
+    "Sapne bade dekhte ho, aur unhe poora karne ka hosla bhi hai.",
+    "Log tumhari imaandari ki misaal dete hain.",
+    "Creative dimaag hai — har problem ka naya hal nikal lete ho."];
+  body.innerHTML=panel(
+    txtF("nsName","Your name","Amir","Apna naam likho")
+    +'<div class="btnrow"><button class="btn accent" id="nsGo" style="flex:1">🔮 Naam ka secret kholo</button></div>'
+    +'<div id="nsResult" style="margin-top:18px"></div>'
+    +'<p class="hint">Same name = same result, hamesha. Doston ke naam try karke unhe WhatsApp par bhejo — sab hairaan ho jayenge!</p>'
+  );
+  function render(){
+    var name=$("#nsName",body).value.trim();
+    if(!name){$("#nsResult",body).innerHTML="";return}
+    var h=vHash(name);
+    var lucky=(h%99)+1;
+    var power=POWERS[(h>>>3)%POWERS.length];
+    var colour=COLOURS[(h>>>6)%COLOURS.length];
+    var day=DAYS[(h>>>9)%DAYS.length];
+    var line=LINES[(h>>>12)%LINES.length];
+    $("#nsResult",body).innerHTML=
+      '<div class="big-card"><div class="big-label">Naam ka Secret</div>'
+      +'<div class="big-text">'+esc(name)+'</div>'
+      +'<div style="font-weight:700;line-height:1.6">'+esc(line)+'</div></div>'
+      +'<div style="height:16px"></div>'
+      +statGrid([["Lucky number",String(lucky)],["Superpower",power],
+        ["Lucky colour",'<span class="v-swatch" style="background:'+colour[1]+'"></span>'+colour[0]],
+        ["Lucky day",day]])
+      +vShareBtns("ns");
+    vBindShare(body,"ns",function(){
+      return "🔮 "+name+" ka Naam Secret:\n🍀 Lucky number: "+lucky+"\n⚡ Superpower: "+power
+        +"\n🎨 Lucky colour: "+colour[0]+"\n📅 Lucky day: "+day+"\n✨ "+line
+        +"\nApna secret jaano: "+toolLink("namesecret");
+    });
+  }
+  $("#nsGo",body).addEventListener("click",render);
+  $("#nsName",body).addEventListener("input",render);
+  render();
+};
+
+/* ----- 12. Invisible Message ----- */
+BUILDERS.invisible=function(body){
+  var Z0="\u200b",Z1="\u200c",MARK="\u2060";
+  body.innerHTML=panel(
+    '<h3 style="margin:0 0 12px;font-size:19px;font-weight:900">🫥 Secret chhupao</h3>'
+    +txtF("ivCover","Cover message (jo sabko dikhega)","Hello dost! 👋 Kal milte hain","Normal message likho")
+    +'<div class="field"><label class="flabel" for="ivSecret">Secret message (jo chhupa rahega)</label>'
+    +'<textarea id="ivSecret" rows="2" placeholder="e.g. Party kal 7 baje, kisi ko mat batana 🤫"></textarea></div>'
+    +'<div class="btnrow"><button class="btn accent" id="ivEncode" style="flex:1">🫥 Secret chhupao</button></div>'
+    +'<div class="field" style="margin-top:16px"><label class="flabel" for="ivOut">Encoded message — copy karke bhejo (secret iske andar chhupa hai)</label>'
+    +'<textarea id="ivOut" rows="3" readonly placeholder="Encoded message yahan aayega…"></textarea></div>'
+    +'<p class="hint" id="ivInfo"></p>'
+    +vShareBtns("iv")
+    +'<hr style="border:0;border-top:2px solid var(--soft-line);margin:26px 0">'
+    +'<h3 style="margin:0 0 12px;font-size:19px;font-weight:900">🔍 Secret nikalo (decode)</h3>'
+    +'<div class="field"><label class="flabel" for="ivIn">Encoded message yahan paste karo</label>'
+    +'<textarea id="ivIn" rows="3" placeholder="Woh message paste karo jisme secret chhupa hai…"></textarea></div>'
+    +'<div class="btnrow"><button class="btn accent" id="ivDecode" style="flex:1">🔍 Secret reveal karo</button></div>'
+    +'<div id="ivRevealed" style="margin-top:16px"></div>'
+    +msgHTML("ivMsg")
+    +'<p class="hint">Kaise kaam karta hai: secret ko invisible (zero-width) characters mein badal kar cover message ke andar chhupa diya jata hai — dikhta normal hai, par secret saath jaata hai. Note: kuch apps message forward/edit karne par invisible characters hata sakte hain, toh copy-paste karke bhejna best hai.</p>'
+  );
+  function encode(cover,secret){
+    var bytes=new TextEncoder().encode(secret),bits="";
+    bytes.forEach(function(b){
+      for(var i=7;i>=0;i--)bits+=((b>>i)&1)?Z1:Z0;
+    });
+    return cover+MARK+bits+MARK;
+  }
+  function decode(text){
+    var start=text.indexOf(MARK),payload="";
+    if(start>-1){
+      var end=text.indexOf(MARK,start+1);
+      payload=end>-1?text.slice(start+1,end):text.slice(start+1);
+    }else{
+      payload=text;
+    }
+    var bits="";
+    for(var i=0;i<payload.length;i++){
+      if(payload[i]===Z0)bits+="0";
+      else if(payload[i]===Z1)bits+="1";
+    }
+    if(bits.length<8)return null;
+    var bytes=[];
+    for(var j=0;j+8<=bits.length;j+=8)bytes.push(parseInt(bits.slice(j,j+8),2));
+    try{return new TextDecoder("utf-8",{fatal:true}).decode(new Uint8Array(bytes))}
+    catch(e){return null}
+  }
+  var syncShare=vBindShare(body,"iv",function(){
+    return $("#ivOut",body).value||$("#ivCover",body).value;
+  });
+  $("#ivEncode",body).addEventListener("click",function(){
+    hideMsg("ivMsg");
+    var cover=$("#ivCover",body).value.trim()||"Hello! 👋";
+    var secret=$("#ivSecret",body).value;
+    if(!secret.trim()){showMsg("ivMsg","Pehle secret message likho, phir chhupao.");return}
+    var out=encode(cover,secret);
+    $("#ivOut",body).value=out;
+    $("#ivInfo",body).textContent="Dikhta hai: “"+cover+"” — par isme "+secret.length
+      +" characters ka secret chhupa hai (total "+out.length+" characters, zyadatar invisible). Copy karke WhatsApp par bhejo, dost yahan decode karega.";
+    syncShare();
+    toast("Secret chhup gaya 🫥 — ab copy karke bhejo");
+  });
+  $("#ivDecode",body).addEventListener("click",function(){
+    hideMsg("ivMsg");
+    var text=$("#ivIn",body).value;
+    if(!text.trim()){showMsg("ivMsg","Pehle encoded message paste karo.");return}
+    var secret=decode(text);
+    if(secret===null||secret===""){
+      $("#ivRevealed",body).innerHTML="";
+      showMsg("ivMsg","Is message mein koi secret nahi mila. Ho sakta hai app ne invisible characters hata diye hon — original message copy-paste karke try karo.");
+      return;
+    }
+    $("#ivRevealed",body).innerHTML=
+      '<div class="big-card"><div class="big-label">Secret message 🔍</div>'
+      +'<div class="big-text" style="white-space:pre-line">'+esc(secret)+'</div></div>';
+    toast("Secret mil gaya! 🔍");
+  });
+};
+
+/* ----- 13. Invitation Maker ----- */
+BUILDERS.invitation=function(body){
+  var TYPES={
+    "Birthday 🎂":{emoji:"🎂",head:"You're Invited!",sub:"to a birthday celebration",name:"Ayesha turns 10!",msg:"Cake, games & lots of fun — don't miss it!"},
+    "Wedding 💍":{emoji:"💍",head:"You're Invited!",sub:"to the wedding of",name:"Amir ❤️ Sara",msg:"Together with their families, request the honour of your presence."},
+    "Eid 🌙":{emoji:"🌙",head:"Eid Mubarak!",sub:"You're invited to Eid celebrations at",name:"The Qureshi Family",msg:"Join us for sheer khurma, biryani & blessings."}
+  };
+  var THEMES=[["#1b1035","#ffd23f","#ffffff"],["#0e7c66","#ffd23f","#ffffff"],["#fff7e8","#e0522e","#3a2410"]];
+  var d=new Date(Date.now()+7*86400000);
+  body.innerHTML=panel('<div class="cols"><div>'
+    +'<label class="flabel">Occasion</label>'+toggleGroupHTML("inType",["Birthday 🎂","Wedding 💍","Eid 🌙"],"Birthday 🎂")
+    +'<div style="height:16px"></div>'
+    +txtF("inName","Name / title","Ayesha turns 10!","e.g. Amir ❤️ Sara")
+    +'<div class="field-grid">'+txtF("inDate","Date",isoDate(d),"","date")
+    +txtF("inTime","Time","7:00 PM","e.g. 7:00 PM")+'</div>'
+    +txtF("inVenue","Venue","Home — Al Ain, UAE","Venue / address")
+    +txtF("inMsg","Message line","Cake, games & lots of fun — don't miss it!","Ek pyaari si line")
+    +'<label class="flabel">Colour theme</label><div class="togglerow" id="inThemes" style="margin-bottom:18px">'
+    +THEMES.map(function(t,i){return '<button class="toggle" data-t="'+i+'" aria-pressed="'+(i===0)+'" style="background:'+t[0]+';color:'+t[1]+';border-color:var(--line)">Theme '+(i+1)+'</button>'}).join("")+'</div>'
+    +selF("inSize","Size",'<option value="1080,1080">Square post 1080×1080</option><option value="1080,1920">Story / status 1080×1920</option>')
+    +'<div class="btnrow"><button class="btn accent" id="inDl" style="flex:1">⬇ Download PNG</button>'
+    +'<button class="btn secondary" id="inShare">↗ Share image</button></div>'
+    +'</div><div style="text-align:center"><canvas id="inStage" class="v-canvas" style="max-width:380px;margin:0 auto" aria-label="Invitation preview"></canvas></div></div>');
+  var type="Birthday 🎂",theme=0,stage=$("#inStage",body);
+  function draw(){
+    var p=$("#inSize",body).value.split(",").map(Number),W=p[0],H=p[1];
+    stage.width=W;stage.height=H;
+    var ctx=stage.getContext("2d"),t=THEMES[theme],info=TYPES[type];
+    var name=$("#inName",body).value.trim()||info.name;
+    var dateVal=$("#inDate",body).value,time=$("#inTime",body).value.trim();
+    var venue=$("#inVenue",body).value.trim(),msg=$("#inMsg",body).value.trim();
+    var dateText=dateVal?dateStr(parseLocalDate(dateVal)):"";
+    ctx.fillStyle=t[0];ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=t[1];ctx.lineWidth=6;ctx.strokeRect(36,36,W-72,H-72);
+    ctx.lineWidth=2;ctx.strokeRect(56,56,W-112,H-112);
+    ctx.fillStyle=t[1];
+    [[56,56],[W-56,56],[56,H-56],[W-56,H-56]].forEach(function(c){
+      ctx.beginPath();ctx.arc(c[0],c[1],13,0,Math.PI*2);ctx.fill();
+    });
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    var cy=H*0.5,scale=H/1080;
+    ctx.font=(120*scale)+"px serif";
+    ctx.fillText(info.emoji,W/2,cy-330*scale);
+    ctx.fillStyle=t[1];
+    vFit(ctx,info.head,W-220,"900",86*scale);
+    ctx.fillText(info.head,W/2,cy-215*scale);
+    ctx.fillStyle=t[2];ctx.font="600 "+(40*scale)+"px Archivo, sans-serif";
+    ctx.fillText(info.sub,W/2,cy-140*scale);
+    ctx.fillStyle=t[1];
+    var nameLines;
+    var ns=vFit(ctx,name,W-200,"900",92*scale);
+    nameLines=vWrap(ctx,name,W-200);
+    if(nameLines.length>2){ns*=0.75;ctx.font="900 "+ns+"px Archivo, sans-serif";nameLines=vWrap(ctx,name,W-200)}
+    nameLines.slice(0,3).forEach(function(l,i){
+      ctx.fillText(l,W/2,cy-40*scale+i*ns*1.12);
+    });
+    var y=cy+95*scale+(nameLines.length-1)*ns*0.6;
+    ctx.fillStyle=t[2];ctx.font="800 "+(46*scale)+"px Archivo, sans-serif";
+    var when=[dateText,time].filter(Boolean).join("  ·  ");
+    if(when)ctx.fillText(when,W/2,y);
+    if(venue){
+      ctx.font="700 "+(40*scale)+"px Archivo, sans-serif";
+      vWrap(ctx,"📍 "+venue,W-240).slice(0,2).forEach(function(l,i){
+        ctx.fillText(l,W/2,y+(62+i*50)*scale);
+      });
+    }
+    if(msg){
+      ctx.globalAlpha=0.88;ctx.font="600 "+(36*scale)+"px Archivo, sans-serif";
+      vWrap(ctx,msg,W-260).slice(0,3).forEach(function(l,i){
+        ctx.fillText(l,W/2,H-190*scale+i*46*scale);
+      });
+      ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=t[1];ctx.font="700 "+(28*scale)+"px Archivo, sans-serif";
+    ctx.fillText("✦  ✦  ✦",W/2,H-96*scale);
+  }
+  bindToggleGroup(body,"inType",function(v){
+    type=v;var info=TYPES[v];
+    $("#inName",body).value=info.name;
+    $("#inMsg",body).value=info.msg;
+    draw();
+  });
+  ["inName","inDate","inTime","inVenue","inMsg"].forEach(function(id){
+    $("#"+id,body).addEventListener("input",draw);
+  });
+  $("#inSize",body).addEventListener("change",draw);
+  $("#inThemes",body).addEventListener("click",function(e){
+    var b=e.target.closest("[data-t]");if(!b)return;
+    theme=+b.getAttribute("data-t");
+    $$("#inThemes .toggle",body).forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    draw();
+  });
+  $("#inDl",body).addEventListener("click",function(){dlCanvas(stage,"invitation.png","image/png")});
+  $("#inShare",body).addEventListener("click",function(){
+    vShareCanvas(stage,"invitation.png","You're invited! 🎉 Made with ToolJaldi");
+  });
+  draw();
+};
+
+/* ----- 14. Funny Certificate Maker ----- */
+BUILDERS.certificate=function(body){
+  var AWARDS=["World's Best Dost 🏆","World's Best Bhai 🏆","World's Best Behen 🏆",
+    "Chai Champion ☕","Late Lateef Award ⏰","Best Cook (Maggi) 🍜","Drama Queen/King 🎭",
+    "Sleeping Champion 😴","Selfie Star 📸","Jugaad Master 🛠️","Custom award…"];
+  body.innerHTML=panel('<div class="cols"><div>'
+    +selF("ctAward","Award title",AWARDS.map(function(a){return '<option>'+esc(a)+'</option>'}).join(""))
+    +'<div id="ctCustomWrap" style="display:none">'+txtF("ctCustom","Custom award title","","e.g. World's Best Driver")+'</div>'
+    +txtF("ctName","Award goes to","Rahul Sharma","Dost ka naam")
+    +txtF("ctReason","Reason line","For always answering the phone at 2 AM and sharing the last slice of pizza.","Kyun mil raha hai ye award?")
+    +txtF("ctFrom","Given by","Your Dost","Tumhara naam")
+    +'<div class="btnrow"><button class="btn accent" id="ctDl" style="flex:1">⬇ Download PNG</button>'
+    +'<button class="btn secondary" id="ctShare">↗ Share image</button></div>'
+    +'<p class="hint">Print it, frame it, or WhatsApp it — dost ki khushi dekhna.</p>'
+    +'</div><div style="text-align:center"><canvas id="ctStage" class="v-canvas" style="margin:0 auto" aria-label="Certificate preview"></canvas></div></div>');
+  var stage=$("#ctStage",body);
+  function awardText(){
+    var v=$("#ctAward",body).value;
+    if(v.indexOf("Custom")===0)return $("#ctCustom",body).value.trim()||"World's Best Dost 🏆";
+    return v;
+  }
+  function draw(){
+    var W=1400,H=990;stage.width=W;stage.height=H;
+    var ctx=stage.getContext("2d");
+    var name=$("#ctName",body).value.trim()||"Your Dost";
+    var reason=$("#ctReason",body).value.trim();
+    var from=$("#ctFrom",body).value.trim()||"Your Dost";
+    ctx.fillStyle="#fffdf4";ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="#b8860b";ctx.lineWidth=10;ctx.strokeRect(34,34,W-68,H-68);
+    ctx.lineWidth=3;ctx.strokeRect(58,58,W-116,H-116);
+    ctx.fillStyle="#b8860b";
+    [[58,58],[W-58,58],[58,H-58],[W-58,H-58]].forEach(function(c){
+      ctx.save();ctx.translate(c[0],c[1]);ctx.rotate(Math.PI/4);
+      ctx.fillRect(-15,-15,30,30);ctx.restore();
+    });
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillStyle="#8a6d1f";ctx.font="800 34px Archivo, sans-serif";
+    ctx.fillText("★  C E R T I F I C A T E  O F  A W E S O M E N E S S  ★",W/2,140);
+    ctx.fillStyle="#3a2c10";
+    vFit(ctx,awardText(),W-260,"900",84);
+    ctx.fillText(awardText(),W/2,238);
+    ctx.fillStyle="#6b5a33";ctx.font="italic 600 36px Georgia, serif";
+    ctx.fillText("This certificate is proudly presented to",W/2,330);
+    ctx.fillStyle="#1c1503";
+    vFit(ctx,name,W-300,"900",96);
+    ctx.fillText(name,W/2,428);
+    ctx.strokeStyle="#b8860b";ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(W/2-330,492);ctx.lineTo(W/2+330,492);ctx.stroke();
+    ctx.fillStyle="#4a3d1e";ctx.font="600 37px Archivo, sans-serif";
+    vWrap(ctx,reason,W-360).slice(0,3).forEach(function(l,i){
+      ctx.fillText(l,W/2,556+i*50);
+    });
+    /* seal */
+    var sx=W-250,sy=H-215;
+    ctx.fillStyle="#c0392b";
+    ctx.beginPath();
+    for(var i=0;i<24;i++){
+      var a=i*Math.PI/12,r=i%2?78:92;
+      var px=sx+Math.cos(a)*r,py=sy+Math.sin(a)*r;
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    }
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#e74c3c";ctx.beginPath();ctx.arc(sx,sy,66,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#ffd23f";ctx.font="64px serif";
+    ctx.fillText("★",sx,sy+4);
+    ctx.fillStyle="#c0392b";
+    ctx.beginPath();ctx.moveTo(sx-34,sy+78);ctx.lineTo(sx-58,sy+168);ctx.lineTo(sx-14,sy+140);ctx.lineTo(sx+6,sy+170);ctx.lineTo(sx+30,sy+80);ctx.closePath();ctx.fill();
+    /* signature + date */
+    ctx.textAlign="left";
+    ctx.fillStyle="#1c1503";
+    ctx.font="64px 'Great Vibes', 'Dancing Script', cursive";
+    ctx.fillText(from,150,H-215);
+    ctx.strokeStyle="#8a6d1f";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(150,H-172);ctx.lineTo(520,H-172);ctx.stroke();
+    ctx.fillStyle="#6b5a33";ctx.font="700 28px Archivo, sans-serif";
+    ctx.fillText("Given by",150,H-132);
+    ctx.textAlign="center";
+    ctx.fillText(dateStr(new Date()),W/2,H-132);
+    ctx.font="600 25px Archivo, sans-serif";ctx.fillStyle="#9a8a5f";
+    ctx.fillText("Made with ToolJaldi · 100% official-ish",W/2,H-92);
+  }
+  $("#ctAward",body).addEventListener("change",function(){
+    $("#ctCustomWrap",body).style.display=this.value.indexOf("Custom")===0?"block":"none";
+    draw();
+  });
+  ["ctCustom","ctName","ctReason","ctFrom"].forEach(function(id){
+    $("#"+id,body).addEventListener("input",draw);
+  });
+  $("#ctDl",body).addEventListener("click",function(){dlCanvas(stage,"certificate.png","image/png")});
+  $("#ctShare",body).addEventListener("click",function(){
+    vShareCanvas(stage,"certificate.png","🏆 "+awardText()+" — made with ToolJaldi");
+  });
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  draw();
+};
+
+/* ----- 15. Fake Newspaper Headline ----- */
+BUILDERS.newspaper=function(body){
+  body.innerHTML=panel('<div class="cols"><div>'
+    +txtF("nwName","Name in the news","Amir Qureshi","Kiska naam akhbaar mein?")
+    +'<div class="field"><label class="flabel" for="nwHead">Headline</label>'
+    +'<textarea id="nwHead" rows="3">Local hero finishes whole biryani, asks for extra raita</textarea></div>'
+    +txtF("nwSub","Sub-headline","Witnesses stunned. “We have never seen anything like it,” says chaiwala.","Chhoti si detail line")
+    +'<div class="btnrow"><button class="btn accent" id="nwDl" style="flex:1">⬇ Download PNG</button>'
+    +'<button class="btn secondary" id="nwShare">↗ Share image</button>'
+    +'<button class="btn secondary" id="nwRandom">🔀 Random headline</button></div>'
+    +'<p class="hint">Clearly labelled fun parody — doston ko prank karne ke liye, asli khabar failane ke liye nahi.</p>'
+    +'</div><div style="text-align:center"><canvas id="nwStage" class="v-canvas" style="max-width:400px;margin:0 auto" aria-label="Newspaper poster preview"></canvas></div></div>');
+  var stage=$("#nwStage",body);
+  var IDEAS=[
+    ["finishes whole biryani, asks for extra raita","Witnesses stunned. “We have never seen anything like it,” says chaiwala."],
+    ["sleeps through 5 alarms, still reaches on time","Scientists call it a miracle. Alarm clock has resigned."],
+    ["wins argument with auto driver, nation celebrates","Historic first. Experts say it may never happen again."],
+    ["says 'bas 5 minute' and actually arrives in 5 minutes","Friends in shock. Investigation launched into this rare event."],
+    ["cooks Maggi so good, restaurant offers job","Secret ingredient revealed: extra masala and full confidence."],
+    ["phone battery lasts full day, family calls it magic","Charger found unemployed. More details at 9."],
+    ["dances at wedding, DJ asks for autograph","Baratis demand encore. Floor declared unsafe for boring people."],
+    ["finishes gym workout, actually goes again next day","Trainers emotional. Mirror selfies up by 300%."]];
+  function draw(){
+    var W=1080,H=1350;stage.width=W;stage.height=H;
+    var ctx=stage.getContext("2d");
+    var name=$("#nwName",body).value.trim()||"Local Hero";
+    var head=$("#nwHead",body).value.trim()||"Something amazing happened";
+    var sub=$("#nwSub",body).value.trim();
+    ctx.fillStyle="#f7f2e4";ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="#1c1a14";ctx.lineWidth=5;ctx.strokeRect(28,28,W-56,H-56);
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillStyle="#1c1a14";
+    ctx.font="900 92px Georgia, 'Times New Roman', serif";
+    ctx.fillText("The Daily Jaldi",W/2,118);
+    ctx.font="700 30px Georgia, serif";
+    ctx.fillText(dateStr(new Date())+"  ·  Vol. 1  ·  Price: One Smile",W/2,182);
+    ctx.fillRect(60,214,W-120,5);
+    ctx.fillRect(60,228,W-120,2);
+    /* breaking banner */
+    ctx.fillStyle="#c0392b";ctx.fillRect(60,258,W-120,84);
+    ctx.fillStyle="#ffffff";ctx.font="900 52px Archivo, sans-serif";
+    ctx.fillText("🔴 BREAKING NEWS",W/2,302);
+    /* name */
+    ctx.fillStyle="#c0392b";
+    vFit(ctx,name.toUpperCase(),W-180,"900",74);
+    ctx.fillText(name.toUpperCase(),W/2,432);
+    /* headline */
+    ctx.fillStyle="#1c1a14";
+    var size=76;
+    ctx.font="900 "+size+"px Georgia, serif";
+    var lines=vWrap(ctx,head,W-170);
+    while(lines.length>4&&size>40){size-=6;ctx.font="900 "+size+"px Georgia, serif";lines=vWrap(ctx,head,W-170)}
+    lines.slice(0,4).forEach(function(l,i){
+      ctx.fillText(l,W/2,540+i*size*1.14);
+    });
+    var y=540+lines.length*size*1.14+36;
+    ctx.fillRect(W/2-90,y,180,4);
+    if(sub){
+      ctx.fillStyle="#44402f";ctx.font="italic 600 38px Georgia, serif";
+      vWrap(ctx,sub,W-220).slice(0,3).forEach(function(l,i){
+        ctx.fillText(l,W/2,y+64+i*50);
+      });
+    }
+    ctx.font="110px serif";
+    ctx.fillText("🗞️",W/2,H-268);
+    ctx.fillStyle="#1c1a14";ctx.font="800 32px Archivo, sans-serif";
+    ctx.fillText("★ FUN PARODY — NOT REAL NEWS ★",W/2,H-168);
+    ctx.fillStyle="#6b6650";ctx.font="600 28px Archivo, sans-serif";
+    ctx.fillText("Made with ToolJaldi · doston ke liye masti",W/2,H-116);
+  }
+  ["nwName","nwHead","nwSub"].forEach(function(id){
+    $("#"+id,body).addEventListener("input",draw);
+  });
+  $("#nwRandom",body).addEventListener("click",function(){
+    var name=$("#nwName",body).value.trim()||"Local hero";
+    var idea=IDEAS[randInt(IDEAS.length)];
+    $("#nwHead",body).value=name+" "+idea[0];
+    $("#nwSub",body).value=idea[1];
+    draw();
+  });
+  $("#nwDl",body).addEventListener("click",function(){dlCanvas(stage,"newspaper-headline.png","image/png")});
+  $("#nwShare",body).addEventListener("click",function(){
+    vShareCanvas(stage,"newspaper-headline.png","🗞️ Breaking news (fun parody) — made with ToolJaldi");
+  });
+  draw();
+};
+
+/* ----- 16. Countdown Poster ----- */
+BUILDERS.countdown=function(body){
+  var now=new Date();
+  var newYear=new Date(now.getFullYear()+1,0,1);
+  var PRESETS={
+    "Birthday 🎂":{name:"My Birthday 🎂",date:isoDate(new Date(Date.now()+30*86400000))},
+    "Eid 🌙":{name:"Eid 🌙",date:isoDate(new Date(Date.now()+30*86400000))},
+    "Wedding 💍":{name:"Our Wedding 💍",date:isoDate(new Date(Date.now()+60*86400000))},
+    "New Year 🎉":{name:"New Year 🎉",date:isoDate(newYear)}
+  };
+  var THEMES=[["#101820","#c8f169","#ffffff"],["#7c3aed","#ffd23f","#ffffff"],["#e0522e","#ffffff","#ffe9c9"]];
+  body.innerHTML=panel('<div class="cols"><div>'
+    +'<label class="flabel">Preset</label>'+toggleGroupHTML("cuPreset",["Birthday 🎂","Eid 🌙","Wedding 💍","New Year 🎉"],"New Year 🎉")
+    +'<div style="height:16px"></div>'
+    +txtF("cuName","Event name","New Year 🎉","Event ka naam")
+    +'<div class="field-grid">'+txtF("cuDate","Event date",isoDate(newYear),"","date")
+    +txtF("cuTime","Time (optional)","","","time")+'</div>'
+    +'<div id="cuLive" style="margin-bottom:16px"></div>'
+    +'<label class="flabel">Colour theme</label><div class="togglerow" id="cuThemes" style="margin-bottom:18px">'
+    +THEMES.map(function(t,i){return '<button class="toggle" data-t="'+i+'" aria-pressed="'+(i===0)+'" style="background:'+t[0]+';color:'+t[1]+';border-color:var(--line)">Theme '+(i+1)+'</button>'}).join("")+'</div>'
+    +selF("cuSize","Size",'<option value="1080,1080">Square post 1080×1080</option><option value="1080,1920">Story / status 1080×1920</option>')
+    +'<div class="btnrow"><button class="btn accent" id="cuDl" style="flex:1">⬇ Download PNG</button>'
+    +'<button class="btn secondary" id="cuShare">↗ Share image</button></div>'
+    +'<p class="hint">Eid ki exact date chand par hoti hai — apni expected date khud select karo.</p>'
+    +'</div><div style="text-align:center"><canvas id="cuStage" class="v-canvas" style="max-width:380px;margin:0 auto" aria-label="Countdown poster preview"></canvas></div></div>');
+  var theme=0,stage=$("#cuStage",body);
+  function targetDate(){
+    var d=parseLocalDate($("#cuDate",body).value);
+    if(!d)return null;
+    var t=$("#cuTime",body).value;
+    if(t){var p=t.split(":").map(Number);d.setHours(p[0]||0,p[1]||0,0,0)}
+    return d;
+  }
+  function parts(){
+    var target=targetDate();
+    if(!target)return null;
+    var diff=target-Date.now();
+    if(diff<=0)return{past:true,days:0,hours:0,mins:0};
+    return{past:false,
+      days:Math.floor(diff/86400000),
+      hours:Math.floor(diff%86400000/3600000),
+      mins:Math.floor(diff%3600000/60000)};
+  }
+  function draw(){
+    var p=$("#cuSize",body).value.split(",").map(Number),W=p[0],H=p[1];
+    stage.width=W;stage.height=H;
+    var ctx=stage.getContext("2d"),t=THEMES[theme];
+    var name=$("#cuName",body).value.trim()||"Big Day";
+    var target=targetDate(),pt=parts();
+    ctx.fillStyle=t[0];ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=t[1];
+    ctx.beginPath();ctx.arc(W*0.94,H*0.05,W*0.30,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(W*0.03,H*0.98,W*0.24,0,Math.PI*2);ctx.fill();
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    var scale=H/1080,cy=H*0.5;
+    ctx.fillStyle=t[2];ctx.font="800 "+(44*scale)+"px Archivo, sans-serif";
+    ctx.fillText("COUNTDOWN TO",W/2,cy-330*scale);
+    ctx.fillStyle=t[1];
+    var nl=vWrap(ctx,name,W-200);
+    var ns=vFit(ctx,name,W-200,"900",96*scale);
+    nl=vWrap(ctx,name,W-200);
+    nl.slice(0,2).forEach(function(l,i){ctx.fillText(l,W/2,cy-235*scale+i*ns*1.1)});
+    if(pt&&!pt.past){
+      ctx.fillStyle=t[2];
+      ctx.font="900 "+(300*scale)+"px Archivo, sans-serif";
+      ctx.fillText(String(pt.days),W/2,cy+40*scale);
+      ctx.fillStyle=t[1];ctx.font="900 "+(58*scale)+"px Archivo, sans-serif";
+      ctx.fillText(pt.days===1?"DAY TO GO":"DAYS TO GO",W/2,cy+225*scale);
+      ctx.fillStyle=t[2];ctx.font="700 "+(42*scale)+"px Archivo, sans-serif";
+      ctx.fillText("+ "+pt.hours+" hours "+pt.mins+" mins",W/2,cy+300*scale);
+    }else{
+      ctx.fillStyle=t[2];ctx.font="900 "+(110*scale)+"px Archivo, sans-serif";
+      ctx.fillText("🎉",W/2,cy+10*scale);
+      ctx.fillStyle=t[1];ctx.font="900 "+(64*scale)+"px Archivo, sans-serif";
+      ctx.fillText("THE DAY IS HERE!",W/2,cy+170*scale);
+    }
+    if(target){
+      ctx.fillStyle=t[2];ctx.font="700 "+(40*scale)+"px Archivo, sans-serif";
+      ctx.fillText(dateStr(target),W/2,H-120*scale);
+    }
+    /* live line */
+    var live=$("#cuLive",body);
+    if(pt&&!pt.past){
+      live.innerHTML=statGrid([["Days",String(pt.days)],["Hours",String(pt.hours)],["Minutes",String(pt.mins)]]);
+    }else if(pt){
+      live.innerHTML='<div class="msg show ok">🎉 Event ka din aa gaya / guzar gaya — nayi date select karo!</div>';
+    }else live.innerHTML="";
+  }
+  bindToggleGroup(body,"cuPreset",function(v){
+    var p=PRESETS[v];
+    $("#cuName",body).value=p.name;
+    $("#cuDate",body).value=p.date;
+    draw();
+  });
+  ["cuName","cuDate","cuTime"].forEach(function(id){
+    $("#"+id,body).addEventListener("input",draw);
+  });
+  $("#cuSize",body).addEventListener("change",draw);
+  $("#cuThemes",body).addEventListener("click",function(e){
+    var b=e.target.closest("[data-t]");if(!b)return;
+    theme=+b.getAttribute("data-t");
+    $$("#cuThemes .toggle",body).forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    draw();
+  });
+  $("#cuDl",body).addEventListener("click",function(){dlCanvas(stage,"countdown-poster.png","image/png")});
+  $("#cuShare",body).addEventListener("click",function(){
+    var pt=parts(),name=$("#cuName",body).value.trim()||"Big Day";
+    vShareCanvas(stage,"countdown-poster.png",
+      pt&&!pt.past?("⏳ "+pt.days+" days to go for "+name+"!"):"🎉 "+name+" is here!");
+  });
+  draw();
+};
+
+/* ----- 17. Personality Quiz ----- */
+BUILDERS.quiz=function(body){
+  var RESULTS={
+    hero:{emoji:"🎬",title:"The Filmy Hero",desc:"Entry slow-motion mein, dialogue full power mein. Tum jahan khade ho jate ho, line wahi se shuru hoti hai. Log tumhari confidence ke fan hain!"},
+    dost:{emoji:"🤝",title:"The Loyal Best Friend",desc:"Hero ka sabse bada support system — tum. Mushkil mein sabse pehle tum aate ho, aur khushi mein sabse zyada tum haste ho. Har film ko tum jaisa dost chahiye."},
+    villain:{emoji:"😎",title:"The Stylish Villain",desc:"Suit, shades aur killer smile. Tum bura nahi ho, bas apne rules par chalte ho. Audience secretly tumhare hi side hai."},
+    comedy:{emoji:"😂",title:"The Comedy King/Queen",desc:"Tumhare hote hue film kabhi boring nahi hoti. Ek dialogue aur poora hall has padta hai. Timing tumhari superpower hai!"},
+    romantic:{emoji:"❤️",title:"The Romantic Soul",desc:"Baarish, chai aur purane gaane — tumhari duniya dil se chalti hai. Tumhari mohabbat mein woh sukoon hai jo har koi dhoondta hai."}
+  };
+  var QS=[
+    {q:"Party mein entry kaise karte ho?",o:[
+      ["Slow-motion entry, sabki nazar mujh par","hero"],
+      ["Doston ke saath, full masti mode","dost"],
+      ["Late entry, taaki sab notice karein","villain"],
+      ["Entry par hi joke maar deta/deti hun","comedy"]]},
+    {q:"Dost musibat mein hai, tum kya karoge?",o:[
+      ["Main hun na — sab theek kar dunga/dungi","hero"],
+      ["Turant pahunch jaunga/jaungi, bina soche","dost"],
+      ["Pehle plan banaunga/banaungi, phir dhamaka","villain"],
+      ["Pehle hasaunga/hasaungi, phir madad karunga/karungi","comedy"]]},
+    {q:"Tumhara style statement kya hai?",o:[
+      ["Hero wala look — jacket, shades, confidence","hero"],
+      ["Comfortable aur simple, doston jaisa","dost"],
+      ["Black suit, royal attitude","villain"],
+      ["Jo mil jaye, bas smile ready","comedy"]]},
+    {q:"Baarish ho rahi hai, mood kya hai?",o:[
+      ["Bike ride aur filmy gaane","hero"],
+      ["Doston ke saath pakode aur chai","dost"],
+      ["Khamoshi, khidki aur apne khayal","romantic"],
+      ["Baarish mein dance, video pakka viral","comedy"]]},
+    {q:"Log tumhe kis baat ke liye yaad karte hain?",o:[
+      ["Meri entry aur dialogues ke liye","hero"],
+      ["Hamesha saath dene ke liye","dost"],
+      ["Mere attitude aur style ke liye","villain"],
+      ["Hasane ke liye — main mood theek kar deta/deti hun","comedy"]]},
+    {q:"Perfect Sunday kaisa hota hai?",o:[
+      ["Adventure trip, kuch bada karna hai","hero"],
+      ["Doston ke saath ghar par khana aur baatein","dost"],
+      ["Akele cafe, kitab aur sukoon","romantic"],
+      ["Comedy movie marathon, pet dard tak hasna","comedy"]]},
+    {q:"Apni zindagi ki film ka title kya hoga?",o:[
+      ["'Main Hoon Na — The Hero'","hero"],
+      ["'Dosti Zindabad'","dost"],
+      ["'Don — Apne Rules'","villain"],
+      ["'Hasna Mana Hai… Par Main Hasaaunga/Hasaaungi'","comedy"]]}
+  ];
+  body.innerHTML=panel('<div id="qzStage"></div>'
+    +'<p class="hint">7 sawaal, 1 filmy result. Generic archetypes hain — koi official character nahi, sirf masti.</p>');
+  var stage=$("#qzStage",body),idx=0,scores={};
+  function renderQ(){
+    var item=QS[idx];
+    stage.innerHTML=
+      '<div class="progress-wrap"><div class="progress-head"><span>Sawaal '+(idx+1)+' / '+QS.length+'</span><span>'+Math.round(idx/QS.length*100)+'%</span></div>'
+      +'<div class="progress-bar"><i style="width:'+(idx/QS.length*100)+'%"></i></div></div>'
+      +'<h3 style="font-size:clamp(21px,4.5vw,28px);font-weight:900;letter-spacing:-.02em;margin:18px 0 18px;line-height:1.3">'+esc(item.q)+'</h3>'
+      +item.o.map(function(o,i){
+        return '<button class="quiz-opt" data-k="'+o[1]+'">'+esc(o[0])+'</button>';
+      }).join("");
+    $$(".quiz-opt",stage).forEach(function(b){
+      b.addEventListener("click",function(){
+        var k=b.getAttribute("data-k");
+        scores[k]=(scores[k]||0)+1;
+        idx++;
+        if(idx<QS.length)renderQ();else renderResult();
+      });
+    });
+  }
+  function renderResult(){
+    var best="hero",bestN=-1;
+    Object.keys(RESULTS).forEach(function(k){
+      if((scores[k]||0)>bestN){bestN=scores[k]||0;best=k}
+    });
+    var r=RESULTS[best];
+    stage.innerHTML=
+      '<div class="big-card"><div style="font-size:72px;line-height:1">'+r.emoji+'</div>'
+      +'<div class="big-label">Tum ho…</div>'
+      +'<div class="big-text">'+esc(r.title)+'</div>'
+      +'<div style="font-weight:650;line-height:1.6;max-width:52ch">'+esc(r.desc)+'</div></div>'
+      +vShareBtns("qz")
+      +'<div class="btnrow"><button class="btn secondary" id="qzAgain">🔄 Phir se quiz do</button></div>';
+    vBindShare(body,"qz",function(){
+      return r.emoji+" Main hun "+r.title+"! 🎬 ToolJaldi Personality Quiz mein pata chala. Tum kaun ho? "+toolLink("quiz");
+    });
+    $("#qzAgain",stage).addEventListener("click",function(){
+      idx=0;scores={};renderQ();
+    });
+  }
+  renderQ();
+};
+
+/* ----- 18. Memory Game ----- */
+BUILDERS.memory=function(body){
+  var PADS=[
+    {c:"#ff6b4a",e:"🔴",f:329.63},
+    {c:"#38b6d3",e:"🔵",f:392.00},
+    {c:"#ffd23f",e:"🟡",f:493.88},
+    {c:"#22c55e",e:"🟢",f:587.33}];
+  var best=tjStore("tj_memory_best");
+  body.innerHTML=panel(
+    '<div class="v-stage" style="margin-bottom:18px"><div class="mono" style="font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Memory Game</div>'
+    +'<div class="v-big" id="mmLevel">Level 0</div>'
+    +'<div class="v-sub" id="mmStatus">Sequence dekho, phir wahi repeat karo. Har level par ek step badhega!</div>'
+    +'<div class="btnrow" style="justify-content:center"><button class="btn accent" id="mmStart" style="min-width:190px">▶ Start game</button></div></div>'
+    +'<div class="mem-grid" id="mmGrid">'
+    +PADS.map(function(p,i){
+      return '<button class="mem-pad" data-i="'+i+'" style="background:'+p.c+'" aria-label="Pad '+(i+1)+'">'+p.e+'</button>';
+    }).join("")+'</div>'
+    +'<div id="mmResult" style="margin-top:18px"></div>'
+    +'<p class="hint">Best level is saved on this device only.'+(typeof best==="number"?' Tumhara best: <b>Level '+best+'</b>.':"")+' Sound on rakho — har rang ki apni awaaz hai.</p>'
+  );
+  var seq=[],inputIdx=0,playing=false,accepting=false,audioCtx=null;
+  function beep(freq){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!audioCtx)audioCtx=new AC();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=freq;
+      g.gain.setValueAtTime(0.22,audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.38);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start();o.stop(audioCtx.currentTime+0.4);
+    }catch(e){}
+  }
+  function flash(i,ms){
+    var pad=$$(".mem-pad",body)[i];
+    pad.classList.add("lit");beep(PADS[i].f);
+    setTimeout(function(){pad.classList.remove("lit")},ms||340);
+  }
+  function setStatus(level,text){
+    $("#mmLevel",body).textContent="Level "+level;
+    $("#mmStatus",body).textContent=text;
+  }
+  function playSeq(){
+    accepting=false;
+    setStatus(seq.length,"Dhyaan se dekho… 👀");
+    var step=Math.max(330,620-seq.length*22),i=0;
+    (function next(){
+      if(!vAlive(body,"mmGrid"))return;
+      if(i>=seq.length){
+        accepting=true;inputIdx=0;
+        setStatus(seq.length,"Ab tumhari baari — wahi sequence repeat karo!");
+        return;
+      }
+      flash(seq[i],step*0.62);
+      i++;
+      setTimeout(next,step);
+    })();
+  }
+  function nextLevel(){
+    seq.push(randInt(4));
+    setTimeout(playSeq,650);
+  }
+  function gameOver(){
+    playing=false;accepting=false;
+    var score=seq.length-1;
+    var bestNow=vBest("tj_memory_best",score,false);
+    setStatus(score,"Game over! Tum Level "+score+" tak pahunche. 🎯");
+    $("#mmStart",body).textContent="▶ Phir se khelo";
+    $("#mmResult",body).innerHTML=
+      statGrid([["Your level",String(score)],["Best level",String(bestNow)]])
+      +vShareBtns("mmg");
+    vBindShare(body,"mmg",function(){
+      return "🧠 Memory Game mein main Level "+score+" tak gaya/gayi! Kya tum beat kar sakte ho? "+toolLink("memory");
+    });
+  }
+  $("#mmStart",body).addEventListener("click",function(){
+    seq=[];playing=true;
+    $("#mmResult",body).innerHTML="";
+    this.textContent="▶ Restart";
+    setStatus(0,"Taiyaar ho jao…");
+    nextLevel();
+  });
+  $$(".mem-pad",body).forEach(function(pad){
+    pad.addEventListener("pointerdown",function(e){
+      e.preventDefault();
+      var i=+pad.getAttribute("data-i");
+      flash(i,260);
+      if(!playing||!accepting)return;
+      if(i===seq[inputIdx]){
+        inputIdx++;
+        if(inputIdx>=seq.length){
+          accepting=false;
+          setStatus(seq.length,"Sahi! 🎉 Agla level…");
+          nextLevel();
+        }
+      }else{
+        gameOver();
+      }
+    });
+  });
+};
+
 /* ----- Pack E: traffic features ----- */
 var HI_NAMES={
  fancytext:"Fancy Text Generator",meme:"Meme Banao",wheel:"Wheel Ghumao",love:"Love Calculator",
@@ -11144,15 +12822,15 @@ function displayName(t){return tjLang==="hi"?(t.hi||HI_NAMES[t.id]||t.name):t.na
 function displayCat(t){return tjLang==="hi"?(HI_CATLABEL[t.catLabel]||t.catLabel):t.catLabel}
 var UI_TEXT={
  en:{tagline:"Free tools, done jaldi.",hero:'Free tools.<br><span class="mark">Zero</span> uploads.<br><span class="coral">Zero</span> fuss.',
-  sub:'PDF editor, photo tools, UAE &amp; India calculators, WhatsApp &amp; shop tools, Excel templates, invoices, resumes and viral fun tools. <strong>Everything happens on your device</strong>; your files and text never leave this page.',
-  search:"Search tools — try “pdf”, “passport”, “gst”, “whatsapp”, “gratuity”…",
+  sub:'PDF editor, photo tools, UAE &amp; India calculators, WhatsApp &amp; shop tools, Excel templates, invoices, resumes — plus 30 viral fun tools: blow the candles, voice changer, roast, shayari, quizzes &amp; games. <strong>Everything happens on your device</strong>; your files and text never leave this page.',
+  search:"Search tools — try “candles”, “roast”, “shayari”, “pdf”, “gst”, “meme”…",
   favs:"⭐ Your favourites",recent:"🕘 Recently used",share:"Share",install:"📲 Install app",
   empty:'No tool matches that search yet.<br>Try “pdf”, “passport”, “gst”, “whatsapp” or “invoice”.',
   why:[["Private by design","Images, PDFs, passwords and text are processed locally in your browser tab. Nothing is sent to a server, so there is nothing to leak."],
        ["Actually free","No accounts, no watermarks, no “3 free uses left”. Open a tool, use it as many times as you like, download your result."],
        ["Fast on any phone","Every tool works on mobile and desktop, in light or dark mode, with big tap targets and instant results as you type."]]},
  hi:{tagline:"Free tools, jaldi kaam.",hero:'Free tools.<br><span class="mark">Zero</span> upload.<br><span class="coral">Zero</span> jhanjhat.',
-  sub:'PDF editor, photo tools, UAE &amp; India calculator, WhatsApp &amp; dukaan ke tools, Excel template, invoice, resume aur viral fun tools. <strong>Sab kuch tumhare phone me hota hai</strong> — file kahin upload nahi hoti.',
+  sub:'PDF editor, photo tools, UAE &amp; India calculator, WhatsApp &amp; dukaan ke tools, Excel template, invoice, resume — aur 30 viral fun tools: mombatti bujhao, awaaz badlo, roast, shayari, quiz aur games. <strong>Sab kuch tumhare phone me hota hai</strong> — file kahin upload nahi hoti.',
   search:"Tool dhundho — “pdf”, “passport”, “gst”, “whatsapp”, “gratuity” likho…",
   favs:"⭐ Tumhare favourite tools",recent:"🕘 Haal me use kiye",share:"Share karo",install:"📲 App lagao",
   empty:'Is naam ka tool nahi mila.<br>“pdf”, “passport”, “gst”, “whatsapp” ya “invoice” try karo.',

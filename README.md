@@ -1,4 +1,4 @@
-# ToolJaldi — 103 Free Online Tools, Done Fast ⚡
+# ToolJaldi — 121 Free Online Tools, Done Fast ⚡
 
 **Free tools, done jaldi.**
 
@@ -9,7 +9,7 @@ ToolJaldi is a free, in-browser tools website by [Amir Qureshi](https://github.c
 - 🌐 Live site: https://aamirqureshiji.github.io/tooljaldi/
 - 📸 Instagram: [@dubai_best_content](https://www.instagram.com/dubai_best_content/)
 
-## What's inside (103 tools)
+## What's inside (121 tools)
 
 - **PDF tools** — live PDF editor (add text, whiteout, draw, highlight, image, signature), compress, crop, redact, repair, unlock, scan to PDF, OCR, compare, fill forms, smart summary, JPG/PNG to PDF, merge, split, rotate, organize, page numbers & watermark, PDF to JPG/Word/Excel/PowerPoint/Markdown/text, Word/Excel/HTML to PDF
 - **Business tools** — invoice generator, quotation generator, resume/CV builder, signature maker
@@ -22,6 +22,7 @@ ToolJaldi is a free, in-browser tools website by [Amir Qureshi](https://github.c
 - **Shop tools** — WhatsApp link + QR generator, UPI QR, barcode generator, price tag maker, offer poster maker, visiting card maker
 - **Audio & video** — voice recorder, audio cutter, video thumbnail extractor, GIF maker
 - Plus share buttons with per-tool deep links, Hindi/Urdu (Hinglish) UI toggle, favourites and recently-used tools
+- **Fun & viral (30 tools)** — blow the candles, voice changer, reaction/CPS/typing tests, shor meter, roast/shayari/status/bio generators, name secret, invisible message, invitation/certificate/newspaper/countdown makers, personality quiz, memory game, fancy text, meme maker, spin the wheel, love calculator and more
 
 ## Run it yourself
 
