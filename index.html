@@ -1049,8 +1049,8 @@ var TOOLS=[
  {id:"pdfexcel",name:"PDF to Excel",cat:"pdf",catLabel:"PDF",tile:"#9be15d",icon:"sheet",
   desc:"Extract PDF text into an Excel (.xlsx) file — one sheet per page, split into columns where the spacing suggests a table.",
   keys:"pdf to excel pdf to xlsx convert pdf spreadsheet table extract"},
- {id:"scanexcel",name:"Scan / Photo to Excel",hi:"Scan/Photo Se Excel Banao",cat:"pdf",catLabel:"PDF",tile:"#2fbf9b",icon:"ocr",isNew:true,
-  desc:"Scanned PDF ya table ki photo ko Excel (.xlsx) me badlo — camera, sample try, Hindi/Urdu OCR, shak wale cells peele rang me, saaf-karo button aur TOTAL formula ke saath. Convert a scanned PDF or a photo of a printed table into editable Excel.",
+ {id:"scanexcel",name:"Scan / Photo to Excel — AI",hi:"AI Se Scan/Photo Excel Banao",cat:"pdf",catLabel:"PDF",tile:"#2fbf9b",icon:"ocr",isNew:true,
+  desc:"AI Powered (Hugging Face Table Transformer, bilkul free, browser me chalta hai): scanned PDF ya table ki photo ko Excel (.xlsx) me badlo — AI rows-columns pehchanta hai, camera, sample try, Hindi/Urdu OCR, shak wale cells peele rang me aur TOTAL formula ke saath. Convert a scanned PDF or a photo of a printed table into editable Excel.",
   keys:"scan to excel photo to excel scanned pdf to excel image to excel jpg to excel table photo se excel kagaz table excel banao ocr excel register log sheet bill photo excel"},
  {id:"pdfppt",name:"PDF to PowerPoint",cat:"pdf",catLabel:"PDF",tile:"#f27bb5",icon:"ppt",
   desc:"Turn every PDF page into a full PowerPoint slide (.pptx) that looks exactly like the original page.",
@@ -7731,6 +7731,8 @@ BUILDERS.scanexcel=function(body){
     +'<button class="btn secondary" id="sxSample" style="flex:1">✨ Sample se try karo</button></div>'
     +'<div class="field" style="margin-top:10px"><label class="flabel" for="sxLang">Table ki bhasha (OCR language)</label>'
     +'<select id="sxLang"><option value="eng">English</option><option value="hin+eng">Hindi + English</option><option value="urd+eng">Urdu + English</option></select></div>'
+    +'<div class="field" style="margin-top:10px"><label class="flabel" for="sxMode">Mode</label>'
+    +'<select id="sxMode"><option value="ai">🤖 AI Powered — Hugging Face (free, pehli baar model download hoga)</option><option value="fast">⚡ Fast — table ki lines se (bina AI)</option></select></div>'
     +'<div id="sxInfo"></div>'
     +msgHTML("sxMsg")
     +'<p class="hint">Printed table wali scanned PDF ya saaf photo best chalegi — jaise log sheet, register, price list ya bill. Tool table ki lines dekh kar rows-columns banata hai. OCR kabhi-kabhi galti kar sakta hai (haath ki likhai khaas taur par), isliye download se pehle neeche preview me check karke theek kar lo. Pehli baar OCR engine download hoga, phir cache se chalega. Ek se zyada photo bhi chun sakte ho — har photo ek sheet banegi. Computer par photo copy karke yahan paste (Ctrl+V) bhi chalega.</p>'
@@ -8104,9 +8106,59 @@ BUILDERS.scanexcel=function(body){
     }
     return {rows:rows,conf:conf};
   }
+  async function sxAiGrid(canvas){
+    if(!window.__tjTableAI){
+      setPdfProgress(body,"sxProg",4,"🤖 AI model load ho raha hai (Hugging Face, pehli baar download hoga)…");
+      var mod=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm");
+      if(mod.env)mod.env.allowLocalModels=false;
+      window.__tjTableAI=await mod.pipeline("object-detection",
+        "Xenova/table-transformer-structure-recognition-v1.1-all",{
+        dtype:"q8",device:"wasm",
+        progress_callback:function(ev){
+          if(ev.status==="progress"&&ev.total)
+            setPdfProgress(body,"sxProg",4+Math.round(ev.loaded/ev.total*10),
+              "🤖 AI model download ho raha hai… "+Math.round(ev.loaded/ev.total*100)+"% (pehli baar hi)");
+        }});
+    }
+    var scale=Math.min(1,1600/canvas.width);
+    var small=document.createElement("canvas");
+    small.width=Math.round(canvas.width*scale);small.height=Math.round(canvas.height*scale);
+    var sctx2=small.getContext("2d");
+    sctx2.fillStyle="#ffffff";sctx2.fillRect(0,0,small.width,small.height);
+    sctx2.drawImage(canvas,0,0,small.width,small.height);
+    var out=await window.__tjTableAI(small.toDataURL("image/jpeg",0.92),
+      {threshold:0.4,percentage:false});
+    function boxes(labels,axis){
+      var list=out.filter(function(o){return labels.indexOf(o.label)>=0&&o.score>=0.4})
+        .map(function(o){return {a:o.box[axis+"min"]/scale,b:o.box[axis+"max"]/scale,
+          c:(o.box[axis+"min"]+o.box[axis+"max"])/2/scale,score:o.score}})
+        .sort(function(p,q){return p.c-q.c});
+      var kept=[];
+      list.forEach(function(bx){
+        var dup=kept.some(function(k){return Math.abs(k.c-bx.c)<Math.max(10,(k.b-k.a)*0.4)});
+        if(!dup)kept.push(bx);
+      });
+      return kept;
+    }
+    var rowBoxes=boxes(["table row","column header"],"y");
+    var colBoxes=boxes(["table column"],"x");
+    if(rowBoxes.length<3||colBoxes.length<3)return null;
+    var rows=rowBoxes.map(function(bx){return Math.round(bx.a)});
+    rows.push(Math.round(rowBoxes[rowBoxes.length-1].b));
+    var cols=colBoxes.map(function(bx){return Math.round(bx.a)});
+    cols.push(Math.round(colBoxes[colBoxes.length-1].b));
+    return {rows:rows,cols:cols};
+  }
   async function sxOcrCanvas(canvas,base,span,label){
     sxProgRef={base:base,span:span,label:label};
-    var grid=sxDetectGrid(canvas);
+    var grid=null;
+    if((($("#sxMode",body)||{}).value||"ai")==="ai"){
+      try{
+        setPdfProgress(body,"sxProg",base*100+2,"🤖 AI table ki rows-columns pehchan raha hai…");
+        grid=await sxAiGrid(canvas);
+      }catch(e){grid=null}
+    }
+    if(!grid)grid=sxDetectGrid(canvas);
     if(grid&&grid.rows.length>=4&&grid.rows.length<=42&&grid.cols.length>=4&&grid.cols.length<=26){
       /* Table grid found: OCR one row-band at a time — far more accurate
          on dense sheets than whole-page OCR, and words land in their cells. */
