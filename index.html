@@ -7818,32 +7818,30 @@ BUILDERS.scanexcel=function(body){
     if(files&&files.length){e.preventDefault();sxHandleFiles(files);toast("Photo paste ho gayi")}
   });
   $("#sxSample",body).addEventListener("click",function(){
-    var c=document.createElement("canvas");c.width=1400;c.height=860;
+    var c=document.createElement("canvas");c.width=1500;c.height=1020;
     var x=c.getContext("2d");
-    x.fillStyle="#ffffff";x.fillRect(0,0,1400,860);
-    x.fillStyle="#123f35";x.fillRect(60,50,1280,74);
-    x.fillStyle="#ffffff";x.font="bold 38px Arial";x.textAlign="center";
-    x.fillText("MOTOR REWINDING LOG SHEET",700,100);
-    var cols=[60,170,380,760,1010,1340],heads=["S.NO","DATE","ITEM","SITE","PRICE"];
+    x.fillStyle="#ffffff";x.fillRect(0,0,1500,1020);
+    x.fillStyle="#101820";x.font="bold 44px Arial";x.textAlign="center";
+    x.fillText("MOTOR REWINDING LOG SHEET",750,72);
+    var cols=[60,210,480,920,1180,1440],heads=["S.NO","DATE","ITEM","SITE","PRICE"];
     var data=[["1","29/08/2026","Water Jocky Pump","Hilli Mall","350"],
-      ["2","03/09/2026","Condenser Fan Motor","Relaam","120"],
+      ["2","03/09/2026","Condenser Motor","Relaam","120"],
       ["3","09/09/2026","Blower Motor","Shop 02","320"],
       ["4","09/09/2026","Booster Pump","493/1734","260"],
       ["","","","TOTAL","1050"]];
-    var y0=124,rh=118;
-    x.font="bold 34px Arial";
+    var y0=110,rh=150;
     for(var r=0;r<=data.length;r++){
       var y=y0+r*rh;
-      if(r===0){x.fillStyle="#e8f3ee";x.fillRect(60,y,1280,rh)}
-      if(r===data.length){x.fillStyle="#e2f5d2";x.fillRect(60,y,1280,rh)}
-      x.strokeStyle="#333333";x.lineWidth=3;
+      if(r===0){x.fillStyle="#dcefe6";x.fillRect(60,y,1380,rh)}
+      if(r===data.length){x.fillStyle="#e2f5d2";x.fillRect(60,y,1380,rh)}
+      x.strokeStyle="#222222";x.lineWidth=4;
       for(var j=0;j<cols.length;j++){x.beginPath();x.moveTo(cols[j],y);x.lineTo(cols[j],y+rh);x.stroke()}
-      x.beginPath();x.moveTo(60,y);x.lineTo(1340,y);x.stroke();
-      if(r===data.length){x.beginPath();x.moveTo(60,y+rh);x.lineTo(1340,y+rh);x.stroke()}
+      x.beginPath();x.moveTo(60,y);x.lineTo(1440,y);x.stroke();
+      if(r===data.length){x.beginPath();x.moveTo(60,y+rh);x.lineTo(1440,y+rh);x.stroke()}
       x.fillStyle="#101820";
       var row=r===0?heads:data[r-1];
-      x.font=(r===0||r===data.length?"bold ":"")+"34px Arial";
-      for(var j2=0;j2<5;j2++)x.fillText(row[j2],(cols[j2]+cols[j2+1])/2,y+rh/2+12);
+      x.font=(r===0||r===data.length?"bold ":"")+"42px Arial";
+      for(var j2=0;j2<5;j2++)x.fillText(row[j2],(cols[j2]+cols[j2+1])/2,y+rh/2+15);
     }
     state={file:{name:"sample-table.png"},kind:"images",canvases:[c],thumb:sxThumbUrl(c)};
     $("#sxInfo",body).innerHTML='<div class="file-list"><div class="file-row"><span class="file-badge">SAMPLE</span>'
@@ -8185,7 +8183,7 @@ BUILDERS.scanexcel=function(body){
     sh.rows.forEach(function(row,ri){
       html+="<tr>"+row.map(function(c,ci){
         var conf=sh.conf&&sh.conf[ri]?sh.conf[ri][ci]:null;
-        var low=conf!=null&&conf<50&&String(c).trim();
+        var low=conf!=null&&conf<35&&String(c).trim();
         if(low)check++;
         return '<td contenteditable="true" '+(low?'title="Check karo — OCR ko is cell par shak hai" ':'')
           +'style="border:1px solid var(--soft-line);padding:6px 8px;min-width:64px;vertical-align:top;white-space:pre-wrap'
