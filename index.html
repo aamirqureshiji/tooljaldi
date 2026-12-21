@@ -8064,6 +8064,44 @@ BUILDERS.scanexcel=function(body){
       if(hits>=4){head=i;break}
     }
     if(head>0){rows=rows.slice(head);if(conf)conf=conf.slice(head)}
+    if(head>=0&&rows.length){
+      var dict=[[/s\.?no/i,"S.NO"],[/requested/i,"REQUESTED DATE"],[/delivery/i,"DELIVERY DATE"],
+        [/p\.?name/i,"P.NAME"],[/^site/i,"SITE"],[/p\.?code/i,"P.CODE"],[/dn\s*no/i,"DN NO"],
+        [/equipment/i,"EQUIPMENTS"],[/seal/i,"SEAL"],[/bearing/i,"BEARING"],[/rewinding/i,"REWINDING"],
+        [/modification/i,"MODIFICATION"],[/description/i,"DESCRIPTION"],[/price/i,"PRICE"],[/^son/i,"SON"],
+        [/qty|quantity/i,"QTY"],[/amount/i,"AMOUNT"],[/^item/i,"ITEM"],[/^date/i,"DATE"],[/^name/i,"NAME"]];
+      rows[0]=rows[0].map(function(c){
+        for(var d=0;d<dict.length;d++)if(dict[d][0].test(String(c)))return dict[d][1];
+        return c;
+      });
+      var tickCols={},dateCols={},priceCols={};
+      rows[0].forEach(function(h,i){
+        if(/SEAL|BEARING|REWINDING/.test(h))tickCols[i]=1;
+        if(/DATE/.test(h))dateCols[i]=1;
+        if(/PRICE|AMOUNT/.test(h))priceCols[i]=1;
+      });
+      rows=rows.map(function(row,ri){
+        if(!ri)return row;
+        return row.map(function(c,ci){
+          var t=String(c).trim();
+          if(tickCols[ci]&&/^[vV4Yy\u00a5\u2713]$/.test(t))return "\u2713";
+          if(dateCols[ci]){
+            var dm=t.match(/(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})/);
+            if(dm)return (dm[1].length<2?"0":"")+dm[1]+"/"+(dm[2].length<2?"0":"")+dm[2]+"/"+dm[3];
+            if(t&&!/\d/.test(t))return "";
+          }
+          if(priceCols[ci]){
+            var pm=t.match(/^(\d[\d,]*)\s+\d$/);
+            if(pm)return pm[1];
+          }
+          return t;
+        });
+      });
+      var totalIdx=-1;
+      for(var ti=1;ti<rows.length;ti++)
+        if(rows[ti].some(function(c){return /^total$/i.test(String(c).trim())})){totalIdx=ti;break}
+      if(totalIdx>0){rows=rows.slice(0,totalIdx+1);if(conf)conf=conf.slice(0,totalIdx+1)}
+    }
     return {rows:rows,conf:conf};
   }
   async function sxOcrCanvas(canvas,base,span,label){
