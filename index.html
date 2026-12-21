@@ -108,6 +108,9 @@
   .searchbar svg{flex:none;color:var(--muted)}
   .searchbar input[type="text"]{flex:1;min-width:0;border:0;background:transparent;font-size:17px;font-weight:600;outline:none;min-height:44px;padding:0;width:auto}
   .searchbar input::placeholder{color:var(--muted);font-weight:500}
+  .search-clear{flex:none;border:0;background:var(--panel2);color:var(--muted);width:36px;height:36px;border-radius:50%;font-size:18px;font-weight:800;cursor:pointer;display:none}
+  .quick-search{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;max-width:720px}
+  .quick-search button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer}
   .searchbar kbd{font-family:"JetBrains Mono",monospace;font-size:13px;border:1.5px solid var(--soft-line);border-bottom-width:3px;border-radius:7px;padding:3px 9px;color:var(--muted);background:var(--panel2)}
   @media(max-width:560px){.searchbar kbd{display:none}}
 
@@ -808,8 +811,9 @@
     <div class="searchbar" role="search">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="searchInput" type="text" placeholder="Search tools — try “exam photo”, “gulf cv”, “udhaar”, “shaadi”, “cricket”, “pdf”…" autocomplete="off" aria-label="Search tools">
-      <kbd>/</kbd>
+      <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">×</button><kbd>/</kbd>
     </div>
+    <div class="quick-search" aria-label="Popular searches"><button type="button" data-q="exam photo">📝 Exam Photo</button><button type="button" data-q="gulf cv">🧳 Gulf CV</button><button type="button" data-q="udhaar">🏪 Udhaar</button><button type="button" data-q="pdf">📄 PDF</button><button type="button" data-q="translator">🌐 Translator</button><button type="button" data-q="gratuity">💰 Gratuity</button><button type="button" data-q="shaadi">💍 Shaadi</button><button type="button" data-q="cricket">🏏 Cricket</button></div>
     <div class="stats">
       <div class="stat"><b class="tj-count">188</b><span>Free tools</span></div>
       <div class="stat"><b>0</b><span>Sign-ups</span></div>
@@ -1279,16 +1283,47 @@ function cardHTML(t){
     +'<button class="fav-star" data-fav="'+t.id+'" aria-pressed="false" aria-label="Favourite '+esc(t.name)+'"></button></div>';
 }
 var activeCat="all";
+var SEARCH_SYN={photo:"image picture tasveer",tasveer:"photo image",chhota:"compress resize kb size",size:"resize compress kb",naukri:"job cv career naukari",job:"cv career naukri",tankhwah:"salary pay wage",salary:"pay tankhwah paisa",paisa:"money salary budget paisa",hisaab:"khata udhaar budget calculator hisab",hisab:"khata udhaar budget calculator hisaab",khata:"udhaar hisaab shop",dukaan:"shop shopwala khata",shop:"shopwala dukaan khata",bhasha:"translator translate language",bolna:"voice speech text",awaaz:"voice audio sound",awaz:"voice audio sound",gaana:"music audio song",video:"media mp4",shaadi:"wedding shadi invitation",shadi:"shaadi wedding invitation",khel:"cricket game fun",form:"exam photo signature sarkari",sarkari:"exam form govt ssc",sign:"signature sign",dastakhat:"signature sign",qr:"code whatsapp menu",bill:"invoice gst receipt",tax:"gst vat",chutti:"leave salary holiday",overtime:"salary hours pay",rent:"kiraya house room",kiraya:"rent house",umr:"age umar",umar:"age umr",janam:"age birthday date",password:"security strong pass",suraksha:"security password privacy",spam:"fraud scam sms",dhokha:"fraud spam scam",chehra:"face photo blur",khana:"food photo",meme:"fun viral sticker",poster:"design invitation banner",likhna:"text write essay",padhna:"ocr text read",scan:"ocr pdf image text"};
+function tjNorm(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]+/g," ")}
+function tjFuzzy(word,hay){
+  if(hay.indexOf(word)>-1)return true;
+  if(word.length<4)return false;
+  var words=hay.split(" ");
+  for(var i=0;i<words.length;i++){
+    var w=words[i]; if(Math.abs(w.length-word.length)>1)continue;
+    var d=0,a=0,b=0;
+    while(a<word.length&&b<w.length){if(word[a]===w[b]){a++;b++}else{d++;if(d>1)break;if(word.length>w.length)a++;else if(w.length>word.length)b++;else{a++;b++}}}
+    if(d+Math.abs(word.length-w.length-(a-b))<=1)return true;
+  }
+  return false;
+}
 function renderGrid(){
-  var q=($("#searchInput").value||"").trim().toLowerCase();
-  var list=TOOLS.filter(function(t){
-    var catOk=activeCat==="all"||t.cat===activeCat;
-    var qOk=!q||(t.name+" "+(t.hi||"")+" "+t.desc+" "+t.keys+" "+t.catLabel).toLowerCase().indexOf(q)>-1;
-    return catOk&&qOk;
+  var raw=($("#searchInput").value||"").trim();
+  var tokens=tjNorm(raw).split(/\s+/).filter(Boolean);
+  var expanded=tokens.slice();
+  tokens.forEach(function(t){if(SEARCH_SYN[t])expanded=expanded.concat(SEARCH_SYN[t].split(" "))});
+  var scored=[];
+  TOOLS.forEach(function(t){
+    if(!(activeCat==="all"||t.cat===activeCat))return;
+    if(!tokens.length){scored.push({t:t,score:0});return}
+    var name=tjNorm(t.name+" "+(t.hi||""));
+    var hay=tjNorm(t.name+" "+(t.hi||"")+" "+t.desc+" "+t.keys+" "+t.catLabel);
+    var ok=tokens.every(function(tok){
+      var alts=[tok].concat(SEARCH_SYN[tok]?SEARCH_SYN[tok].split(" "):[]);
+      return alts.some(function(a){return tjFuzzy(a,hay)});
+    });
+    if(!ok)return;
+    var score=0;
+    expanded.forEach(function(tok){if(name.indexOf(tok)>-1)score+=3;else if(hay.indexOf(tok)>-1)score+=1});
+    if(name.indexOf(tjNorm(raw))===0)score+=5;
+    scored.push({t:t,score:score});
   });
+  scored.sort(function(a,b){return b.score-a.score});
+  var list=scored.map(function(x){return x.t});
   $("#toolGrid").innerHTML=list.map(cardHTML).join("");
   $("#emptyState").classList.toggle("show",list.length===0);
-  $("#countNote").textContent=list.length+" of "+TOOLS.length+" tools";
+  $("#countNote").textContent=tokens.length?(list.length+" result"+(list.length===1?"":"s")+" for \u201c"+raw+"\u201d"):(list.length+" of "+TOOLS.length+" tools");
+  var clr=$("#searchClear"); if(clr)clr.style.display=raw?"block":"none";
   bindCards($("#toolGrid"));
   if(typeof renderFavRecent==="function")renderFavRecent();
 }
@@ -1298,6 +1333,19 @@ function bindCards(root){
   });
 }
 $("#searchInput").addEventListener("input",renderGrid);
+$("#searchInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){var first=$("#toolGrid [data-open]");if(first)location.hash=first.getAttribute("data-open")}
+  if(e.key==="Escape"){$("#searchInput").value="";renderGrid()}
+});
+$("#searchClear").addEventListener("click",function(){$("#searchInput").value="";renderGrid();$("#searchInput").focus()});
+$$(".quick-search button").forEach(function(b){
+  b.addEventListener("click",function(){
+    activeCat="all";
+    $$("#filters .chip").forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-cat")==="all"?"true":"false")});
+    $("#searchInput").value=b.getAttribute("data-q");renderGrid();
+    $("#toolGrid").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
 $$("#filters .chip").forEach(function(chip){
   chip.addEventListener("click",function(){
     activeCat=chip.getAttribute("data-cat");
