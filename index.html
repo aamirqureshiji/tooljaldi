@@ -7818,17 +7818,17 @@ BUILDERS.scanexcel=function(body){
     if(files&&files.length){e.preventDefault();sxHandleFiles(files);toast("Photo paste ho gayi")}
   });
   $("#sxSample",body).addEventListener("click",function(){
-    var c=document.createElement("canvas");c.width=1500;c.height=1020;
+    var c=document.createElement("canvas");c.width=1500;c.height=1160;
     var x=c.getContext("2d");
-    x.fillStyle="#ffffff";x.fillRect(0,0,1500,1020);
+    x.fillStyle="#ffffff";x.fillRect(0,0,1500,1160);
     x.fillStyle="#101820";x.font="bold 44px Arial";x.textAlign="center";
     x.fillText("MOTOR REWINDING LOG SHEET",750,72);
     var cols=[60,210,480,920,1180,1440],heads=["S.NO","DATE","ITEM","SITE","PRICE"];
-    var data=[["1","29/08/2026","Water Jocky Pump","Hilli Mall","350"],
-      ["2","03/09/2026","Condenser Motor","Relaam","120"],
-      ["3","09/09/2026","Blower Motor","Shop 02","320"],
-      ["4","09/09/2026","Booster Pump","493/1734","260"],
-      ["","","","TOTAL","1050"]];
+    var data=[["No. 1","29/08/2026","Water Jocky Pump","Hilli-Mall","350 AED"],
+      ["No. 2","03/09/2026","Condenser Motor","Relaam","120 AED"],
+      ["No. 3","09/09/2026","Blower Motor","Shop-02","320 AED"],
+      ["No. 4","09/09/2026","Booster Pump","493/1734","260 AED"],
+      ["","","","TOTAL","1050 AED"]];
     var y0=110,rh=150;
     for(var r=0;r<=data.length;r++){
       var y=y0+r*rh;
