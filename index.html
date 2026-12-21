@@ -7827,8 +7827,8 @@ BUILDERS.scanexcel=function(body){
       });
       return merged;
     }
-    var rows=lines(rowDark,w/step,0.34,Math.max(8,h*0.012));
-    var cols=lines(colDark,h/step,0.15,Math.max(8,w*0.012));
+    var rows=lines(rowDark,w/step,0.30,Math.max(8,h*0.012));
+    var cols=lines(colDark,h/step,0.13,Math.max(8,w*0.012));
     if(rows.length<4||cols.length<4)return null;
     if(cols[cols.length-1]-cols[0]<w*0.45||rows[rows.length-1]-rows[0]<h*0.30)return null;
     return {rows:rows,cols:cols};
@@ -7852,7 +7852,10 @@ BUILDERS.scanexcel=function(body){
 
   function sxWordsToRows(words,canvas){
     words=(words||[]).filter(function(wd){
-      return wd&&wd.text&&wd.text.trim()&&wd.bbox&&(wd.confidence==null||wd.confidence>=25);
+      if(!wd||!wd.text||!wd.text.trim()||!wd.bbox)return false;
+      if(wd.confidence!=null&&wd.confidence<10)return false;
+      if(/^[|\[\]{}()_=<>~^]+$/.test(wd.text.trim())&&(wd.confidence==null||wd.confidence<60))return false;
+      return true;
     });
     if(!words.length)return {rows:[],widths:[]};
     var grid=sxDetectGrid(canvas);
@@ -7912,13 +7915,45 @@ BUILDERS.scanexcel=function(body){
     return {rows:rows,widths:widths};
   }
 
-  async function sxOcrCanvas(canvas,base,span,label){
-    var result=await Tesseract.recognize(canvas,"eng",{
-      logger:function(m){
-        if(m.status==="recognizing text")
-          setPdfProgress(body,"sxProg",(base+m.progress*span)*100,label+" — "+Math.round(m.progress*100)+"%");
+  var sxWorker=null,sxProgRef={base:0,span:1,label:""};
+  function sxContrastCanvas(canvas){
+    var c=document.createElement("canvas");c.width=canvas.width;c.height=canvas.height;
+    var ctx=c.getContext("2d");ctx.drawImage(canvas,0,0);
+    try{
+      var img=ctx.getImageData(0,0,c.width,c.height),d=img.data;
+      for(var i=0;i<d.length;i+=4){
+        var lum=d[i]*0.299+d[i+1]*0.587+d[i+2]*0.114;
+        var v=Math.max(0,Math.min(255,(lum-150)*2.2+150));
+        d[i]=d[i+1]=d[i+2]=v;
       }
-    });
+      ctx.putImageData(img,0,0);
+    }catch(e){}
+    return c;
+  }
+  async function sxOcrCanvas(canvas,base,span,label){
+    sxProgRef={base:base,span:span,label:label};
+    var ocrCanvas=sxContrastCanvas(canvas),result=null;
+    if(typeof Tesseract!=="undefined"&&Tesseract.createWorker){
+      try{
+        if(!sxWorker){
+          sxWorker=await Tesseract.createWorker("eng",1,{logger:function(m){
+            if(m.status==="recognizing text")
+              setPdfProgress(body,"sxProg",(sxProgRef.base+m.progress*sxProgRef.span)*100,
+                sxProgRef.label+" — "+Math.round(m.progress*100)+"%");
+          }});
+          await sxWorker.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1"});
+        }
+        result=await sxWorker.recognize(ocrCanvas);
+      }catch(e){sxWorker=null;result=null}
+    }
+    if(!result){
+      result=await Tesseract.recognize(ocrCanvas,"eng",{
+        logger:function(m){
+          if(m.status==="recognizing text")
+            setPdfProgress(body,"sxProg",(base+m.progress*span)*100,label+" — "+Math.round(m.progress*100)+"%");
+        }
+      });
+    }
     return sxWordsToRows((result.data||{}).words||[],canvas);
   }
 
@@ -7953,7 +7988,7 @@ BUILDERS.scanexcel=function(body){
             rows.forEach(function(r){while(r.length<maxC)r.push("")});
             sheets.push({name:"Page "+p,rows:rows,widths:[]});
           }else{
-            var r=await renderPdfPageCanvas(state.pdf,p,2.5);
+            var r=await renderPdfPageCanvas(state.pdf,p,3);
             var got=await sxOcrCanvas(r.canvas,(p-1)/state.pdf.numPages,1/state.pdf.numPages,
               "Page "+p+" / "+state.pdf.numPages+" padh raha hai");
             sheets.push({name:"Page "+p,rows:got.rows,widths:got.widths});
