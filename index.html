@@ -7732,7 +7732,7 @@ BUILDERS.scanexcel=function(body){
     +'<div class="field" style="margin-top:10px"><label class="flabel" for="sxLang">Table ki bhasha (OCR language)</label>'
     +'<select id="sxLang"><option value="eng">English</option><option value="hin+eng">Hindi + English</option><option value="urd+eng">Urdu + English</option></select></div>'
     +'<div class="field" style="margin-top:10px"><label class="flabel" for="sxMode">Mode</label>'
-    +'<select id="sxMode"><option value="ai">🤖 AI Powered — Hugging Face (free, pehli baar model download hoga)</option><option value="fast">⚡ Fast — table ki lines se (bina AI)</option></select></div>'
+    +'<select id="sxMode"><option value="ai">🤖 AI Powered Smart — Hugging Face AI + lines, jo best result de (free)</option><option value="fast">⚡ Fast — table ki lines se (bina AI)</option></select></div>'
     +'<div id="sxInfo"></div>'
     +msgHTML("sxMsg")
     +'<p class="hint">Printed table wali scanned PDF ya saaf photo best chalegi — jaise log sheet, register, price list ya bill. Tool table ki lines dekh kar rows-columns banata hai. OCR kabhi-kabhi galti kar sakta hai (haath ki likhai khaas taur par), isliye download se pehle neeche preview me check karke theek kar lo. Pehli baar OCR engine download hoga, phir cache se chalega. Ek se zyada photo bhi chun sakte ho — har photo ek sheet banegi. Computer par photo copy karke yahan paste (Ctrl+V) bhi chalega.</p>'
@@ -8151,14 +8151,16 @@ BUILDERS.scanexcel=function(body){
   }
   async function sxOcrCanvas(canvas,base,span,label){
     sxProgRef={base:base,span:span,label:label};
-    var grid=null;
-    if((($("#sxMode",body)||{}).value||"ai")==="ai"){
+    /* Smart hybrid: printed lines saaf hon toh woh sabse sahi hoti hain;
+       lines na hon (photo, bina border wali table) toh Hugging Face AI
+       Table Transformer rows-columns pehchanta hai. */
+    var grid=sxDetectGrid(canvas);
+    if(!grid&&((($("#sxMode",body)||{}).value||"ai")==="ai")){
       try{
         setPdfProgress(body,"sxProg",base*100+2,"🤖 AI table ki rows-columns pehchan raha hai…");
         grid=await sxAiGrid(canvas);
       }catch(e){grid=null}
     }
-    if(!grid)grid=sxDetectGrid(canvas);
     if(grid&&grid.rows.length>=4&&grid.rows.length<=42&&grid.cols.length>=4&&grid.cols.length<=26){
       /* Table grid found: OCR one row-band at a time — far more accurate
          on dense sheets than whole-page OCR, and words land in their cells. */
