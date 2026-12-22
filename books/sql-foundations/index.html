@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL Foundations — Free Book | ToolJaldi</title><link rel="canonical" href="https://aamirqureshiji.github.io/tooljaldi/books/sql-foundations/">
+<meta name="description" content="Complete beginner SQL course — SELECT, WHERE, JOIN, GROUP BY and more, with practice sets and games. Read free online on ToolJaldi, no sign-up.">
+<meta property="og:title" content="SQL Foundations — Free Book | ToolJaldi"><meta property="og:description" content="Complete beginner SQL course — SELECT, WHERE, JOIN, GROUP BY and more, with practice sets and games.">
+<meta property="og:type" content="book"><meta property="og:url" content="https://aamirqureshiji.github.io/tooljaldi/books/sql-foundations/">
+<meta property="og:image" content="https://aamirqureshiji.github.io/tooljaldi/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "SQL Foundations", "url": "https://aamirqureshiji.github.io/tooljaldi/books/sql-foundations/", "numberOfPages": 45, "inLanguage": "en", "isAccessibleForFree": true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>:root{--lime:#c8f169;--ink:#101820;--bg:#f7f9f2;--panel:#fff;--line:#dfe6d8;--muted:#5a6a72}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1116;--panel:#141e26;--ink:#eef4ea;--line:#26343e;--muted:#9db3ad}}
+*{box-sizing:border-box}body{margin:0;font-family:Archivo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+#bar{position:fixed;top:0;left:0;height:5px;background:var(--lime);width:0;z-index:50}
+header{position:sticky;top:0;background:var(--panel);border-bottom:2px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:40}
+header a{color:var(--ink);font-weight:800;text-decoration:none;background:var(--lime);padding:8px 12px;border-radius:999px;font-size:14px}
+header .sp{flex:1}header button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:22px 18px 70px}
+.cover{border-radius:20px;padding:30px 22px;color:#101820;margin-bottom:22px}
+.cover .em{font-size:52px}.cover h1{margin:10px 0 6px;font-size:clamp(26px,6vw,38px);line-height:1.12}.cover p{margin:4px 0;font-weight:600}
+article{font-size:18px;line-height:1.75}article p{margin:0 0 14px}
+article h2{font-size:1.45em;line-height:1.25;margin:34px 0 12px;border-bottom:3px solid var(--lime);padding-bottom:6px}
+article h3{font-size:1.15em;margin:26px 0 8px}
+article ul{margin:0 0 16px;padding-left:24px}article li{margin-bottom:7px}
+article pre{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;overflow-x:auto;font-size:.82em;line-height:1.55;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.foot{margin-top:44px;text-align:center}.foot a{display:inline-block;background:var(--lime);color:#101820;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:999px}
+.meta{color:var(--muted);font-size:14px;font-weight:600}</style></head><body>
+<div id="bar"></div>
+<header><a href="../../?tool=booklibrary">← 📚 Library</a><span class="sp"></span><span class="meta" id="pct"></span><button id="fminus" aria-label="Smaller font">A−</button><button id="fplus" aria-label="Bigger font">A+</button></header>
+<main>
+<div class="cover" style="background:linear-gradient(135deg,#38b6d3,#c8f169)"><div class="em">🗄️</div><h1>SQL Foundations</h1><p>A Complete Beginner&#x27;s Course</p><p class="meta" style="color:#33413a">Coding · 45 pages · Free on ToolJaldi</p></div>
+<article id="book">
+<h2>Sql Foundations</h2>
+<p>A Complete Beginner’s Course Built Around How Your Brain Learns Best</p>
+<h3>Welcome: How This Course Works</h3>
+<p>This isn’t a normal SQL tutorial. It’s built using every learning technique from the Study Smarter guide.</p>
+<p>Here’s how each lesson is structured:</p>
+<ul><li>Pre-Test Warm-Up — Try to answer before you read. Getting it wrong primes</li></ul>
+<pre>      your brain.</pre>
+<ul><li>Core Lesson — Learn the concept with examples and diagrams.</li><li>Active Recall Checkpoint — Close this book. Try to write the syntax from</li></ul>
+<pre>      memory.</pre>
+<ul><li>Practice Set — Problems that mix topics from this lesson and previous ones</li></ul>
+<pre>      (interleaving).</pre>
+<ul><li>Spaced Review — Questions from lessons you learned 1 day ago, 3 days ago, and</li></ul>
+<pre>      1 week ago.</pre>
+<p>The schedule: Complete one lesson per day. Each lesson takes about 25 minutes — one Pomodoro.</p>
+<p>What you need: - A Mac (any model) - Terminal app (built-in, no installation required)</p>
+<ul><li>A notebook and pen</li></ul>
+<p>Setup: Get SQL Running on Your Mac in 2 Minutes</p>
+<p>SQLite is already installed on every Mac. No downloads, no installers, no accounts.</p>
+<p>Step 1: Open Terminal Press Cmd + Space, type “Terminal”, hit Enter.</p>
+<h3>Step 2: Start SQLite</h3>
+<p>sqlite3</p>
+<p>You’ll see the sqlite&gt; prompt. You’re ready to write SQL.</p>
+<p>Step 3: Save your database (so data persists) Instead of typing just sqlite3, start with a filename:</p>
+<p>sqlite3 mydb.sqlite</p>
+<p>All tables and data you create will be saved to mydb.sqlite. Next time, run sqlite3 mydb.sqlite and everything is still there.</p>
+<p>Helpful commands inside SQLite: | Command | What it does | |—|—| | .tables | List all tables | | .schema tablename | Show how a table was created | | .mode column | Pretty-print results in columns | | .headers on | Show column names in results | | .quit | Exit SQLite | | .help | List all available commands |</p>
+<p>That’s it. One command to start, one file to save your work, zero setup.</p>
+<p>For students: SQL is the language of data. It’s used by every company, every bank, every website. Learning it now gives you a skill that cuts across every field — business, science, engineering, medicine.</p>
+<p>For parents: SQL is one of the most job-ready skills your child can learn. It’s simpler than programming but just as powerful. The concepts here build logical thinking skills that transfer to any subject.</p>
+<h3>Part Zero: SQL Games — Quick Start</h3>
+<p>Before you begin, here are some games you can play anytime during this course. Each one reinforces what you’re learning without feeling like studying.</p>
+<p>Game 1: SQL Karaoke 🎤</p>
+<p>Read these SQL keywords out loud in a dramatic voice. Seriously. It helps auditory learners.</p>
+<pre>SELECT ... FROM ... WHERE ... ORDER BY ... LIMIT</pre>
+<p>Say it like a robot. Say it like a pirate. Say it like you’re ordering food. The more ridiculous, the more it sticks.</p>
+<p>Game 2: Hand Signs ✋</p>
+<p>Make a hand sign for each keyword. Use them when you write queries.</p>
+<h3>Keyword Hand Sign</h3>
+<pre>SELECT      Both hands forward, like you’re choosing something
+FROM        Point behind you (where data comes from)
+WHERE       Two hands making a filter shape
+ORDER BY One hand moving in a descending zigzag
+LIMIT       Hold up 3 fingers (stop at 3!)
+JOIN        Interlock your fingers
+GROUP BY Both hands gathering into a pile</pre>
+<h3>Keyword Hand Sign</h3>
+<pre>HAVING      Cross your arms (rejecting bad groups)</pre>
+<p>Use these signs while reading queries. It engages muscle memory.</p>
+<p>Game 3: SQL Bingo Card 🎯</p>
+<p>As you go through the course, mark off each skill when you master it:</p>
+<pre>┌────────────────────────</pre>
+<h2>│ Sql Bingo                           │</h2>
+<pre>├──────────┬──────────┬──</pre>
+<h2>│ Select   │ Where    │ Order By │ Limit│</h2>
+<pre>│ all cols │ with AND │ DESC     │ 3 only│
+├──────────┼──────────┼──</pre>
+<h2>│ Insert   │ Update   │ Delete   │ Free│</h2>
+<pre>│ one row │ with SET │ with WHERE│SPACE│
+├──────────┼──────────┼──</pre>
+<h2>│ Join     │ Left Join│ Count    │ Group│</h2>
+<pre>│ two tables│ all rows │ total    │ _ BY│
+├──────────┼──────────┼──</pre>
+<h2>│ Having   │ Subquery │ Upper() │ Avg │</h2>
+<pre>│ filter   │ in WHERE │ text fun │ price│
+└──────────┴──────────┴──</pre>
+<p>Getting bingo = you’ve learned enough to build real projects.</p>
+<h2>Part One: Foundation</h2>
+<h2>Lesson 1: What Is a Database?</h2>
+<p>Pre-Test Warm-Up</p>
+<p>Try these before reading. Guessing is better than skipping.</p>
+<ul><li>Where does Instagram store all its photos and user data?</li><li>What’s the difference between a spreadsheet and a database?</li><li>What do you think SQL stands for?</li></ul>
+<h3>Core Lesson</h3>
+<p>A database is an organized collection of data. Think of it as a set of digital filing cabinets.</p>
+<p>A table is one drawer in that cabinet. It stores data in rows and columns.</p>
+<h3>Table: students</h3>
+<pre>┌─────┬──────────┬───────
+│ id │ name      │ grade    │ city │
+├─────┼──────────┼───────
+│ 1   │ Priya    │ 10th     │ Mumbai │
+│ 2   │ Raj      │ 11th     │ Delhi │
+│ 3   │ Anika    │ 10th     │ Pune │
+│ 4   │ David    │ 12th     │ Mumbai │
+└─────┴──────────┴───────</pre>
+<ul><li>Columns (vertical) are the categories: id, name, grade, city.</li><li>Rows (horizontal) are individual records: one student per row.</li><li>SQL (Structured Query Language) is how you talk to the database.</li></ul>
+<p>SQL commands are like verbs: - SELECT — get data - INSERT — add data - UPDATE — change data - DELETE — remove data</p>
+<h3>Active Recall Checkpoint</h3>
+<p>Without looking at the text above, answer these:</p>
+<ul><li>What are the three parts of a database? (Hint: data is stored in , which have and</li></ul>
+<pre>      ___)</pre>
+<ul><li>What does SELECT do?</li><li>What does INSERT do?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>If you had a table called books with columns id, title, author, year, draw</li></ul>
+<pre>      what 3 rows of data would look like.</pre>
+<ul><li>For each statement below, write which SQL command you’d use:</li></ul>
+<ul><li>“I want to see all my customers”</li><li>“I want to add a new product”</li><li>“I want to fix a typo in a customer’s name”</li><li>“I want to remove an old order”</li></ul>
+<h2>Lesson 2: SELECT — Getting Data Out</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If you had a table of 100 employees, how would you ask to see JUST their names?</li><li>What symbol do you think represents “all columns”?</li></ul>
+<h3>Core Lesson</h3>
+<pre>SELECT is the most common SQL command. It retrieves data from a table.</pre>
+<p>Basic syntax:</p>
+<pre>SELECT column1, column2 FROM table_name;</pre>
+<p>Get specific columns:</p>
+<pre>SELECT name, grade FROM students;</pre>
+<p>Result:</p>
+<pre>┌──────────┬──────
+│ name     │ grade│
+├──────────┼──────┤
+│ Priya    │ 10th │
+│ Raj      │ 11th │
+│ Anika    │ 10th │
+│ David    │ 12th │
+└──────────┴──────┘</pre>
+<p>Get all columns (use the wildcard *):</p>
+<pre>SELECT * FROM students;</pre>
+<p>This returns every column in the table.</p>
+<p>Sample table we’ll use throughout this course:</p>
+<h3>Table: products</h3>
+<pre>┌─────┬──────────────┬───
+│ id │ name          │ price │ stock │
+├─────┼──────────────┼───
+│ 1   │ Laptop       │ 75000 │ 15      │
+│ 2   │ Mouse        │ 500    │ 42     │
+│ 3   │ Keyboard     │ 1500   │ 28     │
+│ 4   │ Monitor      │ 12000 │ 10      │
+│ 5   │ Headphones   │ 2000   │ 35     │
+│ 6   │ USB Cable    │ 200    │ 100    │
+└─────┴──────────────┴───</pre>
+<p>Try these queries:</p>
+<p>-- Get names and prices only</p>
+<pre>SELECT name, price FROM products;</pre>
+<p>-- Get everything</p>
+<pre>SELECT * FROM products;</pre>
+<p>-- Just names</p>
+<pre>SELECT name FROM products;</pre>
+<h3>Active Recall Checkpoint</h3>
+<p>Close this book. On paper, write:</p>
+<ul><li>The syntax for SELECT (which word comes first, which comes second?)</li><li>How to select just the name and price columns</li><li>What * means in SQL</li></ul>
+<h3>Practice Set</h3>
+<p>Using the products table:</p>
+<ul><li>Write a query to get just the name of every product.</li><li>Write a query to get the name and stock of every product.</li><li>Write a query to get every column.</li><li>Interleaving challenge: In Lesson 1, you imagined a books table. Write a query</li></ul>
+<pre>      to get just the title and author from that table.</pre>
+<h3>Spaced Review (from Lesson 1)</h3>
+<ul><li>What’s the difference between a row and a column in a database table?</li><li>What SQL command would you use to add a new row?</li></ul>
+<h2>Lesson 3: WHERE — Filtering Data</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>How would you ask for “all products that cost less than 1000 rupees”?</li><li>If you wanted students only from Mumbai, what would you type?</li></ul>
+<h3>Core Lesson</h3>
+<pre>WHERE filters rows based on a condition. Only rows that match the condition are</pre>
+<p>returned.</p>
+<p>Syntax:</p>
+<pre>SELECT columns FROM table WHERE condition;</pre>
+<p>Comparison operators: - = — equals - != or &lt;&gt; — not equals - &gt; — greater than - &lt; — less than - &gt;= — greater than or equal - &lt;= — less than or equal</p>
+<p>Examples:</p>
+<p>-- Products with stock less than 20</p>
+<pre>SELECT name, stock FROM products WHERE stock &lt; 20;</pre>
+<p>-- Product named exactly &#x27;Mouse&#x27;</p>
+<pre>SELECT * FROM products WHERE name = &#x27;Mouse&#x27;;</pre>
+<p>-- Products costing more than 1000</p>
+<pre>SELECT name, price FROM products WHERE price &gt; 1000;</pre>
+<p>Text values need quotes. Numbers don’t.</p>
+<p>✅ WHERE name = &#x27;Laptop&#x27; — correct (text in quotes) ✅ WHERE price &gt; 1000 — correct (number, no quotes) ❌ WHERE name = Laptop — wrong (missing quotes) ❌ WHERE price &gt; &#x27;1000&#x27; — works but bad practice</p>
+<p>AND / OR — combining conditions:</p>
+<p>-- Products cheaper than 1000 AND in stock (stock &gt; 0)</p>
+<pre>SELECT name, price FROM products
+WHERE price &lt; 1000 AND stock &gt; 0;</pre>
+<p>-- Products that are either Laptop OR Monitor</p>
+<pre>SELECT * FROM products
+WHERE name = &#x27;Laptop&#x27; OR name = &#x27;Monitor&#x27;;</pre>
+<p>-- Products with price between 1000 AND 10000</p>
+<pre>SELECT name, price FROM products
+WHERE price &gt;= 1000 AND price &lt;= 10000;</pre>
+<p>Feynman Technique Prompt</p>
+<p>Explain to a child: “What does WHERE do in SQL?”</p>
+<p>If you can’t say it simply, re-read the section above.</p>
+<h3>Active Recall Checkpoint</h3>
+<p>Without looking:</p>
+<ul><li>Write the syntax for SELECT with WHERE.</li><li>How do you write “not equal to” in SQL?</li><li>Do you put quotes around numbers? What about text?</li><li>What keyword combines two conditions where BOTH must be true?</li></ul>
+<h3>Practice Set</h3>
+<p>Using the products table:</p>
+<ul><li>Find all products with a price less than 2000.</li><li>Find all products with stock greater than 30.</li><li>Find the product named ‘Monitor’.</li><li>Find all products with price greater than 1000 AND stock greater than 20.</li></ul>
+<ul><li>Interleaving: From the students table (Lesson 1), write a query to find all</li></ul>
+<pre>      students in 10th grade.</pre>
+<h3>Spaced Review (from Lesson 2)</h3>
+<ul><li>Write a query to get the name and price of every product.</li><li>What does SELECT * do?</li><li>What SQL command adds new data to a table?</li></ul>
+<h2>Lesson 4: ORDER BY — Sorting Results</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If you wanted products from cheapest to most expensive, how would you ask?</li><li>What English word means “arrange in order”?</li></ul>
+<h3>Core Lesson</h3>
+<pre>ORDER BY sorts your results. By default, it sorts ascending (A-Z, smallest to largest).</pre>
+<p>Syntax:</p>
+<pre>SELECT columns FROM table ORDER BY column;</pre>
+<p>Ascending (default, smallest/loudest first):</p>
+<pre>SELECT name, price FROM products ORDER BY price;</pre>
+<p>Result:</p>
+<pre>┌──────────────┬────────
+│ name         │ price │
+├──────────────┼────────┤
+│ USB Cable    │ 200    │
+│ Mouse        │ 500    │
+│ Keyboard     │ 1500   │
+│ Headphones   │ 2000   │
+│ Monitor      │ 12000 │
+│ Laptop       │ 75000 │
+└──────────────┴────────┘</pre>
+<p>Descending (largest/most expensive first):</p>
+<pre>SELECT name, price FROM products ORDER BY price DESC;</pre>
+<p>Sort by multiple columns:</p>
+<p>-- Sort by price first, then by name alphabetically</p>
+<pre>SELECT name, price FROM products ORDER BY price, name;</pre>
+<p>Combine with WHERE:</p>
+<p>-- Products under 5000, sorted cheapest first</p>
+<pre>SELECT name, price FROM products
+WHERE price &lt; 5000
+ORDER BY price;</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Write the ORDER BY syntax.</li><li>What keyword makes it sort descending?</li><li>Where does ORDER BY go — before or after WHERE?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Get all products sorted by name alphabetically.</li><li>Get all products sorted by stock, highest first.</li><li>Get all products with price over 1000, sorted cheapest first.</li><li>Get all products sorted by price ascending, and if prices are equal, by name</li></ul>
+<pre>      alphabetically.</pre>
+<ul><li>Interleaving: From the students table, find all students in 10th grade, sorted by</li></ul>
+<pre>      name.</pre>
+<h3>Spaced Review (from Lesson 3)</h3>
+<ul><li>Write a query to find all products with stock less than 25.</li><li>What’s the difference between AND and OR in a WHERE clause?</li><li>Do text values need quotes in SQL? What about numbers?</li></ul>
+<h2>Lesson 5: LIMIT and DISTINCT</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If a table has 5000 rows but you only want to see 10, how would you limit it?</li><li>If a table has many duplicate cities, how would you get just the unique cities?</li></ul>
+<h3>Core Lesson</h3>
+<pre>LIMIT restricts how many rows are returned:</pre>
+<p>-- Just the first 3 products</p>
+<pre>SELECT * FROM products LIMIT 3;</pre>
+<p>-- Most expensive product</p>
+<pre>SELECT name, price FROM products
+ORDER BY price DESC
+LIMIT 1;</pre>
+<p>-- Top 3 cheapest products</p>
+<pre>SELECT name, price FROM products
+ORDER BY price
+LIMIT 3;</pre>
+<p>DISTINCT removes duplicate values:</p>
+<p>-- Suppose we had duplicate cities in the students table</p>
+<pre>SELECT DISTINCT city FROM students;</pre>
+<p>Result (no duplicates):</p>
+<pre>┌────────
+│ city   │
+├────────┤
+│ Mumbai │
+│ Delhi │
+│ Pune   │
+└────────┘</pre>
+<p>DISTINCT with multiple columns:</p>
+<p>-- Unique combinations of city and grade</p>
+<pre>SELECT DISTINCT city, grade FROM students;</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>What does LIMIT do?</li><li>What does DISTINCT do?</li><li>If you wanted the 5 most expensive products, how would you write that?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Get the 3 cheapest products.</li><li>Get the single most expensive product’s name and price.</li><li>Get a list of unique cities from the students table (imagine it has many duplicate</li></ul>
+<pre>      cities).</pre>
+<ul><li>Interleaving: Get products with price between 1000 and 10000, sorted by price</li></ul>
+<pre>      descending, showing only 2 results.</pre>
+<ul><li>Interleaving: Find all products with stock &gt; 20, sorted by name, showing the first</li></ul>
+<pre>      3.</pre>
+<h3>Spaced Review (from Lesson 4)</h3>
+<ul><li>Write a query to get all products sorted by price ascending.</li><li>Does ORDER BY come before or after WHERE?</li><li>What keyword reverses the sort order?</li></ul>
+<p>🔥 Fun Zone: Part 1 Games Game: Spot the Bug 🔍</p>
+<p>Each query below has ONE mistake. Find it and fix it.</p>
+<p>-- Bug 1</p>
+<pre>SELECT name price FROM products;</pre>
+<p>-- Bug 2</p>
+<pre>SELECT * FROM products WHERE price &gt; &#x27;1000&#x27;;</pre>
+<p>-- Bug 3</p>
+<pre>SELECT name FROM products WHERE name = Laptop;</pre>
+<p>-- Bug 4</p>
+<pre>SELECT name, price FROM products ORDER BY PRICE;</pre>
+<p>-- Bug 5</p>
+<pre>SELECT name, stock FROM products LIMIT 3 WHERE stock &gt; 10;</pre>
+<p>Answers (no peeking): Bug 1 = missing comma between name and price. Bug 2 = quotes around 1000 (it’s a number). Bug 3 = missing quotes around ‘Laptop’ (it’s text). Bug 4 = PRICE doesn’t exist, it’s price (SQL keywords are case- insensitive but column names aren’t always). Bug 5 = LIMIT comes after WHERE, not before.</p>
+<p>Game: SQL Speedrun ⚡</p>
+<p>Start a timer. Write these queries as fast as you can. Stop the timer. Try to beat your time.</p>
+<p>Round 1: Get all products Round 2: Get just names and prices Round 3: Get products cheaper than 5000 Round 4: Get top 3 most expensive products Round 5: Get unique product price values</p>
+<p>Record your time: Round 1 ___ sec | Round 2 ___ sec | Round 3 ___ sec | Round 4 ___ sec | Round 5 ___ sec</p>
+<p>Game: Guess the Output 🎮</p>
+<p>Without running the query, guess what it returns.</p>
+<p>-- Challenge 1</p>
+<pre>SELECT name FROM products WHERE price &gt; 50000;</pre>
+<p>-- Guess: ___________</p>
+<p>-- Challenge 2</p>
+<pre>SELECT name, price FROM products ORDER BY price DESC LIMIT 2;</pre>
+<p>-- Guess: ___________</p>
+<p>-- Challenge 3</p>
+<pre>SELECT DISTINCT price FROM products ORDER BY price;</pre>
+<p>-- Guess: ___________</p>
+<p>Check your answers by running the queries in SQLite. For each wrong guess, note what you missed.</p>
+<p>Game: The WHERE Memory Challenge</p>
+<p>Cover the products table. Without looking, try to write a WHERE query that would match: 1. The cheapest product (price = 200) 2. The product with the most stock (stock = 100) 3. Products that cost more than 2000 rupees 4. Products with stock between 15 and</p>
+<p>Uncover the table. Check if your queries would work. If not, fix them.</p>
+<h2>Part Two: Data Manipulation</h2>
+<h2>Lesson 6: INSERT — Adding New Data</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>Think about the products table. How would you add a new product called</li></ul>
+<pre>      ‘Tablet’?</pre>
+<ul><li>Which SQL command do you think adds new rows?</li></ul>
+<h3>Core Lesson</h3>
+<pre>INSERT adds new rows to a table.</pre>
+<p>Syntax (specifying columns):</p>
+<pre>INSERT INTO table_name (column1, column2, column3)
+VALUES (value1, value2, value3);</pre>
+<p>Add a new product:</p>
+<pre>INSERT INTO products (name, price, stock)
+VALUES (&#x27;Tablet&#x27;, 25000, 8);</pre>
+<p>Add multiple rows at once:</p>
+<pre>INSERT INTO products (name, price, stock)</pre>
+<h2>Values</h2>
+<pre>     (&#x27;Speaker&#x27;, 3000, 20),
+     (&#x27;Webcam&#x27;, 4500, 12);</pre>
+<p>Important rules: - Text values need single quotes: &#x27;Laptop&#x27; - Numbers don’t need quotes: 75000 - The id column often fills itself (auto-increment) — don’t insert it - Column order in the INSERT must match the VALUES order</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Write the INSERT syntax.</li><li>How do you add multiple rows in one command?</li><li>Do you insert the id column? Why or why not?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Add a new product: ‘Printer’, price 8000, stock 5.</li><li>Add two new products at once: ‘Tablet’ (15000, 18) and ‘Charger’</li></ul>
+<pre>      (800, 50).</pre>
+<ul><li>Interleaving: After adding the products, write a query to see all products sorted</li></ul>
+<pre>      by price (cheapest first).</pre>
+<ul><li>Interleaving: Write a query to see just the name and stock of products with stock</li></ul>
+<pre>      less than 10.</pre>
+<h3>Spaced Review (from Lesson 5)</h3>
+<ul><li>What does LIMIT do? Write a query to get the top 3 most expensive products.</li><li>What does DISTINCT do?</li><li>Write a query to get unique grades from the students table.</li></ul>
+<h2>Lesson 7: UPDATE — Changing Existing Data</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If the price of Laptop increased to 80000, how would you change it?</li><li>What English word means “to modify existing data”?</li></ul>
+<h3>Core Lesson</h3>
+<pre>UPDATE changes existing rows. Always use WHERE with UPDATE or you’ll change</pre>
+<p>every row.</p>
+<p>Syntax:</p>
+<pre>UPDATE table_name</pre>
+<p>SET column1 = new_value1, column2 = new_value2</p>
+<pre>WHERE condition;</pre>
+<p>Change a single product’s price:</p>
+<pre>UPDATE products</pre>
+<p>SET price = 80000</p>
+<pre>WHERE name = &#x27;Laptop&#x27;;</pre>
+<p>Increase all prices by 10%:</p>
+<pre>UPDATE products
+SET price = price * 1.10;</pre>
+<p>(This increases every product’s price by 10%.)</p>
+<p>Update multiple columns:</p>
+<pre>UPDATE products</pre>
+<p>SET price = 1800, stock = 30</p>
+<pre>WHERE name = &#x27;Keyboard&#x27;;</pre>
+<h2>Âš  The Most Important Rule In Sql:</h2>
+<p>Always test your WHERE condition with SELECT first.</p>
+<p>-- Step 1: See which rows will be affected</p>
+<pre>SELECT * FROM products WHERE name = &#x27;Laptop&#x27;;</pre>
+<p>-- Step 2: If the SELECT shows the right rows, run UPDATE</p>
+<pre>UPDATE products SET price = 80000 WHERE name = &#x27;Laptop&#x27;;</pre>
+<p>Without WHERE, this happens:</p>
+<pre>UPDATE products SET price = 0;             -- ALL products now cost 0 😱</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Write the UPDATE syntax.</li><li>What happens if you forget the WHERE clause?</li><li>What’s the one rule you should always follow before running UPDATE?</li></ul>
+<h3>Practice Set</h3>
+<p>Using the products table (with the new products you added in Lesson 6):</p>
+<ul><li>Change the price of Mouse to 600.</li><li>Increase the stock of USB Cable by 50.</li><li>Change the name of ‘Speaker’ to ‘Bluetooth Speaker’.</li><li>Interleaving: After updating, write a query to see all products with stock less than</li></ul>
+<pre>      15.</pre>
+<ul><li>Interleaving: Sort all products by name and show just the first 5.</li></ul>
+<h3>Spaced Review (from Lesson 6)</h3>
+<ul><li>Write the INSERT syntax.</li><li>How do you add multiple rows at once?</li><li>True or false: You should include the id column in your INSERT.</li></ul>
+<h2>Lesson 8: DELETE — Removing Data</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>How would you remove a product that’s discontinued?</li><li>What’s the risk of using DELETE?</li></ul>
+<h3>Core Lesson</h3>
+<pre>DELETE removes rows from a table. Same warning as UPDATE — always use
+WHERE.</pre>
+<p>Syntax:</p>
+<pre>DELETE FROM table_name WHERE condition;</pre>
+<p>Remove a specific product:</p>
+<pre>DELETE FROM products WHERE name = &#x27;USB Cable&#x27;;</pre>
+<p>Remove all products with zero stock:</p>
+<pre>DELETE FROM products WHERE stock = 0;</pre>
+<p>âš  Without WHERE:</p>
+<pre>DELETE FROM products;         -- Deletes ALL rows. Table is now empty.</pre>
+<pre>DELETE vs DROP: - DELETE removes rows (table structure stays) - DROP removes the</pre>
+<p>entire table (structure and all)</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Write the DELETE syntax.</li><li>What happens if you run DELETE without WHERE?</li><li>What’s the difference between DELETE and DROP?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Delete the product named ‘USB Cable’.</li><li>Delete all products with stock less than 5.</li></ul>
+<ul><li>Interleaving: After deleting, show all remaining products sorted by stock (highest</li></ul>
+<pre>      first).</pre>
+<ul><li>Interleaving: Show the top 3 most expensive remaining products.</li></ul>
+<h3>Spaced Review (from Lesson 7)</h3>
+<ul><li>Write a query to update the price of ‘Monitor’ to 11000.</li><li>What’s the most important rule before running UPDATE?</li><li>If you run UPDATE without WHERE, what happens to the data?</li></ul>
+<h2>Lesson 9: CREATE TABLE — Building Your Own</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If you wanted to create a table to store your movie collection, what columns would</li></ul>
+<pre>      it need?</pre>
+<ul><li>What do you think “data type” means in SQL?</li></ul>
+<h3>Core Lesson</h3>
+<pre>CREATE TABLE defines a new table and its columns. Each column needs a name and a</pre>
+<p>data type.</p>
+<p>Common data types:</p>
+<pre>Type       What it stores    Example
+INTEGER Whole numbers        42, -5, 0
+TEXT       Words and text    ‘Laptop’, ‘Mumbai’
+REAL       Decimal numbers 19.99, 3.14
+DATE       Dates             ‘2024-01-15’
+BOOLEAN True/False           TRUE, FALSE</pre>
+<p>Syntax:</p>
+<pre>CREATE TABLE table_name (
+    column1 data_type,
+    column2 data_type,
+    column3 data_type
+);</pre>
+<p>Create a simple table:</p>
+<pre>CREATE TABLE movies (
+    id INTEGER,
+    title TEXT,
+    year INTEGER,</pre>
+<pre>       rating REAL
+);</pre>
+<p>Add constraints (rules for the data):</p>
+<pre>CREATE TABLE movies (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    year INTEGER DEFAULT 2024,
+    rating REAL CHECK(rating &gt;= 0 AND rating &lt;= 10)
+);</pre>
+<ul><li>PRIMARY KEY — unique identifier for each row</li><li>NOT NULL — column can’t be empty</li><li>DEFAULT — value to use if none is provided</li><li>CHECK — validates the data (e.g., rating between 0 and 10)</li></ul>
+<p>Memory Palace: SQL Data Types</p>
+<p>Use a Memory Palace to remember the five main data types.</p>
+<p>Route: Your kitchen. 1. Counter: INTEGER — imagine a stack of whole apples (no halves allowed) 2. Stove: TEXT — a book boiling in a pot, words bubbling up 3. Sink: REAL — a half-filled glass of water (decimal, not whole) 4. Fridge: DATE — a calendar magnet on the fridge door 5. Cabinet: BOOLEAN — a light switch (ON/OFF, TRUE/</p>
+<h2>False)</h2>
+<p>Walk through your kitchen. At each spot, recall the data type and what it stores.</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Write the CREATE TABLE syntax.</li><li>Name 4 data types and what they store.</li><li>What does PRIMARY KEY mean?</li><li>What does NOT NULL mean?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Create a table called employees with columns: id (INTEGER), name (TEXT),</li></ul>
+<pre>        department (TEXT), salary (REAL).</pre>
+<ul><li>Create a table called reviews with columns: id (INTEGER PRIMARY KEY),</li></ul>
+<pre>        product_id (INTEGER), rating (INTEGER), comment (TEXT).</pre>
+<ul><li>Interleaving: After creating the employees table, insert 3 employees of your</li></ul>
+<pre>        choice.</pre>
+<ul><li>Interleaving: Write a query to see all employees, sorted by salary from highest to</li></ul>
+<pre>        lowest.</pre>
+<h3>Spaced Review (from Lesson 8)</h3>
+<ul><li>Write a query to delete a product named ‘Old Product’.</li><li>What’s the difference between DELETE and DROP?</li><li>What safety step should you always take before DELETE?</li></ul>
+<p>🔥 Fun Zone: Part 2 Games Game: Query Builder — Physical Edition</p>
+<p>Write each of these SQL keywords on separate pieces of paper:</p>
+<pre>SELECT name price stock FROM products WHERE &gt; &lt; = 500 1000 &#x27;Mouse&#x27; INSERT</pre>
+<h2>Into Products Values Update Set Delete From Create Table</h2>
+<p>Solo mode: Shuffle them. Pick 5 random pieces. Try to form a valid SQL query from just those pieces.</p>
+<p>Two-player mode (with a friend or parent): One player picks 5-7 pieces and arranges them into a valid query. The other player has to say what the query does in plain English.</p>
+<h3>Example: SELECT name FROM products WHERE price &lt; 1000 → “Get the names</h3>
+<p>of products that cost less than 1000 rupees.”</p>
+<p>Game: Speed Builder ⏱️</p>
+<p>Read the request. Race to write the SQL. Time yourself.</p>
+<ul><li>Add a new product: &#x27;Pencil&#x27;, price 10, stock 200</li></ul>
+<pre>   Time: ___</pre>
+<ul><li>Increase the price of &#x27;Laptop&#x27; by 5000</li></ul>
+<pre>   Time: ___</pre>
+<ul><li>Delete all products with zero stock (make sure it&#x27;s safe!)</li></ul>
+<pre>   Time: ___</pre>
+<ul><li>Create a table called &#x27;employees&#x27; with columns: id, name, salary</li></ul>
+<pre>   Time: ___</pre>
+<ul><li>Add 3 employees at once in a single INSERT</li></ul>
+<pre>   Time: ___</pre>
+<p>Challenge mode: Try to write all 5 queries in under 60 seconds.</p>
+<p>Game: The Accidental DELETE — A Horror Story 😱</p>
+<p>Read this story, then answer the questions:</p>
+<pre>     Riya had a table called customers with 10,000 rows. She wanted to remove
+     one customer named ‘Test User’. She typed:</pre>
+<pre>     DELETE FROM customers;</pre>
+<pre>     She forgot the WHERE clause. All 10,000 customers were gone. Her boss
+     didn’t notice for 3 days. Riya had to restore from a backup that was 2
+     weeks old. She lost 500 new customer records.</pre>
+<p>Questions: 1. What should Riya have typed instead? 2. What safety step should she have taken first? (Hint: it starts with SELECT) 3. If backups didn’t exist, how could Riya have prepared for this? (Hint: what keyword automatically creates backups?)</p>
+<p>The real lesson: Always test your WHERE with SELECT first. Always have backups. This really happens — it’s called a “DELETE without WHERE” and it’s one of the most common SQL disasters.</p>
+<p>Game: Make Your Own Database</p>
+<p>Design a database for something you care about. Here are ideas:</p>
+<pre>Interest     Table Ideas</pre>
+<p>Video games games(name, genre, platform, hours_played)</p>
+<pre>Movies       movies(title, director, year, rating, watched)
+Music        albums(title, artist, year, songs, rating)
+Sports       players(name, team, position, goals)
+Recipes      recipes(name, cuisine, prep_time, difficulty)
+Pokemon      pokemon(name, type, hp, attack)</pre>
+<p>Do this: 1. CREATE TABLE for your collection 2. INSERT 5-10 items you own or like 3. Write SELECT queries to find specific things 4. UPDATE an item (change a rating, fix a typo) 5. DELETE something you don’t like anymore</p>
+<p>This is the most effective way to learn. You’re more likely to remember SQL when it’s about your actual interests.</p>
+<h2>Part Three: Relationships</h2>
+<h2>Lesson 10: JOINs — Connecting Tables</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If customer information is in one table and orders are in another, how do you</li></ul>
+<pre>      connect them?</pre>
+<ul><li>What do you think a “foreign key” is?</li></ul>
+<h3>Core Lesson</h3>
+<pre>JOINs combine data from two tables based on a common column.</pre>
+<p>Why JOIN? Real databases don’t put everything in one table. Data is organized to avoid repetition.</p>
+<p>Two tables we’ll use:</p>
+<pre>Table: customers                Table: orders
+┌─────┬──────────┬───────
+│ id │ name      │ city │       │ id │ customer_id │ product
+├─────┼──────────┼───────
+│ 1   │ Priya    │ Mumbai│      │ 101 │ 1           │ Laptop
+│ 2   │ Raj      │ Delhi │      │ 102 │ 3           │ Mouse
+│ 3   │ Anika    │ Pune │       │ 103 │ 1           │ Keyboar
+│ 4   │ David    │ Mumbai│      │ 104 │ 2           │ Monitor
+└─────┴──────────┴───────
+                                └─────┴───────</pre>
+<p>Notice: orders.customer_id refers to customers.id. That’s the foreign key.</p>
+<p>INNER JOIN — only matching rows:</p>
+<pre>SELECT customers.name, orders.product, orders.amount
+FROM customers
+INNER JOIN orders ON customers.id = orders.customer_id;</pre>
+<p>Result:</p>
+<pre>┌──────────┬──────────┬──
+│ name     │ product │ amount │
+├──────────┼──────────┼──
+│ Priya    │ Laptop   │ 75000 │
+│ Anika    │ Mouse    │ 500    │
+│ Priya    │ Keyboard │ 1500   │
+│ Raj      │ Monitor │ 12000 │
+│ Anika    │ Headphone│ 2000   │
+└──────────┴──────────┴──</pre>
+<p>David has no orders, so he doesn’t appear.</p>
+<p>LEFT JOIN — all rows from left table, even if no match:</p>
+<pre>SELECT customers.name, orders.product, orders.amount
+FROM customers
+LEFT JOIN orders ON customers.id = orders.customer_id;</pre>
+<p>Result:</p>
+<pre>┌──────────┬──────────┬──
+│ name     │ product │ amount │
+├──────────┼──────────┼──
+│ Priya    │ Laptop   │ 75000 │
+│ Raj      │ Monitor │ 12000 │
+│ Anika    │ Mouse    │ 500    │
+│ Anika    │ Headphone│ 2000   │
+│ David    │ NULL     │ NULL   │
+└──────────┴──────────┴──</pre>
+<p>David appears with NULL values — he has no orders, but we still see him.</p>
+<p>Aliases — shorter names for tables:</p>
+<pre>SELECT c.name, o.product, o.amount
+FROM customers c
+INNER JOIN orders o ON c.id = o.customer_id;</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>What does a JOIN do?</li><li>What’s the difference between INNER JOIN and LEFT JOIN?</li><li>What does ON mean in a JOIN?</li></ul>
+<h3>Practice Set</h3>
+<p>Using customers and orders:</p>
+<ul><li>Write a query using INNER JOIN to show customer names and their order</li></ul>
+<pre>      amounts.</pre>
+<ul><li>Write a query using LEFT JOIN to show all customers including those without</li></ul>
+<pre>      orders.</pre>
+<ul><li>Interleaving: Sort the results from query 1 by amount, highest first.</li><li>Interleaving: Using the products table from earlier, write a SELECT query to</li></ul>
+<pre>      find products with price greater than 5000.</pre>
+<h3>Spaced Review (from Lesson 9)</h3>
+<ul><li>What data type would you use to store a price?</li><li>What does PRIMARY KEY do?</li></ul>
+<ul><li>Create a table called students with columns: id, name, grade, city.</li></ul>
+<h2>Lesson 11: More JOINs and Table Relationships</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>What kind of JOIN shows ALL rows from both tables, even if there’s no match?</li><li>Can you JOIN more than two tables?</li></ul>
+<h3>Core Lesson</h3>
+<p>FULL OUTER JOIN — all rows from both tables:</p>
+<pre>SELECT customers.name, orders.product
+FROM customers
+FULL OUTER JOIN orders ON customers.id = orders.customer_id;</pre>
+<p>Every customer appears (even those without orders). Every order appears (even if customer_id doesn’t match).</p>
+<p>Most databases use FULL JOIN or FULL OUTER JOIN. SQLite doesn’t support it directly — you can simulate it with LEFT JOIN + UNION.</p>
+<pre>JOINing three tables:</pre>
+<pre>SELECT c.name, o.product, o.amount
+FROM customers c</pre>
+<p>INNER JOIN orders o ON c.id = o.customer_id</p>
+<pre>INNER JOIN products p ON o.product = p.name;</pre>
+<p>Types of table relationships: - One-to-One: One customer has one profile (rare) - One-to-Many: One customer has many orders (most common) - Many-to-Many: Many students take many courses (needs a join table)</p>
+<p>Feynman Technique Prompt</p>
+<p>Explain in plain language: “What’s the difference between INNER JOIN and LEFT</p>
+<pre>JOIN?”</pre>
+<p>Imagine you have two lists: students and their test scores.</p>
+<ul><li>INNER JOIN: Shows only students who took the test.</li><li>LEFT JOIN: Shows ALL students, even those who didn’t take the test. The</li></ul>
+<pre>      ones who didn’t take it show blank scores.</pre>
+<h3>Practice Set</h3>
+<ul><li>Using customers and orders, write a LEFT JOIN query that shows every</li></ul>
+<pre>      customer, their orders, and the amounts. Sort by amount descending.</pre>
+<ul><li>Interleaving: In the result of query 1, what would David’s order and amount</li></ul>
+<pre>      show as?</pre>
+<ul><li>Interleaving: From the products table, list products with stock between 20 and</li></ul>
+<pre>      40, sorted by name.</pre>
+<h3>Spaced Review (from Lesson 10)</h3>
+<ul><li>What keyword connects two tables in a JOIN?</li><li>Write an INNER JOIN query to connect customers and orders.</li><li>If a customer has no orders, will they appear in an INNER JOIN result?</li></ul>
+<p>🔥 Fun Zone: Part 3 Games Game: JOIN Detective 🕵</p>
+<p>You’re a detective. The customers and orders tables are your case files. Use SQL to crack these cases:</p>
+<p>Case 1: The Missing Customer &gt; There’s a customer in the customers table who has never placed an order. Find them.</p>
+<p>Case 2: The Big Spender &gt; One customer has spent more than anyone else. Who is it and how much did they spend?</p>
+<p>Case 3: The Repeat Customer &gt; Someone has placed more than one order. Find their name and how many orders they placed.</p>
+<p>Case 4: The Empty Order &gt; An order exists with customer_id that doesn’t match any customer. Can LEFT JOIN help you find it?</p>
+<p>Game: INNER vs LEFT — The Coffee Shop ☕</p>
+<p>Imagine a coffee shop database:</p>
+<pre>customers                 orders
+┌─────┬──────────       ┌───
+│ id │ name      │       │ id │ customer_id │ drink         │
+├─────┼──────────┤       ├───
+│ 1   │ Ali      │       │ 101 │ 1           │ Latte        │
+│ 2   │ Bella    │       │ 102 │ 1           │ Cappuccino   │
+│ 3   │ Chen     │       │ 103 │ 3           │ Espresso     │</pre>
+<pre>│ 4   │ Dana     │       └─────┴───────
+└─────┴──────────┘</pre>
+<p>Quiz: For each query, guess the output:</p>
+<p>-- Q1: INNER JOIN customers + orders</p>
+<pre>SELECT customers.name, orders.drink
+FROM customers
+INNER JOIN orders ON customers.id = orders.customer_id;</pre>
+<p>Guess the output:</p>
+<p>_____________________ _____________________ _____________________</p>
+<p>-- Q2: LEFT JOIN customers + orders</p>
+<pre>SELECT customers.name, orders.drink
+FROM customers
+LEFT JOIN orders ON customers.id = orders.customer_id;</pre>
+<p>Guess the output:</p>
+<p>_____________________ _____________________ _____________________ _____________________</p>
+<p>Answer: Q1 shows 3 rows (Ali×2, Chen×1). Q2 shows 4 rows (Ali×2, Bella=NULL, Chen×1, Dana=NULL).</p>
+<p>The rule of thumb: INNER JOIN = “only people who done something.” LEFT</p>
+<pre>JOIN = “everyone, even if they did nothing.”</pre>
+<p>Game: JOIN Bingo 🎲</p>
+<p>Write a query for each square. Complete a row, column, or diagonal to win.</p>
+<pre>┌─────────────────────┬──
+│ INNER JOIN two      │ LEFT JOIN and show │ JOIN three          │
+│ tables with ON      │ NULL values         │ tables             │
+├─────────────────────┼──
+│ Use table alias     │ JOIN with WHERE     │ JOIN with ORDER BY │
+│ (c.name, o.amount) │ filter               │ and LIMIT          │
+├─────────────────────┼──
+│ Find customers      │ Find customers      │ Show customer name,│
+│ with NO orders      │ with exactly 1      │ order count, and   │
+│                     │ order               │ total spent        │
+└─────────────────────┴──</pre>
+<h2>Part Four: Analysis</h2>
+<h2>Lesson 12: Aggregate Functions — COUNT, SUM, AVG</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>How would you count how many products are in the table?</li><li>How would you find the average price of all products?</li><li>How would you find the total value of all products in stock?</li></ul>
+<h3>Core Lesson</h3>
+<p>Aggregate functions perform calculations across multiple rows and return a single value.</p>
+<p>COUNT — number of rows:</p>
+<pre>SELECT COUNT(*) FROM products;</pre>
+<p>-- Result: 6 (or however many rows exist)</p>
+<pre>SELECT COUNT(*) FROM products WHERE price &gt; 1000;</pre>
+<p>-- Result: 4</p>
+<p>SUM — total of a numeric column:</p>
+<pre>SELECT SUM(price) FROM products;</pre>
+<p>-- Result: 91200 (total of all prices)</p>
+<pre>SELECT SUM(stock) FROM products WHERE price &gt; 1000;</pre>
+<p>-- Result: 73 (total stock of expensive products)</p>
+<p>AVG — average of a numeric column:</p>
+<pre>SELECT AVG(price) FROM products;</pre>
+<p>-- Result: 15200 (average price)</p>
+<p>MIN and MAX — smallest and largest:</p>
+<pre>SELECT MIN(price), MAX(price) FROM products;</pre>
+<p>-- Result: 200, 75000</p>
+<p>Combine with column names:</p>
+<pre>SELECT
+    COUNT(*) AS total_products,
+    AVG(price) AS average_price,
+    MAX(price) AS most_expensive
+FROM products;</pre>
+<p>AS gives the result column a readable name (alias).</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>What does COUNT(*) do?</li><li>What function finds the average?</li><li>What does AS do in a query?</li><li>Name all 5 aggregate functions covered.</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Count how many products have stock greater than 20.</li><li>Find the average price of all products.</li><li>Find the total stock of all products combined.</li><li>Find the cheapest product price and the most expensive product price in one</li></ul>
+<pre>      query.</pre>
+<ul><li>Interleaving: After finding the average price, write a query to find all products</li></ul>
+<pre>      with price above that average. (Hint: You’ll need two queries, or a subquery
+      from Lesson 14.)</pre>
+<h3>Spaced Review (from Lesson 11)</h3>
+<ul><li>Write a LEFT JOIN query to show all customers and their orders.</li><li>If you JOIN three tables, how many ON clauses do you need?</li><li>What’s the difference between INNER JOIN and FULL OUTER JOIN?</li></ul>
+<h2>Lesson 13: GROUP BY — Organizing Results</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If you wanted to count how many products are in each price category, how would</li></ul>
+<pre>      you group them?</pre>
+<ul><li>What SQL keyword do you think “groups” rows?</li></ul>
+<h3>Core Lesson</h3>
+<pre>GROUP BY groups rows that have the same value in a column, so you can run aggregate</pre>
+<p>functions on each group.</p>
+<p>Without GROUP BY, COUNT gives one total:</p>
+<pre>SELECT COUNT(*) FROM products;</pre>
+<p>-- Total products: 6</p>
+<p>With GROUP BY, COUNT gives per-category totals:</p>
+<p>-- Let&#x27;s add a category column first -- Imagine products have a category: Electronics, Accessories, etc.</p>
+<pre>SELECT category, COUNT(*)
+FROM products
+GROUP BY category;</pre>
+<pre>┌──────────────┬─────────
+│ category     │ COUNT(*) │
+├──────────────┼─────────
+│ Accessories │ 3         │
+│ Electronics │ 2         │
+│ Peripherals │ 1         │
+└──────────────┴─────────</pre>
+<pre>GROUP BY with other aggregates:</pre>
+<pre>SELECT category, AVG(price) AS avg_price
+FROM products
+GROUP BY category;</pre>
+<pre>GROUP BY with WHERE — WHERE comes first:</pre>
+<pre>SELECT category, COUNT(*)
+FROM products
+WHERE price &gt; 1000
+GROUP BY category;</pre>
+<pre>HAVING — filtering groups (WHERE filters rows, HAVING filters groups):</pre>
+<pre>SELECT category, COUNT(*) AS product_count
+FROM products
+GROUP BY category
+HAVING product_count &gt;= 2;</pre>
+<p>-- Only categories with 2 or more products</p>
+<p>The order of clauses:</p>
+<pre>SELECT       -- 3. Which columns to show
+FROM         -- 1. Which table
+WHERE        -- 2. Filter rows
+GROUP BY     -- 4. Group rows
+HAVING       -- 5. Filter groups
+ORDER BY     -- 6. Sort results
+LIMIT;       -- 7. Limit rows</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>What does GROUP BY do?</li><li>What’s the difference between WHERE and HAVING?</li><li>Write the complete order of SQL clauses (from first to last).</li><li>Can you use aggregate functions without GROUP BY?</li></ul>
+<h3>Practice Set</h3>
+<p>Using the products table (imagine it has a category column):</p>
+<ul><li>Count how many products are in each category.</li><li>Find the average price for each category.</li><li>Find categories where the average price is greater than 5000.</li><li>Interleaving: Show categories with at least 2 products, sorted by average price</li></ul>
+<pre>      descending.</pre>
+<ul><li>Interleaving: From the orders table, count how many orders each customer has</li></ul>
+<pre>      placed.</pre>
+<h3>Spaced Review (from Lesson 12)</h3>
+<ul><li>What does COUNT(*) return?</li><li>What function finds the total of a column?</li><li>Write a query to find the average price of products with stock greater than 10.</li></ul>
+<h2>Lesson 14: Subqueries — Queries Inside Queries</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>What if you needed to find products priced above the average — in one query?</li><li>Can you put a SELECT statement inside another SELECT statement?</li></ul>
+<h3>Core Lesson</h3>
+<p>A subquery is a SELECT statement inside another SQL statement. It lets you use the result of one query in another.</p>
+<p>Subquery in WHERE:</p>
+<p>-- Find all products priced above average</p>
+<pre>SELECT name, price
+FROM products
+WHERE price &gt; (SELECT AVG(price) FROM products);</pre>
+<p>The inner query (SELECT AVG(price) FROM products) runs first, giving one number. Then the outer query uses that number.</p>
+<p>Subquery returning multiple values:</p>
+<p>-- Find customers who have placed orders</p>
+<pre>SELECT name FROM customers
+WHERE id IN (SELECT DISTINCT customer_id FROM orders);</pre>
+<p>IN checks if a value is in the list returned by the subquery.</p>
+<p>Subquery in SELECT:</p>
+<p>-- Show each product with the average price</p>
+<pre>SELECT
+    name,
+    price,
+    (SELECT AVG(price) FROM products) AS avg_price
+FROM products;</pre>
+<p>Subquery in FROM:</p>
+<p>-- Treat a subquery result as a temporary table</p>
+<pre>SELECT * FROM (
+    SELECT name, price, price * 1.18 AS price_with_tax
+    FROM products</pre>
+<p>)</p>
+<pre>WHERE price_with_tax &gt; 5000;</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>What is a subquery?</li><li>Where can you place a subquery (name three places)?</li><li>What does the IN operator do in a subquery?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Find all products with a price greater than the average price.</li><li>Find all products with stock less than the average stock.</li><li>Find customers who have NOT placed any orders (hint: use NOT IN with a</li></ul>
+<pre>     subquery).</pre>
+<ul><li>Interleaving: Show the names and prices of products priced above average, sorted</li></ul>
+<pre>     by price descending, showing only the top 3.</pre>
+<h3>Spaced Review (from Lesson 13)</h3>
+<ul><li>Write a query to count products in each category.</li><li>What’s the difference between WHERE and HAVING?</li><li>In what order do SQL clauses execute?</li></ul>
+<h2>Lesson 15: String Functions and Date Functions</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>How would you convert a product name to all uppercase?</li><li>How would you extract just the year from a date column?</li></ul>
+<h3>Core Lesson</h3>
+<p>String functions (for TEXT columns):</p>
+<h3>-- UPPER and LOWER</h3>
+<pre>SELECT UPPER(name) FROM products;             -- &#x27;LAPTOP&#x27;, &#x27;MOUSE&#x27;, etc.
+SELECT LOWER(name) FROM products;             -- &#x27;laptop&#x27;, &#x27;mouse&#x27;, etc.</pre>
+<p>-- LENGTH — how many characters</p>
+<pre>SELECT name, LENGTH(name) FROM products;</pre>
+<p>-- &#x27;Laptop&#x27; → 6, &#x27;Mouse&#x27; → 5</p>
+<p>-- SUBSTR — extract part of a string</p>
+<pre>SELECT SUBSTR(name, 1, 3) FROM products;</pre>
+<p>-- &#x27;Laptop&#x27; → &#x27;Lap&#x27;, &#x27;Mouse&#x27; → &#x27;Mou&#x27;</p>
+<p>-- CONCATENATION — joining strings</p>
+<pre>SELECT name || &#x27; costs Rs.&#x27; || price FROM products;</pre>
+<p>-- &#x27;Laptop costs Rs.75000&#x27;</p>
+<p>Date functions (for DATE columns):</p>
+<p>-- Get current date</p>
+<pre>SELECT DATE(&#x27;now&#x27;);</pre>
+<p>-- &#x27;2025-01-15&#x27;</p>
+<p>-- Extract parts</p>
+<pre>SELECT STRFTIME(&#x27;%Y&#x27;, order_date) AS year FROM orders;
+SELECT STRFTIME(&#x27;%m&#x27;, order_date) AS month FROM orders;</pre>
+<p>-- Date arithmetic</p>
+<pre>SELECT DATE(order_date, &#x27;+7 days&#x27;) AS one_week_later FROM orders;</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>What function converts text to uppercase?</li><li>What operator joins strings together in SQL?</li><li>What function returns the number of characters in a string?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Show product names in uppercase and their lengths.</li><li>Show product names and the first 3 characters of each name.</li><li>Show a sentence for each product: “[NAME] costs Rs.[PRICE]” (use</li></ul>
+<pre>      concatenation).</pre>
+<ul><li>Interleaving: Show just the product names that are longer than 5 characters.</li><li>Interleaving: Find the most expensive product, then show its name in uppercase.</li></ul>
+<h3>Spaced Review (from Lesson 14)</h3>
+<ul><li>Write a query with a subquery to find products priced above average.</li><li>What operator checks if a value is in a subquery’s result?</li><li>Can you use a subquery inside a SELECT clause?</li></ul>
+<p>🔥 Fun Zone: Part 4 Games Game: Story Mode — The Great Bakery Heist</p>
+<p>Solve a mystery using SQL. Write each query before moving to the next step.</p>
+<p>Setup: Someone stole 10,000 rupees from the bakery. You have these tables:</p>
+<pre>employees                          sales
+┌─────┬──────────┬───────
+│ id │ name      │ role     │     │ id │ employee_id │ amoun
+├─────┼──────────┼───────
+│ 1   │ Priya    │ Cashier │      │ 101 │ 2           │ 5000
+│ 2   │ Raj      │ Baker    │     │ 102 │ 4           │ 3000
+│ 3   │ Anika    │ Cashier │      │ 103 │ 1           │ 2000
+│ 4   │ David    │ Manager │      │ 104 │ 2           │ 4000
+└─────┴──────────┴───────
+                                    │ 106 │ 4           │ 2500   │
+                                    └─────┴──────</pre>
+<p>Step 1: Count total sales for each employee.</p>
+<p>-- Your query:</p>
+<h3>Step 2: What’s the average sale amount per employee?</h3>
+<p>-- Your query:</p>
+<p>Step 3: Which employee has the highest total sales? This should tell you who handled the most money.</p>
+<p>-- Your query:</p>
+<h3>Step 4: The thief is the employee whose total sales are above the average of ALL</h3>
+<p>employees. Use a subquery.</p>
+<p>-- Your query (hint: HAVING + subquery):</p>
+<p>Step 5: List the thief’s name and role.</p>
+<p>-- Your query (hint: JOIN your result from Step 4 with employees):</p>
+<p>Answer: David (Manager) — he had the highest total sales and was above the average. But wait… that doesn’t mean he’s guilty! Real data analysis doesn’t prove guilt — it just shows patterns. SQL gives you facts. You decide what they mean.</p>
+<p>Game: GROUP BY vs HAVING — The Playground Analogy</p>
+<p>Read this analogy, then answer the questions:</p>
+<pre>     Imagine a school playground. Students are playing in different areas: the
+     swings, the slide, the sandbox, the field.</pre>
+<pre>     WHERE is like saying: “Only count students who are wearing blue
+     shirts.” It filters BEFORE grouping.</pre>
+<pre>     GROUP BY is like saying: “Now count how many students are in each
+     area.”</pre>
+<pre>     HAVING is like saying: “Only show me areas with more than 5
+     students.” It filters AFTER grouping.</pre>
+<p>Quiz: Match each SQL query to its playground equivalent:</p>
+<h3>-- Query A</h3>
+<pre>SELECT area, COUNT(*) FROM playground GROUP BY area HAVING COUNT(*) &gt; 5;</pre>
+<h3>-- Query B</h3>
+<pre>SELECT area, COUNT(*) FROM playground WHERE shirt_color = &#x27;blue&#x27; GROUP BY a</pre>
+<h3>-- Query C</h3>
+<pre>SELECT area, COUNT(*) FROM playground WHERE shirt_color = &#x27;blue&#x27; GROUP BY a</pre>
+<p>Playground equivalents: 1. “Count blue-shirt students in each area, but only show areas where there are more than 5 blue-shirt students.” 2. “Show me only areas with more than 5 students total.” 3. “Count blue-shirt students in each area.”</p>
+<p>Match: A=, B=, C=__</p>
+<p>Game: SQL Pictionary 🎨</p>
+<p>Draw what these queries do. Use stick figures. No SQL allowed — only drawings.</p>
+<pre>Query 1: SELECT * FROM fridge WHERE expired = TRUE;</pre>
+<pre>Query 2: SELECT name FROM students ORDER BY height DESC LIMIT 3;</pre>
+<p>Query 3: SELECT city, COUNT(*) FROM students GROUP BY city HAVING COUNT(*)</p>
+<p>Show your drawings to someone. Can they guess what the query does?</p>
+<p>Game: The Subquery Song 🎵</p>
+<p>Sing this to any tune you know:</p>
+<p>🎵 A subquery, a subquery Is a SELECT inside another query It runs first, then the outer one Together they get the job done! 🎵</p>
+<p>🎵 In WHERE, in FROM, in SELECT too A subquery works for me and you It finds the average, then compares And finds the products beyond compare! 🎵</p>
+<p>Silly? Yes. Will you forget what a subquery is? No.</p>
+<h2>Part Five: The Complete System</h2>
+<h2>Lesson 16: Putting It All Together — A Real Project</h2>
+<p>Pre-Test Warm-Up</p>
+<p>Before starting, review these concepts: 1. How do you JOIN two tables? 2. What does</p>
+<pre>GROUP BY do? 3. How do you filter groups with HAVING?</pre>
+<p>The Project: Library Management System</p>
+<p>You’re building a small library database. Here are the tables:</p>
+<pre>CREATE TABLE members (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    join_date DATE
+);</pre>
+<pre>CREATE TABLE books (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    author TEXT,
+    year INTEGER,
+    copies INTEGER DEFAULT 1
+);</pre>
+<pre>CREATE TABLE loans (
+    id INTEGER PRIMARY KEY,
+    member_id INTEGER,
+    book_id INTEGER,
+    loan_date DATE,</pre>
+<pre>     return_date DATE,
+     FOREIGN KEY (member_id) REFERENCES members(id),
+     FOREIGN KEY (book_id) REFERENCES books(id)
+);</pre>
+<h3>Step 1: Add data</h3>
+<p>Insert these members:</p>
+<pre>INSERT INTO members (name, join_date) VALUES</pre>
+<p>(&#x27;Priya Sharma&#x27;, &#x27;2024-01-15&#x27;), (&#x27;Raj Patel&#x27;, &#x27;2024-03-01&#x27;), (&#x27;Anika Singh&#x27;, &#x27;2024-06-10&#x27;),</p>
+<pre>(&#x27;David John&#x27;, &#x27;2024-09-20&#x27;);</pre>
+<p>Insert these books:</p>
+<pre>INSERT INTO books (title, author, year, copies) VALUES</pre>
+<p>(&#x27;The Great Gatsby&#x27;, &#x27;F. Scott Fitzgerald&#x27;, 1925, 3), (&#x27;To Kill a Mockingbird&#x27;, &#x27;Harper Lee&#x27;, 1960, 2), (&#x27;1984&#x27;, &#x27;George Orwell&#x27;, 1949, 4),</p>
+<pre>(&#x27;Pride and Prejudice&#x27;, &#x27;Jane Austen&#x27;, 1813, 2);</pre>
+<p>Insert these loans:</p>
+<pre>INSERT INTO loans (member_id, book_id, loan_date, return_date) VALUES</pre>
+<p>(1, 1, &#x27;2024-10-01&#x27;, &#x27;2024-10-15&#x27;),</p>
+<h2>(2, 3, &#x27;2024-10-05&#x27;, Null),</h2>
+<p>(3, 2, &#x27;2024-10-10&#x27;, &#x27;2024-10-20&#x27;),</p>
+<h2>(1, 4, &#x27;2024-10-12&#x27;, Null), (4, 1, &#x27;2024-10-15&#x27;, Null);</h2>
+<h3>Practice: Answer These Questions</h3>
+<p>Use everything you’ve learned. Write the SQL query for each question.</p>
+<p>Basic queries: 1. List all book titles and authors. 2. Show all members who joined after March 1, 2024. 3. Count how many books we have total (sum all copies).</p>
+<pre>JOIN queries: 4. Show each member name and the titles of books they’ve borrowed.</pre>
+<ul><li>Show all members, including those who haven’t borrowed anything (LEFT JOIN).</li><li>Show each book title and how many times it has been loaned.</li></ul>
+<p>Grouping queries: 7. Count how many books each member has borrowed (only show members with 2+ loans). 8. Find the average publication year of all books. 9. Show which books are currently loaned out (return_date IS NULL).</p>
+<p>Combined queries: 10. Show the member who has borrowed the most books. 11. Find books that have never been loaned. 12. Show each member, their total loans, and sort by most active first.</p>
+<h3>Active Recall Checkpoint</h3>
+<p>Without looking at your queries, answer in plain English:</p>
+<ul><li>What’s the first thing you should do before running UPDATE or DELETE?</li><li>What’s the difference between WHERE and HAVING?</li><li>What does LEFT JOIN guarantee that INNER JOIN doesn’t?</li></ul>
+<h2>Lesson 17: Final Review — Spaced Repetition Master</h2>
+<p>List This section contains one question from every previous lesson. Answer them in order. For ones you get wrong, mark the lesson number and review it.</p>
+<pre>Lesson                                        Question
+1                                             What does SQL stand for?
+                                              Write a query to select name and price
+                                              from products.
+                                              Write a query to find all products with
+                                              price less than 1000.
+                                              Write a query to sort products by price
+                                              descending.
+                                              Write a query to get the 3 cheapest
+                                              products.
+                                              Write a query to add a new product to the
+                                              products table.
+7                                             Write a query to increase all prices by 5%.
+                                              Write a query to delete products with zero
+                                              stock.
+                                              Create a table called students with id,
+                                              name, and grade.
+                                              Write an INNER JOIN to connect customers
+                                              and orders.
+                                              What’s the difference between INNER
+                                              and LEFT JOIN?
+                                              Write a query to find the average price of
+                                              all products.
+                                              Write a query to count products in each
+                                              category.
+                                              Write a query to find products priced above
+                                              average.</pre>
+<pre>Lesson                                       Question
+                                             Write a query to show product names in
+                                             uppercase.
+                                             Write a query to show all members who
+                                             haven’t borrowed any books.</pre>
+<h2>Lesson 18: SQL Playground — Mixed Practice</h2>
+<p>This is deliberate practice. Identify your weakest areas and drill them.</p>
+<p>Category A: SELECT basics (if this is hard, review Lessons 2-5)</p>
+<ul><li>Get all columns from the products table.</li><li>Get just product names and stock.</li><li>Find products with price between 1000 and 10000.</li><li>Find products whose name starts with ‘L’ (hint: WHERE name LIKE</li></ul>
+<pre>        &#x27;L%&#x27;).</pre>
+<ul><li>Get the top 5 most expensive products.</li></ul>
+<p>Category B: Joins (if this is hard, review Lessons 10-11)</p>
+<ul><li>Show customer names with their order details.</li><li>Show all customers, even those without orders.</li><li>Show each product and how many times it was ordered.</li><li>Find customers who have ordered more than 2 times.</li></ul>
+<p>Category C: Aggregation (if this is hard, review Lessons 12-13)</p>
+<ul><li>Count total products in stock.</li><li>Find the average order amount.</li><li>Find the most expensive product in each category.</li><li>Show categories with total stock greater than 30.</li></ul>
+<p>Category D: Subqueries (if this is hard, review Lesson 14)</p>
+<ul><li>Find products priced above the average.</li><li>Find customers who have placed orders.</li><li>Find products that have never been ordered.</li></ul>
+<p>Category E: Data modification (if this is hard, review Lessons 6-9)</p>
+<ul><li>Add a new product and verify it was added.</li><li>Update a product’s price and verify the change.</li><li>Delete an out-of-stock product.</li><li>Create a new table and add data to it.</li></ul>
+<h2>Part Six: The SQL Arcade 🎮</h2>
+<h2>Lesson 19: Challenge Modes</h2>
+<p>This is the endgame. Come back here anytime you want a quick, fun practice session.</p>
+<h3>Mode 1: SQL in 60 Seconds ⏱️</h3>
+<p>Set a timer. Write these 5 queries. Stop the timer. Track your best time.</p>
+<p>Beginner mode (aim for 90 seconds): 1. SELECT name FROM products 2. SELECT *</p>
+<pre>FROM products WHERE price &lt; 5000 3. SELECT name, price FROM products ORDER BY</pre>
+<p>price ASC 4. INSERT INTO products (name, price, stock) VALUES (‘Test’, 100, 1) 5.</p>
+<pre>DELETE FROM products WHERE name = ‘Test’</pre>
+<p>Intermediate mode (aim for 120 seconds): 1. SELECT category, COUNT() FROM products GROUP BY category 2. SELECT c.name, COUNT(o.id) FROM customers c LEFT</p>
+<pre>JOIN orders o ON c.id = o.customer_id GROUP BY c.name 3. SELECT FROM products
+WHERE price &gt; (SELECT AVG(price) FROM products) 4. UPDATE products SET price =</pre>
+<p>price * 1.10 WHERE category = ‘Electronics’ 5. SELECT name, UPPER(name) AS uppercase, LENGTH(name) AS chars FROM products</p>
+<p>Advanced mode (aim for 180 seconds): 1. Find customers who spent more than the average customer 2. Show categories with average price &gt; 5000, sorted by count descending 3. Find products that have never been ordered (using a subquery) 4. Show each customer’s name, total orders, and total amount spent 5. Create a table, add 3 rows, update one, delete one — all in order</p>
+<h3>Mode 2: Query Poker</h3>
+<p>Draw random SQL components. Combine them into a valid query. Score points.</p>
+<p>How to play: 1. Roll a die (or pick randomly) from each category 2. Combine them into a valid SQL statement 3. Write it. Run it. Does it work? Score 1 point. 4. Play 10 rounds. Try to score 8+.</p>
+<h2>Roll              Select            From               Where                Extra</h2>
+<pre>1                 *                 products           price &gt; 1000         ORDER BY name
+2                 name              customers          stock &lt; 20           LIMIT 3
+                                                       name =               ORDER BY price
+3                 price, stock      orders
+                                                       ‘Laptop’         DESC
+                                                       city =
+4                 name, price       employees                       LIMIT 1
+                                                       ‘Mumbai’
+5                 COUNT(*)          sales              amount &gt; 500         ORDER BY price</pre>
+<h2>Roll                  Select       From               Where        Extra</h2>
+<pre>                                                      category =   ORDER BY name
+6                     AVG(price)   (your own table)
+                                                      ‘A’      DESC</pre>
+<h3>Example round: Roll 3, 1, 5, 4 → SELECT price, stock FROM products WHERE</h3>
+<p>amount &gt; 500 ORDER BY price DESC</p>
+<p>Wait — that doesn’t work! products doesn’t have an amount column. That’s part of the game — you have to adapt to make a valid query. Try: SELECT price, stock FROM products WHERE price &gt; 500 ORDER BY price DESC.</p>
+<h3>Mode 3: SQL Crossword 🧩</h3>
+<p>Fill in the blanks:</p>
+<p>Across:</p>
+<h2>1. S _ L _ _ T</h2>
+<ul><li>F _ O _</li><li>W _ _ _ E</li></ul>
+<h2>4. G _ O _ _ B _</h2>
+<ul><li>H _ _ I _ _</li></ul>
+<h2>6. L _ M _ T 7. D _ S _ I _ C _</h2>
+<ul><li>J _ _ N</li></ul>
+<h2>9. L _ F _ J _ _ N 10. S _ B _ _ E _ Y</h2>
+<p>Down:</p>
+<h2>1. I _ S _ R _ 2. U _ D _ T _ 3. D _ L _ T _ 4. C _ E _ T _</h2>
+<ul><li>D _ O _</li></ul>
+<h2>6. A _ G _ E _ A _ E</h2>
+<ul><li>D _ S _</li><li>A _ C</li></ul>
+<h2>(Answers: Across: Select, From, Where, Group By, Having, Limit, Distinct, Join, Left Join, Subquery. Down: Insert, Update, Delete, Create, Drop,</h2>
+<h2>Aggregate, Desc, Asc)</h2>
+<h3>Mode 4: The SQL Chain 🔗</h3>
+<p>Start with one query. Each step modifies it. Can you keep up?</p>
+<pre>Start: SELECT * FROM products;</pre>
+<h3>Step 1: Only show name and price</h3>
+<p>Step 2: Only show products with price &gt; 1000 Step 3: Sort by price descending Step 4: Show only the top 3</p>
+<h3>Step 5: Rename price column to &#x27;cost&#x27; (use AS)</h3>
+<p>Step 6: Add a second condition: stock must be &gt; 10 Step 7: Change the sort to be by name instead</p>
+<h3>Final query should be: SELECT name, price AS cost FROM products WHERE</h3>
+<pre>price &gt; 1000 AND stock &gt; 10 ORDER BY name LIMIT 3;</pre>
+<h3>Mode 5: Explain to a Child (Feynman Challenge) 🧒</h3>
+<p>Pick a concept below. Explain it in plain language to a 10-year-old. Record yourself or write it down. If you can’t, study that topic again.</p>
+<h3>Roll Concept</h3>
+<pre>1    What does a database do?
+2    How does SELECT work?
+3    What does WHERE do?
+4    How is a JOIN like a friendship?
+5    What’s the difference between DELETE and DROP?
+6    How does GROUP BY organize things?</pre>
+<p>Example (good): “A database is like a giant digital filing cabinet. Each drawer is a table. Each folder in the drawer is a row. SELECT is you asking the filing cabinet for specific information.”</p>
+<h3>Mode 6: Real-World Translator</h3>
+<p>Convert real-world questions into SQL queries:</p>
+<p>Real world: &quot;Show me all students who scored above 80 on the test.&quot;</p>
+<pre>SQL:        SELECT name FROM students WHERE score &gt; 80;</pre>
+<p>Translate these:</p>
+<ul><li>&quot;What&#x27;s the most expensive item in our store?&quot;</li></ul>
+<pre>   SQL: ___________________________________</pre>
+<ul><li>&quot;Who are the top 5 customers by how much they&#x27;ve spent?&quot;</li></ul>
+<pre>   SQL: ___________________________________</pre>
+<ul><li>&quot;Which products have never been sold?&quot;</li></ul>
+<pre>   SQL: ___________________________________</pre>
+<ul><li>&quot;Show me each department and how many employees work there.&quot;</li></ul>
+<pre>   SQL: ___________________________________</pre>
+<ul><li>&quot;Which month had the highest sales?&quot;</li></ul>
+<pre>   SQL: ___________________________________</pre>
+<h3>Mode 7: SQL Showdown — Two-Player Mode 👥</h3>
+<p>Play with a parent, sibling, or friend.</p>
+<p>Setup: Open the same SQLite database on two computers (or share one).</p>
+<h3>How to</h3>
+<p>play: 1. Player 1 says: “Write a query that shows the cheapest product.” 2. Both players write the query. 3. Count to 3, show your answers. 4. Player 2 says: “Now show how many products are in each price range.” 5. Both write. Compare. Repeat.</p>
+<p>Score keeping: - Correct query runs: +1 point - Faster writer: +1 point - Creative alternative that also works: +2 points</p>
+<p>Parent vs.Â Child mode: The child explains their query out loud while writing. The parent tries to guess what the result will be. If the parent guesses right, the child has explained well.</p>
+<h3>Mode 8: The Error Hunt 🔦</h3>
+<p>Each query has an error. Find it without running the query.</p>
+<p>-- Error 1</p>
+<pre>SELECT name price FROM products;</pre>
+<p>-- Error 2</p>
+<pre>SELECT * FORM products;</pre>
+<p>-- Error 3</p>
+<pre>SELECT name FROM products WHERE price &gt; 5000 ORDER BY name DESC LIMIT 5;</pre>
+<p>-- Error 4</p>
+<pre>UPDATE products SET price = 5000;</pre>
+<p>-- Error 5</p>
+<pre>DELETE FROM products;</pre>
+<p>-- Error 6</p>
+<pre>SELECT name, COUNT(*) FROM products;</pre>
+<p>-- Error 7</p>
+<pre>SELECT * FROM products WHERE name = NULL;</pre>
+<p>-- Error 8</p>
+<pre>SELECT name FROM products HAVING price &gt; 1000;</pre>
+<p>-- Error 9</p>
+<pre>CREATE TABLE products (name TEXT, price INTEGER);
+INSERT INTO products VALUES (&#x27;Laptop&#x27;, 75000);
+INSERT INTO products VALUES (&#x27;Mouse&#x27;, 500);
+DROP TABLE products;</pre>
+<pre>SELECT * FROM products;</pre>
+<p>-- Error 10</p>
+<pre>SELECT name AS &#x27;product name&#x27; FROM products ORDER BY &#x27;product name&#x27;;</pre>
+<p>Answers: 1. Missing comma → SELECT name, price FROM products 2. Typo →</p>
+<pre>FROM not FORM 3. No error! This query is correct. 4. Missing WHERE → updates ALL</pre>
+<p>rows to price 5000 5. Missing WHERE → deletes ALL rows 6. If you GROUP BY name, add GROUP BY name. Without GROUP BY, COUNT(*) gives total rows but name is ambiguous. 7. NULL can’t use =. Use WHERE name IS NULL. 8. HAVING needs</p>
+<pre>GROUP BY. Use WHERE price &gt; 1000. 9. You dropped the table, then tried to SELECT
+from it. Can’t SELECT from a dropped table. 10. Single-quoted aliases are treated as</pre>
+<p>strings in ORDER BY. Use double quotes or backticks, or no quotes at all: SELECT name AS &quot;product name&quot; FROM products ORDER BY &quot;product name&quot;</p>
+<h3>Appendix A: Quick Reference</h3>
+<p>SQL Keyword Order</p>
+<pre>SELECT column1, aggregate(column2)
+FROM table1
+JOIN table2 ON table1.id = table2.id
+WHERE condition
+GROUP BY column
+HAVING group_condition
+ORDER BY column
+LIMIT number;</pre>
+<p>Common Commands</p>
+<pre>Command         Purpose
+SELECT          Get data
+INSERT          Add data
+UPDATE          Modify data
+DELETE          Remove data
+CREATE TABLE New table
+DROP TABLE      Remove table</pre>
+<pre>WHERE Operators</pre>
+<h3>Operator Meaning</h3>
+<pre>=          Equal to</pre>
+<p>!= or &lt;&gt;   Not equal to</p>
+<pre>&gt;          Greater than</pre>
+<h3>Operator Meaning</h3>
+<pre>&lt;           Less than
+&gt;=          Greater than or equal
+&lt;=          Less than or equal
+AND         Both conditions true
+OR          Either condition true
+IN          Matches any in a list</pre>
+<p>BETWEEN Within a range</p>
+<pre>LIKE        Pattern matching (% is wildcard)
+IS NULL     Value is empty</pre>
+<p>Aggregate Functions</p>
+<pre>Function       Returns
+COUNT(*)       Number of rows</pre>
+<p>SUM(column) Total of a column AVG(column) Average of a column MIN(column) Smallest value MAX(column) Largest value</p>
+<pre>JOIN Types</pre>
+<pre>JOIN                What it shows
+INNER JOIN          Only matching rows from both tables
+LEFT JOIN           All rows from left table, matching rows from right
+RIGHT JOIN          All rows from right table, matching rows from left</pre>
+<p>FULL OUTER JOIN All rows from both tables</p>
+<h3>Appendix B: Your Study Schedule</h3>
+<p>Use this spaced repetition schedule for the SQL course:</p>
+<pre>Day    Lesson     Review Lessons</pre>
+<p>Day 1 Lesson 1 — Day 2 Lesson 2 1 Day 3 Lesson 3 2 Day 4 Lesson 4 3 Day 5 Lesson 5 2, 4 Day 6 Lesson 6 3, 5 Day 7 Lesson 7 4, 6</p>
+<pre>Day     Lesson     Review Lessons</pre>
+<p>Day 8 Lesson 8 5, 7 Day 9 Lesson 9 6, 8 Day 10 Lesson 10 7, 9 Day 11 Lesson 11 8, 10 Day 12 Lesson 12 9, 11 Day 13 Lesson 13 10, 12 Day 14 Lesson 14 11, 13 Day 15 Lesson 15 12, 14 Day 16 Lesson 16 1-15 (comprehensive) Day 17 Lesson 17 Final review Day 18 Lesson 18 Deliberate practice on weak areas</p>
+<p>Each lesson = 25 minute Pomodoro. Reviews = 5-10 minutes.</p>
+<h3>Appendix C: Memory Palace for SQL Keywords</h3>
+<p>Use your house as a Memory Palace:</p>
+<ul><li>Front Door: SELECT — choosing what comes in (you select what to see)</li><li>Hallway Mirror: FROM — reflects where data comes from</li><li>Living Room Sofa: WHERE — sitting and filtering (only certain things stay)</li><li>Dining Table: JOIN — combining two things (like serving two dishes together)</li><li>Kitchen Counter: GROUP BY — sorting ingredients into piles</li><li>Stove: ORDER BY — arranging things in order (like lining up spices)</li><li>Sink: HAVING — washing away groups that don’t meet the standard</li><li>Bedroom: INSERT — putting new things into the room</li><li>Desk: UPDATE — changing and rearranging</li><li>Window: DELETE — throwing things out</li></ul>
+<p>Walk through your house. At each spot, say the keyword and what it does.</p>
+<p>This course was built using the Study Smarter learning system. Every technique — spaced repetition, active recall, Feynman, interleaving, dual coding, Pomodoro, deliberate practice, pre-testing, and Memory Palaces — is embedded in the structure.</p>
+<p>Learn SQL. Not by memorizing. By doing.</p>
+<h2>Your Spaced Repetition System</h2>
+<p>Lock Every SQL Lesson Into Long-Term Memory The Schedule</p>
+<p>For every lesson, review at these intervals:</p>
+<pre>Review When                     How
+1st      Same day (before bed) Write all the SQL syntax from memory
+2nd      Next day               Answer the review prompts below without looking
+3rd      3 days later           Write queries from scratch — no notes
+4th      7 days later           Solve all the review problems from memory
+5th      14 days later          Teach SQL concepts to a friend
+6th      30 days later          Full query challenge — all topics</pre>
+<h3>Lesson Review Prompts</h3>
+<h2>Lesson 1-2: SELECT, WHERE 1. Write the basic SELECT syntax from memory. 2. What</h2>
+<p>does WHERE do? What operators can you use with it? 3. How do you use AND/OR in a</p>
+<pre>WHERE clause? 4. What’s the difference between = and &lt;&gt;?</pre>
+<h2>Lesson 3-4: INSERT, UPDATE, DELETE 1. Write INSERT syntax from memory. 2. What</h2>
+<p>happens if you omit a column in INSERT? 3. Write UPDATE syntax. What happens if you forget WHERE? 4. Write DELETE syntax. Same question — what if you forget WHERE?</p>
+<h2>Lesson 5-6: ORDER BY, LIMIT, DISTINCT 1. What’s the default sort order in</h2>
+<pre>ORDER BY? 2. How do you sort descending? 3. What does DISTINCT do? When would</pre>
+<p>you use it? 4. Write a query that returns the top 3 most expensive products.</p>
+<h2>Lesson 7-8: COUNT, AVG, SUM, GROUP BY 1. List all aggregate functions you know. 2.</h2>
+<p>What does GROUP BY do? What goes in the SELECT when you use it? 3. What’s the difference between WHERE and HAVING? 4. What happens if you SELECT a column without grouping or aggregating it?</p>
+<h2>Lesson 9-10: JOINs (INNER, LEFT, RIGHT, FULL) 1. Draw a Venn diagram for each</h2>
+<pre>JOIN type from memory. 2. What’s the difference between INNER and LEFT JOIN? 3.</pre>
+<p>When would you use RIGHT JOIN vs just flipping the tables in LEFT JOIN? 4. Write an INNER JOIN query from scratch.</p>
+<h2>Lesson 11-12: Subqueries, Advanced Topics 1. What’s a subquery? Where can it</h2>
+<p>go (SELECT, FROM, WHERE)? 2. Write a correlated subquery from memory. 3. What’s the difference between a subquery and a JOIN? 4. What does a self-join look like?</p>
+<h3>Active Recall Query Drills</h3>
+<p>For each drill: cover the answer, write the query, then check.</p>
+<p>Drill 1: “Find all products with price above average.” → Subquery in WHERE</p>
+<p>Drill 2: “For each category, show the number of products.” → GROUP BY +</p>
+<h2>Count</h2>
+<p>Drill 3: “Show customer names alongside their order dates.” → INNER JOIN customers + orders</p>
+<p>Drill 4: “Find customers who have never placed an order.” → LEFT JOIN with NULL check</p>
+<p>Drill 5: “Show products sorted by stock, lowest first, only show top 5.” → ORDER</p>
+<h2>By + Limit</h2>
+<p>SR Tracking Sheet</p>
+<p>Copy this for each lesson:</p>
+<h3>Lesson: _______________</h3>
+<p>□ Day 1 (same day) — Wrote syntax from memory □ Day 2 (next day) — Answered review prompts □ Day 3 (3 days) — Wrote queries from scratch □ Day 7 (1 week) — Query drills without notes □ Day 14 (2 weeks) — Taught to someone □ Day 30 (1 month) — Final query challenge</p>
+<p>Pair this with “Learn Anything” and “Memory Techniques Handbook” for the complete learning system. The more you space your reviews, the less you cram — and the more you actually remember.</p>
+</article>
+<div class="foot"><p>📚 Khatm! Aur kitabein padho:</p><a href="../../?tool=booklibrary">← Free Books Library</a></div>
+</main>
+<script>
+(function(){var K="tj_book_sql-foundations",art=document.getElementById("book"),bar=document.getElementById("bar"),pct=document.getElementById("pct");
+var fs=parseInt(localStorage.getItem(K+"_fs")||"18",10);function setFs(){fs=Math.max(15,Math.min(26,fs));art.style.fontSize=fs+"px";localStorage.setItem(K+"_fs",fs)}
+document.getElementById("fplus").onclick=function(){fs+=1;setFs()};document.getElementById("fminus").onclick=function(){fs-=1;setFs()};setFs();
+var saved=parseFloat(localStorage.getItem(K+"_pos")||"0");
+if(saved>0.02&&saved<0.98){setTimeout(function(){window.scrollTo(0,saved*(document.documentElement.scrollHeight-innerHeight))},60)}
+var t;addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-innerHeight,p=h>0?scrollY/h:0;
+bar.style.width=(p*100)+"%";pct.textContent=Math.round(p*100)+"% padha";
+clearTimeout(t);t=setTimeout(function(){localStorage.setItem(K+"_pos",p);localStorage.setItem(K+"_pct",Math.round(p*100))},250)},{passive:true});
+})();
+</script></body></html>

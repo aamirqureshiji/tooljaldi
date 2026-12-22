@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Foundations — Free Book | ToolJaldi</title><link rel="canonical" href="https://aamirqureshiji.github.io/tooljaldi/books/python-foundations/">
+<meta name="description" content="Complete beginner Python course — lessons, practice sets, games and projects, built around how your brain learns best. Read free online on ToolJaldi, no sign-up.">
+<meta property="og:title" content="Python Foundations — Free Book | ToolJaldi"><meta property="og:description" content="Complete beginner Python course — lessons, practice sets, games and projects, built around how your brain learns best.">
+<meta property="og:type" content="book"><meta property="og:url" content="https://aamirqureshiji.github.io/tooljaldi/books/python-foundations/">
+<meta property="og:image" content="https://aamirqureshiji.github.io/tooljaldi/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Python Foundations", "url": "https://aamirqureshiji.github.io/tooljaldi/books/python-foundations/", "numberOfPages": 47, "inLanguage": "en", "isAccessibleForFree": true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>:root{--lime:#c8f169;--ink:#101820;--bg:#f7f9f2;--panel:#fff;--line:#dfe6d8;--muted:#5a6a72}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1116;--panel:#141e26;--ink:#eef4ea;--line:#26343e;--muted:#9db3ad}}
+*{box-sizing:border-box}body{margin:0;font-family:Archivo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+#bar{position:fixed;top:0;left:0;height:5px;background:var(--lime);width:0;z-index:50}
+header{position:sticky;top:0;background:var(--panel);border-bottom:2px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:40}
+header a{color:var(--ink);font-weight:800;text-decoration:none;background:var(--lime);padding:8px 12px;border-radius:999px;font-size:14px}
+header .sp{flex:1}header button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:22px 18px 70px}
+.cover{border-radius:20px;padding:30px 22px;color:#101820;margin-bottom:22px}
+.cover .em{font-size:52px}.cover h1{margin:10px 0 6px;font-size:clamp(26px,6vw,38px);line-height:1.12}.cover p{margin:4px 0;font-weight:600}
+article{font-size:18px;line-height:1.75}article p{margin:0 0 14px}
+article h2{font-size:1.45em;line-height:1.25;margin:34px 0 12px;border-bottom:3px solid var(--lime);padding-bottom:6px}
+article h3{font-size:1.15em;margin:26px 0 8px}
+article ul{margin:0 0 16px;padding-left:24px}article li{margin-bottom:7px}
+article pre{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;overflow-x:auto;font-size:.82em;line-height:1.55;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.foot{margin-top:44px;text-align:center}.foot a{display:inline-block;background:var(--lime);color:#101820;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:999px}
+.meta{color:var(--muted);font-size:14px;font-weight:600}</style></head><body>
+<div id="bar"></div>
+<header><a href="../../?tool=booklibrary">← 📚 Library</a><span class="sp"></span><span class="meta" id="pct"></span><button id="fminus" aria-label="Smaller font">A−</button><button id="fplus" aria-label="Bigger font">A+</button></header>
+<main>
+<div class="cover" style="background:linear-gradient(135deg,#ffd23f,#c8f169)"><div class="em">🐍</div><h1>Python Foundations</h1><p>A Complete Beginner&#x27;s Course</p><p class="meta" style="color:#33413a">Coding · 47 pages · Free on ToolJaldi</p></div>
+<article id="book">
+<h2>Python Foundations</h2>
+<p>A Complete Beginner’s Course Built Around How Your Brain Learns Best</p>
+<h3>Welcome: How This Course Works</h3>
+<p>This course uses every technique from the Study Smarter guide. Here’s the structure of each lesson:</p>
+<ul><li>Pre-Test Warm-Up — Try before you read. Wrong answers prime your brain.</li><li>Core Lesson — Learn the concept with examples and diagrams.</li><li>Active Recall Checkpoint — Close the book. Write the syntax from memory.</li><li>Practice Set — Problems that mix topics (interleaving).</li><li>Spaced Review — Questions from 1 day ago, 3 days ago, 1 week ago.</li></ul>
+<p>Schedule: One lesson per day. Each takes about 25 minutes — one Pomodoro.</p>
+<p>For students: Python is the #1 language for beginners and the most used language in data science, AI, and web development. One language, infinite possibilities.</p>
+<p>For parents: Python teaches logical thinking. Your child will learn to break problems into steps, think sequentially, and debug mistakes — skills that transfer to every subject.</p>
+<h3>Part Zero: Setup &amp; Quick Start Games</h3>
+<p>Setup: Get Python Running on Your Mac in 1 Minute Python is already on your Mac. Open Terminal (Cmd + Space, type “Terminal”).</p>
+<p>Test it:</p>
+<p>python3</p>
+<p>You’ll see the &gt;&gt;&gt; prompt. Type this and hit Enter:</p>
+<pre>print(&quot;Hello, world!&quot;)</pre>
+<p>Exit anytime: exit() or press Ctrl + D.</p>
+<p>Save your code: Use any text editor (TextEdit works). Save files with .py extension. Run them with:</p>
+<p>python3 filename.py</p>
+<p>VS Code (recommended but optional): Download from code.visualstudio.com — it colors your code and catches typos.</p>
+<p>Game 1: Python Karaoke 🎤</p>
+<p>Read these out loud. Dramatically.</p>
+<pre>print()      # Say &quot;PRINT&quot; like you&#x27;re announcing something
+input()      # Say &quot;INPUT&quot; like you&#x27;re asking a question
+if else      # Say &quot;IF ELSE&quot; like a judge making a decision
+for in       # Say &quot;FOR IN&quot; like you&#x27;re listing items
+def          # Say &quot;DEF&quot; like you&#x27;re defining a rule</pre>
+<p>Game 2: Hand Signs ✋</p>
+<pre>Keyword                                     Hand Sign
+print()                                     Both hands making a box (printing area)
+                                            One hand moving left to right (putting</pre>
+<p>= (assignment)</p>
+<pre>                                            value into a box)
+if                                          One hand up, palm out (stopping to check)
+for                                         Finger circling (looping around)
+                                            Both hands drawing a square in the air</pre>
+<p>def</p>
+<pre>                                            (defining a boundary)
+[] (list)                                   Two hands making square brackets
+{} (dict)                                   Two hands making curly braces</pre>
+<p>Game 3: Python Bingo 🎯</p>
+<pre>┌────────────────────────</pre>
+<h2>│ Python Bingo                            │</h2>
+<pre>├──────────┬──────────┬──
+│ print() │ variable │ input() │ if/else│
+│ hello    │ = &quot;hi&quot;   │ ask user │ decide │
+├──────────┼──────────┼──
+│ for loop │ range() │ list [] │ FREE     │
+│ iterate │ 0 to 10 │ collect │ SPACE │
+├──────────┼──────────┼──
+│ len()    │ def func │ return   │ dict   │
+│ count    │ define   │ send back│ key:val│
+├──────────┼──────────┼──
+│ import   │ str()    │ int()    │ join() │
+│ modules │ to text │ to num     │ combine│
+└──────────┴──────────┴──</pre>
+<h2>Part One: Foundations</h2>
+<h2>Lesson 1: Your First Python Program</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>What do you think print(&quot;hello&quot;) does?</li><li>How does a computer understand code written by a human?</li></ul>
+<h3>Core Lesson</h3>
+<p>Python reads your code line by line, top to bottom. Each line is an instruction.</p>
+<p>Your first program:</p>
+<pre>print(&quot;Hello, world!&quot;)</pre>
+<p>Run it. Python prints: Hello, world!</p>
+<p>The print function: print() displays text on the screen. Text goes inside quotes.</p>
+<pre>print(&quot;This is Python.&quot;)
+print(&quot;It reads line by line.&quot;)</pre>
+<p>What happens without quotes:</p>
+<pre>print(hello) # Error! Python thinks &#x27;hello&#x27; is a variable
+print(&quot;hello&quot;) # Works!</pre>
+<p>Multiple items in one print:</p>
+<pre>print(&quot;My name is&quot;, &quot;Alex&quot;)</pre>
+<p># Output: My name is Alex</p>
+<p>Python adds a space between items automatically.</p>
+<h3>Active Recall Checkpoint</h3>
+<p>Close this book. Write from memory:</p>
+<ul><li>How do you display “Hello” on the screen?</li><li>What happens if you forget the quotes around text?</li><li>How do you print multiple items in one line?</li></ul>
+<h3>Practice Set</h3>
+<p>Open Terminal, type python3, and try these:</p>
+<ul><li>Print your name.</li><li>Print your age.</li><li>Print your favorite food.</li><li>Print three things in one line: print(&quot;I like&quot;, &quot;pizza&quot;, &quot;and coding&quot;)</li><li>Interleaving (from SQL mindset): In SQL, SELECT gets data. In Python, what</li></ul>
+<pre>      function displays data?</pre>
+<h3>Spaced Review (from Setup)</h3>
+<ul><li>What command do you type in Terminal to start Python?</li><li>How do you exit the Python prompt?</li><li>What extension do Python files use?</li></ul>
+<h2>Lesson 2: Variables — Storing Data</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If you wanted to remember your name for later use, how would you store it?</li><li>What symbol do you think assigns a value to a variable?</li></ul>
+<h3>Core Lesson</h3>
+<p>A variable is a labeled box that holds a value. The = sign puts a value into the box.</p>
+<p>name = &quot;Priya&quot; age = 15 city = &quot;Mumbai&quot;</p>
+<p>Once stored, you can use the variable anywhere:</p>
+<pre>print(name)      # Prints: Priya
+print(age)       # Prints: 15
+print(name, age) # Prints: Priya 15</pre>
+<p>Variable naming rules: - Use letters, numbers, and underscores - Must start with a letter or underscore (not a number) - No spaces allowed - Case-sensitive: name and Name are different</p>
+<p>✅ my_name, score1, player_2 ❌ 2player, my name, my-name</p>
+<p>Variables can change:</p>
+<p>score = 10</p>
+<pre>print(score)       # 10</pre>
+<p>score = 25</p>
+<pre>print(score)      # 25 (old value is replaced)</pre>
+<p>Variable in a sentence:</p>
+<p>name = &quot;Raj&quot;</p>
+<pre>print(&quot;Hello,&quot;, name, &quot;!&quot;)</pre>
+<p># Hello, Raj !</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>How do you create a variable called city with value “Delhi”?</li><li>What symbol puts a value into a variable?</li><li>Is my-age a valid variable name? Why or why not?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Create a variable called food with your favorite food. Print it.</li><li>Create variables first_name and last_name. Print both.</li><li>Create a variable x with value 10. Then change it to 20. Print it.</li><li>Interleaving: Compare with SQL — you used INSERT to store data in tables. In</li></ul>
+<pre>      Python, you use = to store data in variables. How is name = &quot;Priya&quot; like
+      INSERT INTO students (name) VALUES (&#x27;Priya&#x27;)?</pre>
+<h3>Spaced Review (from Lesson 1)</h3>
+<ul><li>How do you display text on the screen in Python?</li><li>What happens if you type print(hello) without quotes?</li><li>How do you start Python in Terminal?</li></ul>
+<h2>Lesson 3: Data Types — Text, Numbers, and More</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>What’s the difference between 42 and &quot;42&quot; in Python?</li><li>Can you add 5 + &quot;apples&quot;? What do you think happens?</li></ul>
+<h3>Core Lesson</h3>
+<p>Every value in Python has a type. The type determines what you can do with it.</p>
+<pre>Type           Name           Example Use
+Text           str (string)   &quot;hello&quot; Words, sentences
+Whole number int (integer)    42        Counting
+Decimal        float          3.14      Measurements</pre>
+<pre>Type            Name           Example Use
+True/False      bool (boolean) True         Decisions</pre>
+<p>You can check any value’s type:</p>
+<pre>print(type(&quot;hello&quot;))           # &lt;class &#x27;str&#x27;&gt;
+print(type(42))                # &lt;class &#x27;int&#x27;&gt;
+print(type(3.14))              # &lt;class &#x27;float&#x27;&gt;
+print(type(True))              # &lt;class &#x27;bool&#x27;&gt;</pre>
+<p>Strings need quotes. Numbers don’t:</p>
+<pre>&quot;hello&quot;      # string
+42           # integer
+&quot;42&quot;         # string (because of the quotes!)</pre>
+<p>Strings + strings = combined (concatenation):</p>
+<pre>print(&quot;Hello&quot; + &quot; &quot; + &quot;World&quot;)                 # Hello World</pre>
+<p>Strings + numbers = ERROR:</p>
+<pre>print(&quot;I am &quot; + 15 + &quot; years old&quot;)                 # TypeError!</pre>
+<p>Fix it by converting the number to a string:</p>
+<pre>print(&quot;I am &quot; + str(15) + &quot; years old&quot;)                 # I am 15 years old</pre>
+<p>Or use commas (easier):</p>
+<pre>print(&quot;I am&quot;, 15, &quot;years old&quot;)</pre>
+<p>Memory Palace: Python Data Types</p>
+<p>Walk through your kitchen: 1. Refrigerator: str — a string of sausages hanging (text, in quotes) 2. Stove: int — 4 whole sausages cooking (whole number, no halves) 3. Sink: float — a half-filled glass of water (decimal) 4. Light switch: bool — ON or OFF (True or False)</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Name the 4 basic data types in Python.</li><li>What does type(42) return?</li><li>Why does &quot;hi&quot; + 5 cause an error?</li><li>How do you fix that error?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Check the type of &quot;42&quot;. What is it?</li><li>Check the type of 3.0. What is it?</li></ul>
+<ul><li>Print “I am” + your_age + “years old” (use str() to convert).</li><li>Interleaving: What data type would SQL use to store a price? What type would</li></ul>
+<pre>      Python use?</pre>
+<h3>Spaced Review (from Lesson 2)</h3>
+<ul><li>How do you create a variable called color with value “blue”?</li><li>Can a variable named 2nd_place exist? Why?</li><li>What happens if you create a variable and then assign a new value to it?</li></ul>
+<h2>Lesson 4: Getting Input from Users</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>How would you ask a user for their name and store it?</li><li>What function do you think reads what a user types?</li></ul>
+<h3>Core Lesson</h3>
+<p>input() asks the user a question and waits for them to type something. Whatever they type is returned as a string.</p>
+<p>name = input(&quot;What is your name? &quot;)</p>
+<pre>print(&quot;Hello,&quot;, name)</pre>
+<p>When Python runs this, it: 1. Prints “What is your name?” 2. Waits for the user to type and press Enter 3. Stores what they typed in the variable name</p>
+<p>input() always returns a string:</p>
+<p>age = input(&quot;How old are you? &quot;)</p>
+<pre>print(type(age)) # &lt;class &#x27;str&#x27;&gt; — even if they typed a number!</pre>
+<p>Convert input to a number:</p>
+<p>age = input(&quot;How old are you? &quot;) age = int(age) # Convert string to integer next_year = age + 1</p>
+<pre>print(&quot;Next year you&#x27;ll be&quot;, next_year)</pre>
+<p>Shortcut — convert at the same time:</p>
+<p>age = int(input(&quot;How old are you? &quot;))</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>How do you ask a user for their favorite color?</li><li>What type does input() always return?</li></ul>
+<ul><li>How do you convert the input to an integer?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Ask the user for their name and say hello.</li><li>Ask the user for their age, convert to int, and print what age they’ll be next</li></ul>
+<pre>      year.</pre>
+<ul><li>Ask for two numbers, convert both to int, and print their sum.</li><li>Interleaving: In SQL, you used INSERT to add data. In Python, what function lets</li></ul>
+<pre>      you add data while the program runs?</pre>
+<h3>Spaced Review (from Lesson 3)</h3>
+<ul><li>Name the four basic data types.</li><li>Why does &quot;3&quot; + 5 fail?</li><li>What does type(True) return?</li></ul>
+<h2>Lesson 5: Math in Python</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>How do you think Python writes “2 + 2”?</li><li>What symbol do you think means “multiply”?</li></ul>
+<h3>Core Lesson</h3>
+<p>Python can do math like a calculator.</p>
+<pre>Operation            Symbol Example Result
+Addition             +        5 + 3     8
+Subtraction          -        10 - 4 6
+Multiplication       *        3 * 4     12
+Division             /        10 / 3 3.333…
+Integer division     //       10 // 3 3 (no decimal)
+Remainder (modulo) %          10 % 3 1 (remainder)
+Exponent (power)     **       2 ** 3 8 (2³)</pre>
+<p>Order of operations: Python follows PEMDAS (Parentheses, Exponents, Multiplication/ Division, Addition/Subtraction).</p>
+<pre>print(2 + 3 * 4)            # 14 (multiplication first)
+print((2 + 3) * 4)          # 20 (parentheses first)
+print(10 / 3)               # 3.333...
+print(10 // 3)              # 3
+print(10 % 3)               # 1</pre>
+<p>Math with variables:</p>
+<p>price = 50 quantity = 3 total = price * quantity</p>
+<pre>print(&quot;Total:&quot;, total)</pre>
+<p>Shortcut operators:</p>
+<p>score = 10</p>
+<pre>score = score + 5          # Long way (15)
+score += 5                 # Shortcut (20)
+score -= 3                 # score = score - 3
+score *= 2                 # score = score * 2</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>What operator does multiplication?</li><li>What’s the difference between / and //?</li><li>What does % do?</li><li>What does += do?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Calculate the area of a rectangle (width * height) with width=5, height=8.</li><li>Calculate how many whole pizzas you can buy with 500 rupees if one pizza costs</li></ul>
+<pre>      180. Use //. How much money is left? Use %.</pre>
+<ul><li>Ask the user for a number, double it, and print the result.</li><li>Interleaving: In SQL, you can do math inside SELECT — SELECT price *</li></ul>
+<pre>      1.10 FROM products. In Python, how would you write the same calculation?</pre>
+<h3>Spaced Review (from Lesson 4)</h3>
+<ul><li>What function reads user input?</li><li>What type does input() always return?</li><li>Write code that asks for a number and adds 10 to it.</li></ul>
+<p>🔥 Fun Zone: Part 1 Games Game: Spot the Bug 🔍</p>
+<p># Bug 1</p>
+<pre>print(&quot;hello)</pre>
+<p># Bug 2 name = &quot;Priya</p>
+<pre>print(name)</pre>
+<p># Bug 3</p>
+<pre>print(Hello)</pre>
+<p># Bug 4 age = input(&quot;How old? &quot;)</p>
+<pre>print(&quot;Next year:&quot;, age + 1)</pre>
+<p># Bug 5 score = 10 score + 5</p>
+<pre>print(score)</pre>
+<p>Answers: 1 = missing closing quote. 2 = missing closing quote on line 1. 3 = missing quotes around Hello. 4 = age is a string, need int(age) + 1. 5 = score + 5 doesn’t save the result, need score += 5.</p>
+<p>Game: Speedrun ⚡</p>
+<p>Time yourself writing these:</p>
+<ul><li>Print &quot;Hello, World!&quot;</li><li>Create a variable name = &quot;You&quot;, print it</li><li>Ask for a number, double it, print the result</li><li>Calculate 15% of 200 and print it</li><li>Ask for two numbers, print their average</li></ul>
+<p>Record: 1_s 2_s 3_s 4_s 5___s</p>
+<p>Game: Guess the Output 🎮</p>
+<p>What prints? Write your answer, then check by running.</p>
+<p># Challenge 1</p>
+<pre>print(10 + 5 * 2)</pre>
+<p># Challenge 2 x = 5 x += 3 x *= 2</p>
+<pre>print(x)</pre>
+<p># Challenge 3</p>
+<pre>print(&quot;Hello&quot; + &quot; &quot; + &quot;World&quot;)</pre>
+<p># Challenge 4 name = &quot;Alex&quot; age = 15</p>
+<pre>print(name, &quot;is&quot;, age)</pre>
+<p>Game: Variable Swap Challenge 🔄</p>
+<p>Without using a third variable, swap the values of a and b:</p>
+<p>a = 10 b = 20 # Your code here</p>
+<pre>print(a) # Should print 20
+print(b) # Should print 10</pre>
+<p>Hint: Python has a special trick for this: a, b = b, a. But first, try to figure it out the long way using a temporary variable.</p>
+<h2>Part Two: Flow Control</h2>
+<h2>Lesson 6: If/Else — Making Decisions</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>How would you write code that says “You passed” if a score is 40 or above?</li><li>What English words does Python use for decision-making?</li></ul>
+<h3>Core Lesson</h3>
+<pre>if lets your program make decisions.</pre>
+<p>score = 75</p>
+<pre>if score &gt;= 40:
+    print(&quot;You passed!&quot;)</pre>
+<p>Key rules: - The condition goes after if - A colon : ends the if line - The code to run is indented (4 spaces or one Tab)</p>
+<pre>if + else — two paths:</pre>
+<p>score = 30</p>
+<pre>if score &gt;= 40:
+    print(&quot;You passed!&quot;)
+else:
+    print(&quot;Try again.&quot;)</pre>
+<pre>if + elif + else — multiple paths:</pre>
+<p>score = 85</p>
+<pre>if score &gt;= 90:
+    print(&quot;Grade: A&quot;)
+elif score &gt;= 75:
+    print(&quot;Grade: B&quot;)
+elif score &gt;= 50:
+    print(&quot;Grade: C&quot;)</pre>
+<pre>else:
+    print(&quot;Grade: F&quot;)</pre>
+<p>Python checks conditions top to bottom. The first true condition wins.</p>
+<p>Comparison operators (same as SQL): - == — equals (double equals!) - != — not equals - &gt; — greater than - &lt; — less than - &gt;= — greater than or equal - &lt;= — less than or equal</p>
+<p>Don’t confuse = and ==:</p>
+<pre>x = 5          # Assignment (put 5 into x)
+x == 5         # Comparison (is x equal to 5?)</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Write the syntax for an if statement.</li><li>What does elif mean?</li><li>What’s the difference between = and ==?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Ask the user for a number. If it’s positive, print “Positive”. If negative,</li></ul>
+<pre>      print “Negative”. If zero, print “Zero”.</pre>
+<ul><li>Ask for age. If 18 or older, print “Adult”. Otherwise, print “Minor”.</li><li>Ask for a test score. Print A (90+), B (75+), C (50+), or F (below 50).</li><li>Interleaving: In SQL, WHERE filters rows. In Python, what filters which code</li></ul>
+<pre>      runs?</pre>
+<h3>Spaced Review (from Lesson 5)</h3>
+<ul><li>What does // do? What about %?</li><li>What does score += 5 do?</li><li>What’s the order of operations in 2 + 3 * 4?</li></ul>
+<h2>Lesson 7: For Loops — Doing Things Repeatedly</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If you wanted to print “Hello” 10 times, would you write 10 print</li></ul>
+<pre>      statements?</pre>
+<ul><li>What word means “to repeat” in programming?</li></ul>
+<h3>Core Lesson</h3>
+<p>A for loop repeats code for each item in a collection.</p>
+<p>Loop through a range of numbers:</p>
+<pre>for i in range(5):
+    print(&quot;Hello&quot;)</pre>
+<p>This prints “Hello” 5 times. range(5) gives 0, 1, 2, 3, 4.</p>
+<p>See the numbers:</p>
+<pre>for i in range(5):
+    print(i)</pre>
+<p>Prints: 0, 1, 2, 3, 4 (each on its own line)</p>
+<p>Range with start and stop:</p>
+<pre>for i in range(1, 6):
+    print(i)</pre>
+<p>Prints: 1, 2, 3, 4, 5</p>
+<p>Range with step:</p>
+<pre>for i in range(0, 10, 2):
+    print(i)</pre>
+<p>Prints: 0, 2, 4, 6, 8 (every 2nd number)</p>
+<p>Loop through a string (each character):</p>
+<pre>for letter in &quot;Python&quot;:
+    print(letter)</pre>
+<p>Prints: P, y, t, h, o, n (each on its own line)</p>
+<p>Loop through a list:</p>
+<p>fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]</p>
+<pre>for fruit in fruits:
+    print(fruit)</pre>
+<p>Feynman Technique Prompt</p>
+<p>Explain in plain language: “What does a for loop do?”</p>
+<p>Think of a for loop like handing out papers to each student in a row. You go student by student, giving one paper to each. When you reach the end, you stop.</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Write a for loop that prints numbers 1 to 5.</li><li>How do you make range() count by 2s?</li></ul>
+<ul><li>How do you loop through each character in a word?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Print numbers 1 to 10 using a for loop.</li><li>Print all even numbers from 2 to 20.</li><li>Print “Python is fun!” 7 times.</li><li>Ask the user for a number N. Print numbers 1 to N.</li><li>Interleaving: Write a for loop that prints the 5 times table (5, 10, 15, 20, 25).</li></ul>
+<h3>Spaced Review (from Lesson 6)</h3>
+<ul><li>Write an if statement that checks if a number is even (hint: % 2 == 0).</li><li>What does elif do?</li><li>Indentation matters in Python. What happens if your if-block isn’t indented?</li></ul>
+<h2>Lesson 8: While Loops — Keep Going Until</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>What’s the difference between “do this 10 times” and “keep doing</li></ul>
+<pre>      this until something happens”?</pre>
+<ul><li>Can a loop run forever?</li></ul>
+<h3>Core Lesson</h3>
+<p>A while loop runs as long as a condition is true.</p>
+<p>count = 0</p>
+<pre>while count &lt; 5:
+    print(&quot;Count is&quot;, count)
+    count += 1</pre>
+<p>This prints:</p>
+<p>Count is 0 Count is 1 Count is 2 Count is 3 Count is 4</p>
+<p>The three parts of a while loop: 1. Initialize the variable before the loop 2. Check the condition in while 3. Update the variable inside the loop</p>
+<p>Forget step 3 = infinite loop!</p>
+<p>Infinite loop (don’t run this!):</p>
+<pre>while True:
+    print(&quot;This never ends!&quot;)</pre>
+<p>Press Ctrl + C to stop it.</p>
+<p>User-controlled loop:</p>
+<p>secret = &quot;python&quot; guess = &quot;&quot;</p>
+<pre>while guess != secret:
+    guess = input(&quot;Guess the secret word: &quot;)</pre>
+<pre>print(&quot;You got it!&quot;)</pre>
+<p>Break — exit a loop early:</p>
+<pre>while True:
+    answer = input(&quot;Type &#x27;quit&#x27; to stop: &quot;)
+    if answer == &quot;quit&quot;:
+        break
+    print(&quot;You typed:&quot;, answer)</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Write a while loop that prints numbers 1 to 5.</li><li>What happens if the condition in while is always True?</li><li>What keyword exits a loop immediately?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Print numbers 10 down to 1 using a while loop.</li><li>Ask the user to guess a number between 1 and 10. Keep asking until they guess</li></ul>
+<pre>      right. (Pick a fixed secret number.)</pre>
+<ul><li>Keep asking for names until the user types “done”. After each name, print</li></ul>
+<pre>      “Hello, [name]!”.</pre>
+<ul><li>Use while with break to create a simple menu: 1 = say hi, 2 = say bye, 3 = quit.</li><li>Interleaving: How is a while loop like a WHERE clause that keeps filtering?</li></ul>
+<h3>Spaced Review (from Lesson 7)</h3>
+<ul><li>Write a for loop that prints numbers 1 to 10.</li><li>What does range(3, 10, 2) produce?</li><li>How do you loop through each character in a string?</li></ul>
+<p>🔥 Fun Zone: Part 2 Games Game: Spot the Bug 🔍</p>
+<p># Bug 1</p>
+<pre>if score = 100:
+    print(&quot;Perfect score!&quot;)</pre>
+<p># Bug 2</p>
+<pre>if age &gt;= 18)
+    print(&quot;Adult&quot;)</pre>
+<p># Bug 3</p>
+<pre>for i in range(5)
+print(i)</pre>
+<p># Bug 4 x = 0</p>
+<pre>while x &lt; 5:
+    print(x)
+    # forgot to increment x</pre>
+<p># Bug 5</p>
+<pre>if temperature &gt; 30:
+    print(&quot;Hot&quot;)
+elif temperature &gt; 20:
+    print(&quot;Warm&quot;)
+elif temperature &gt; 10:
+    print(&quot;Cool&quot;)</pre>
+<p>Game: Story Mode — The Number Guessing Game 🎮</p>
+<p>Write a complete program that:</p>
+<ul><li>Picks a random number between 1 and 100</li><li>Asks the user to guess</li><li>Says “Too high” or “Too low” after each guess</li><li>Keeps track of how many guesses they took</li><li>When they guess right, says “You got it in X tries!”</li></ul>
+<p>Hint: To generate a random number:</p>
+<pre>import random</pre>
+<p>secret = random.randint(1, 100)</p>
+<p>Game: FizzBuzz — The Coding Interview Classic</p>
+<p>Write a program that prints numbers 1 to 100. But: - If the number is divisible by 3, print “Fizz” - If the number is divisible by 5, print “Buzz” - If the number is divisible by both, print “FizzBuzz” - Otherwise, print the number</p>
+<p>Fizz Buzz Fizz Fizz Buzz Fizz FizzBuzz ...</p>
+<p>Hint: Use % to check divisibility. number % 3 == 0 means divisible by 3.</p>
+<p>Game: Pattern Printing — Artist Mode 🎨</p>
+<p>Use loops to draw these patterns:</p>
+<p># Pattern 1: Rectangle ***** ***** *****</p>
+<p># Pattern 2: Triangle * ** *** **** *****</p>
+<p># Pattern 3: Diamond (advanced) * *** ***** *** *</p>
+<p>Hint for Pattern 2:</p>
+<pre>for i in range(1, 6):
+    print(&quot;*&quot; * i)</pre>
+<h2>Part Three: Collections</h2>
+<h2>Lesson 9: Lists — Keeping Things Together</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If you had 10 favorite songs, how would you store them in one place?</li><li>What symbol do you think represents a list in Python?</li></ul>
+<h3>Core Lesson</h3>
+<p>A list stores multiple items in one variable. Items are in square brackets [] and separated by commas.</p>
+<p>fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;] numbers = [1, 2, 3, 4, 5] mixed = [&quot;hello&quot;, 42, True, 3.14]</p>
+<p>Access items by position (index):</p>
+<p>fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]</p>
+<pre>print(fruits[0])   # apple (index starts at 0!)
+print(fruits[1])   # banana
+print(fruits[2])   # cherry
+print(fruits[-1]) # cherry (negative = from end)
+print(fruits[-2]) # banana</pre>
+<p>Modify items:</p>
+<p>fruits[1] = &quot;blueberry&quot;</p>
+<pre>print(fruits) # [&quot;apple&quot;, &quot;blueberry&quot;, &quot;cherry&quot;]</pre>
+<p>Add items:</p>
+<pre>fruits.append(&quot;date&quot;)     # Add to end</pre>
+<p>fruits.insert(0, &quot;apricot&quot;) # Add at position 0</p>
+<p>Remove items:</p>
+<pre>fruits.remove(&quot;banana&quot;)           # Remove by value
+last = fruits.pop()               # Remove and return the last item
+del fruits[0]                     # Remove by index</pre>
+<p>List length:</p>
+<pre>print(len(fruits))         # How many items?</pre>
+<p>Loop through a list:</p>
+<pre>for fruit in fruits:
+    print(fruit)</pre>
+<p>Check if an item exists:</p>
+<pre>if &quot;apple&quot; in fruits:
+    print(&quot;Apple is in the list!&quot;)</pre>
+<p>Memory Palace: List Operations</p>
+<p>Walk through your room: 1. Shelf: [] — a shelf holding items (the list) 2. First item on shelf: [0] — the first thing you grab 3. Add to shelf: .append() — place something at the end 4. Take off shelf: .pop() — grab the last thing 5. Count things: len() — how many items on the shelf</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>How do you create a list of three colors?</li><li>What index does the first item have?</li><li>What does .append() do?</li><li>What does len() return?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Create a list of 5 favorite movies. Print the first and last movie.</li><li>Add a new movie to the end. Insert one at position 0.</li><li>Loop through the list and print each movie with its number (1. Movie A, 2. Movie</li></ul>
+<pre>      B…)</pre>
+<ul><li>Check if “Inception” is in your list. Print a message either way.</li><li>Interleaving: In SQL, you use WHERE to filter rows. In Python, how would you</li></ul>
+<pre>      filter a list to only include items that start with “A”?</pre>
+<h3>Spaced Review (from Lesson 8)</h3>
+<ul><li>Write a while loop that prints numbers 1 to 10.</li><li>What’s the difference between for and while?</li><li>How do you exit a loop early?</li></ul>
+<h2>Lesson 10: List Operations — Slicing and Sorting</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>How would you get just items 2 through 5 from a list?</li><li>How would you sort a list alphabetically?</li></ul>
+<h3>Core Lesson</h3>
+<p>Slicing — getting parts of a list:</p>
+<p>numbers = [10, 20, 30, 40, 50, 60]</p>
+<pre>print(numbers[1:4])             # [20, 30, 40] (index 1 up to, NOT including, 4)
+print(numbers[:3])              # [10, 20, 30] (from start to index 3)
+print(numbers[3:])              # [40, 50, 60] (from index 3 to end)
+print(numbers[-3:])             # [40, 50, 60] (last 3 items)
+print(numbers[::2])             # [10, 30, 50] (every 2nd item)</pre>
+<p>Sorting:</p>
+<p>numbers = [3, 1, 4, 1, 5, 9]</p>
+<pre>numbers.sort()            # Changes the list: [1, 1, 3, 4, 5, 9]</pre>
+<p>numbers.sort(reverse=True)# [9, 5, 4, 3, 1, 1]</p>
+<p>fruits = [&quot;banana&quot;, &quot;apple&quot;, &quot;cherry&quot;] sorted_fruits = sorted(fruits) # Returns a NEW sorted list, original uncha</p>
+<p>Joining a list into a string:</p>
+<p>words = [&quot;Python&quot;, &quot;is&quot;, &quot;fun&quot;] sentence = &quot; &quot;.join(words)</p>
+<pre>print(sentence) # Python is fun</pre>
+<p>Splitting a string into a list:</p>
+<p>sentence = &quot;Python is fun&quot; words = sentence.split()</p>
+<pre>print(words) # [&quot;Python&quot;, &quot;is&quot;, &quot;fun&quot;]</pre>
+<p>List comprehensions (shortcut for creating lists):</p>
+<p># Normal way squares = []</p>
+<pre>for i in range(10):
+    squares.append(i ** 2)</pre>
+<h3># Shortcut</h3>
+<p>squares = [i ** 2 for i in range(10)] # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>How do you get items at indexes 2, 3, and 4 from a list?</li><li>What’s the difference between sort() and sorted()?</li><li>What does &quot;-&quot;.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]) produce?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Create a list of numbers: [7, 2, 9, 4, 1, 8]. Sort it. Print the first 3</li></ul>
+<pre>      numbers.</pre>
+<ul><li>Take the string “Python is amazing” and split it into words. Print each word</li></ul>
+<pre>      on a new line.</pre>
+<ul><li>Create a list of 10 numbers. Use slicing to print: first 5, last 3, every 2nd number.</li><li>Use a list comprehension to create a list of even numbers from 2 to 20.</li><li>Interleaving: In SQL, ORDER BY sorts results. In Python, what method sorts a</li></ul>
+<pre>      list?</pre>
+<h3>Spaced Review (from Lesson 9)</h3>
+<ul><li>How do you add an item to the end of a list?</li><li>What does len([1, 2, 3]) return?</li><li>How do you access the last item of a list?</li></ul>
+<h2>Lesson 11: Dictionaries — Labels for Your Data</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If you wanted to store a person’s name, age, and city, would you use a list?</li><li>What would be better than a numbered list for labeled data?</li></ul>
+<h3>Core Lesson</h3>
+<p>A dictionary stores key-value pairs. Instead of index numbers, you use labels (keys).</p>
+<pre>student = {
+    &quot;name&quot;: &quot;Priya&quot;,
+    &quot;age&quot;: 15,
+    &quot;city&quot;: &quot;Mumbai&quot;,
+    &quot;grade&quot;: &quot;A&quot;
+}</pre>
+<p>Access values by key:</p>
+<pre>print(student[&quot;name&quot;])           # Priya
+print(student[&quot;age&quot;])            # 15</pre>
+<p>Modify and add:</p>
+<pre>student[&quot;age&quot;] = 16                    # Change existing
+student[&quot;subject&quot;] = &quot;CS&quot;              # Add new key-value pair</pre>
+<p>Check if a key exists:</p>
+<pre>if &quot;grade&quot; in student:
+    print(&quot;Grade:&quot;, student[&quot;grade&quot;])</pre>
+<p>Get all keys, values, or items:</p>
+<pre>print(student.keys())              # dict_keys([&#x27;name&#x27;, &#x27;age&#x27;, &#x27;city&#x27;, &#x27;grade&#x27;])
+print(student.values())            # dict_values([&#x27;Priya&#x27;, 15, &#x27;Mumbai&#x27;, &#x27;A&#x27;])
+print(student.items())             # dict_items([(&#x27;name&#x27;, &#x27;Priya&#x27;), (&#x27;age&#x27;, 15), ...]</pre>
+<p>Loop through a dictionary:</p>
+<pre>for key, value in student.items():
+    print(key, &quot;:&quot;, value)</pre>
+<p>Safe access (no error if key missing):</p>
+<pre>print(student.get(&quot;phone&quot;))                         # None (no error)
+print(student.get(&quot;phone&quot;, &quot;N/A&quot;))                  # N/A (default value)</pre>
+<p>Dictionary vs List: - List: ordered, access by index ([0], [1]) - Dict: unordered, access by key ([&quot;name&quot;], [&quot;age&quot;])</p>
+<p>List of dictionaries (very common in real code):</p>
+<p>students = [</p>
+<pre>    {&quot;name&quot;: &quot;Priya&quot;, &quot;age&quot;: 15, &quot;grade&quot;: &quot;A&quot;},
+    {&quot;name&quot;: &quot;Raj&quot;, &quot;age&quot;: 16, &quot;grade&quot;: &quot;B&quot;},
+    {&quot;name&quot;: &quot;Anika&quot;, &quot;age&quot;: 15, &quot;grade&quot;: &quot;A&quot;}</pre>
+<p>]</p>
+<pre>for student in students:
+    print(student[&quot;name&quot;], &quot;got&quot;, student[&quot;grade&quot;])</pre>
+<p>Feynman Technique Prompt</p>
+<p>Explain: “What’s the difference between a list and a dictionary?”</p>
+<p>A list is like a numbered row of lockers. You open locker 0, locker 1, locker 2. A dictionary is like labeled boxes. You open the “books” box, the “clothes” box, the “snacks” box. Labels are more useful when you have many different types of things.</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>How do you create a dictionary with key “name” and value “Raj”?</li><li>How do you access the value for key “age”?</li><li>What does .get() do that direct access doesn’t?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Create a dictionary for yourself: name, age, city, favorite_food.</li></ul>
+<ul><li>Print each key-value pair using a loop.</li><li>Create a dictionary for a book: title, author, year, rating.</li><li>Create a list of 3 book dictionaries. Loop through and print each title and rating.</li><li>Interleaving: In SQL, a table has rows and columns. In Python, what structure is</li></ul>
+<pre>      most like a row of a table?</pre>
+<h3>Spaced Review (from Lesson 10)</h3>
+<ul><li>What does [1, 2, 3, 4, 5][1:4] return?</li><li>What’s the difference between sort() and sorted()?</li><li>How do you split a string into a list of words?</li></ul>
+<p>🔥 Fun Zone: Part 3 Games Game: Spot the Bug 🔍</p>
+<p># Bug 1 fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]</p>
+<pre>print(fruits[3])</pre>
+<p># Bug 2</p>
+<pre>student = {&quot;name&quot;: &quot;Raj&quot;, &quot;age&quot;: 16}
+print(student[&quot;grade&quot;])</pre>
+<p># Bug 3 numbers = [5, 2, 8, 1] numbers.sort</p>
+<pre>print(numbers)</pre>
+<p># Bug 4</p>
+<pre>inventory = {&quot;apples&quot;: 10, &quot;bananas&quot;: 5}</pre>
+<p>inventory.apples = 20</p>
+<p># Bug 5 text = &quot;hello&quot; text[0] = &quot;H&quot;</p>
+<p>Game: List vs Dict — Quick Quiz 🎯</p>
+<p>For each scenario, decide: list or dictionary?</p>
+<ul><li>Storing 10 student names</li><li>Storing a student’s name, age, and grade</li><li>The days of the week</li><li>A phonebook (names → numbers)</li><li>The top 5 scores in a game</li><li>A person’s profile (height, weight, eye color, birthday)</li><li>Items in a shopping cart</li></ul>
+<ul><li>A menu (item name → price)</li></ul>
+<h3>Answers: 1=list, 2=dict, 3=list, 4=dict, 5=list, 6=dict, 7=list, 8=dict</h3>
+<p>Game: Build Your Own Phonebook 📞</p>
+<p>Write a program that: 1. Stores names and phone numbers in a dictionary 2. Lets the user add new contacts 3. Lets the user look up a number by name 4. Prints all contacts</p>
+<p>Start with these contacts:</p>
+<pre>phonebook = {
+    &quot;Mom&quot;: &quot;9876543210&quot;,
+    &quot;Dad&quot;: &quot;9876543211&quot;,
+    &quot;Best Friend&quot;: &quot;9876543212&quot;
+}</pre>
+<p>Menu:</p>
+<ul><li>Look up a contact</li><li>Add a contact</li><li>Show all contacts</li><li>Quit</li></ul>
+<p>Game: The Shopping List Challenge 🛒</p>
+<p>Create a shopping list program: 1. Start with an empty list 2. The user can add items (one at a time) 3. The user can remove items 4. The user can view the full list 5. The user can sort the list 6. Type “done” to finish</p>
+<h3>Bonus: Instead of a list, use a dictionary where each item has a quantity:</h3>
+<pre>shopping = {&quot;apples&quot;: 3, &quot;milk&quot;: 2, &quot;bread&quot;: 1}</pre>
+<p>Game: The Data Transformer 🔄</p>
+<p>Convert this list of lists into a list of dictionaries:</p>
+<p># From this (list of lists): data = [</p>
+<pre>    [&quot;Priya&quot;, 15, &quot;A&quot;],
+    [&quot;Raj&quot;, 16, &quot;B&quot;],
+    [&quot;Anika&quot;, 15, &quot;A&quot;]</pre>
+<p>]</p>
+<p># To this (list of dictionaries): # [</p>
+<pre>#     {&quot;name&quot;: &quot;Priya&quot;, &quot;age&quot;: 15, &quot;grade&quot;: &quot;A&quot;},
+#     {&quot;name&quot;: &quot;Raj&quot;, &quot;age&quot;: 16, &quot;grade&quot;: &quot;B&quot;},
+#     {&quot;name&quot;: &quot;Anika&quot;, &quot;age&quot;: 15, &quot;grade&quot;: &quot;A&quot;}</pre>
+<p># ]</p>
+<p>Write the code to transform it. This is exactly what real programmers do daily — restructuring data.</p>
+<h2>Part Four: Functions &amp; Modules</h2>
+<h2>Lesson 12: Functions — Reusable Code</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>If you had a calculation you needed to do 10 times, would you rewrite it each time?</li><li>What word means “a reusable block of code”?</li></ul>
+<h3>Core Lesson</h3>
+<p>A function is a reusable block of code. Define it once, use it many times.</p>
+<p>Defining a function:</p>
+<pre>def greet():
+    print(&quot;Hello!&quot;)</pre>
+<p>Calling a function:</p>
+<pre>greet()     # Hello!
+greet()     # Hello!</pre>
+<p>Functions with parameters (input):</p>
+<pre>def greet(name):
+    print(&quot;Hello,&quot;, name)</pre>
+<pre>greet(&quot;Priya&quot;)         # Hello, Priya
+greet(&quot;Raj&quot;)           # Hello, Raj</pre>
+<p>Functions with multiple parameters:</p>
+<pre>def introduce(name, age):
+    print(name, &quot;is&quot;, age, &quot;years old&quot;)</pre>
+<p>introduce(&quot;Priya&quot;, 15)</p>
+<p>Functions that return values:</p>
+<pre>def add(a, b):
+    return a + b</pre>
+<p>result = add(5, 3)</p>
+<pre>print(result) # 8</pre>
+<p>Why return vs print: return gives a value back to use in other code. print just shows it on screen.</p>
+<pre>def double(x):
+    return x * 2</pre>
+<p>result = double(5) + double(10)</p>
+<pre>print(result) # 30</pre>
+<p># If double used print instead of return, this wouldn&#x27;t work</p>
+<p>Default parameter values:</p>
+<pre>def greet(name, greeting=&quot;Hello&quot;):
+    print(greeting + &quot;, &quot; + name)</pre>
+<pre>greet(&quot;Priya&quot;)                   # Hello, Priya
+greet(&quot;Raj&quot;, &quot;Hi&quot;)               # Hi, Raj</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>Write a function called square that takes a number and returns its square.</li><li>Write a function called say_hello that takes a name and prints “Hello,</li></ul>
+<pre>      [name]”.</pre>
+<ul><li>What’s the difference between return and print?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Write a function add that takes two numbers and returns their sum.</li><li>Write a function is_even that takes a number and returns True if it’s even,</li></ul>
+<pre>      False otherwise.</pre>
+<ul><li>Write a function greet_time that takes a name and a time of day</li></ul>
+<pre>      (“morning”, “afternoon”, “evening”) and prints “Good
+      [time], [name]!”.</pre>
+<ul><li>Write a function average that takes a list of numbers and returns the average.</li><li>Interleaving: In SQL, you use functions like COUNT() and AVG(). In Python, how</li></ul>
+<pre>      do you create your own reusable function?</pre>
+<h3>Spaced Review (from Lesson 11)</h3>
+<ul><li>How do you create a dictionary with keys “a” and “b”?</li><li>What method safely accesses a dictionary key?</li><li>How do you loop through key-value pairs in a dictionary?</li></ul>
+<h2>Lesson 13: Return Values and Scope</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>Can a function call another function?</li><li>If you create a variable inside a function, can you use it outside?</li></ul>
+<h3>Core Lesson</h3>
+<p>Functions can call other functions:</p>
+<pre>def double(x):
+    return x * 2</pre>
+<pre>def quadruple(x):
+    return double(double(x))</pre>
+<pre>print(quadruple(5))          # 20</pre>
+<p>Scope — where variables live:</p>
+<p># Global variable (outside functions) message = &quot;Hello&quot;</p>
+<pre>def greet():
+    # Local variable (inside function)
+    name = &quot;Priya&quot;
+    print(message, name) # Can access both</pre>
+<pre>greet()       # Hello Priya
+print(message) # Hello (global is accessible)
+print(name)     # Error! name only exists inside greet()</pre>
+<p>Returning multiple values:</p>
+<pre>def get_min_max(numbers):
+    return min(numbers), max(numbers)</pre>
+<p>lowest, highest = get_min_max([3, 1, 4, 1, 5])</p>
+<pre>print(lowest)   # 1
+print(highest) # 5</pre>
+<p>None — the “nothing” value:</p>
+<pre>def no_return():
+    pass # Does nothing</pre>
+<p>result = no_return()</p>
+<pre>print(result) # None</pre>
+<p>Functions that don’t have a return statement return None.</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>What does “scope” mean?</li><li>Can a function access a variable defined outside it?</li><li>Can code outside a function access a variable defined inside it?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Write a function celsius_to_fahrenheit that converts temperature. Then</li></ul>
+<pre>      write a function that converts a list of temperatures.</pre>
+<ul><li>Write a function calculate that takes three numbers and returns the sum,</li></ul>
+<pre>      average, and product (three values).</pre>
+<ul><li>Write a function factorial(n) that returns n! (1 × 2 × 3 × … × n).</li><li>Interleaving: In SQL, you use subqueries (a query inside another query). In</li></ul>
+<pre>      Python, what’s the equivalent — a function inside another function?</pre>
+<h3>Spaced Review (from Lesson 12)</h3>
+<ul><li>What keyword defines a function?</li><li>How do you pass data into a function?</li><li>What does return do?</li></ul>
+<h2>Lesson 14: Modules — Borrowing Superpowers</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>Do you think Python has built-in math functions like square root?</li><li>How would you access code that someone else wrote?</li></ul>
+<h3>Core Lesson</h3>
+<p>Modules are collections of code written by other people. Python has hundreds built-in.</p>
+<p>Import a module:</p>
+<pre>import math</pre>
+<pre>print(math.sqrt(16))              # 4.0
+print(math.pi)                    # 3.14159...
+print(math.floor(3.7))            # 3
+print(math.ceil(3.2))             # 4</pre>
+<p>Import specific functions:</p>
+<pre>from math import sqrt, pi</pre>
+<pre>print(sqrt(25))        # 5.0 (no need to write math.sqrt)
+print(pi)              # 3.14159</pre>
+<p>Random module (very useful for games):</p>
+<pre>import random</pre>
+<pre>print(random.randint(1, 10))      # Random number between 1 and 10
+print(random.choice([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])) # Random item from list
+print(random.shuffle([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])) # Shuffle the list</pre>
+<p>Time module:</p>
+<pre>import time</pre>
+<pre>print(&quot;Starting...&quot;)</pre>
+<p>time.sleep(2) # Wait 2 seconds</p>
+<pre>print(&quot;Done!&quot;)</pre>
+<p>Your own modules: Any .py file can be imported into another.</p>
+<p># File: my_functions.py</p>
+<pre>def greet(name):
+    print(&quot;Hello,&quot;, name)</pre>
+<p># File: main.py</p>
+<pre>from my_functions import greet</pre>
+<p>greet(&quot;Priya&quot;)</p>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>How do you import the math module?</li><li>How do you import just randint from random?</li><li>What module would you use to get today’s date?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Use math to calculate the square root of 144 and print it.</li><li>Use random to pick a random fruit from [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;,</li></ul>
+<pre>      &quot;date&quot;].</pre>
+<ul><li>Use random to roll a 6-sided die 10 times. Print each roll.</li><li>Interleaving: Write a number guessing game: random number 1-100, user</li></ul>
+<pre>      guesses, program says higher/lower.</pre>
+<ul><li>Interleaving: In SQL, you use built-in functions like UPPER(), COUNT(), AVG(). In</li></ul>
+<pre>      Python, where do built-in functions live?</pre>
+<h3>Spaced Review (from Lesson 13)</h3>
+<ul><li>What happens if you try to use a variable defined inside a function, outside that</li></ul>
+<pre>      function?</pre>
+<ul><li>How do you return multiple values from a function?</li><li>What value does a function return if it has no return statement?</li></ul>
+<p>🔥 Fun Zone: Part 4 Games Game: Spot the Bug 🔍</p>
+<p># Bug 1</p>
+<pre>def double(x)
+    return x * 2</pre>
+<p># Bug 2</p>
+<pre>def add(a, b):
+    total = a + b</pre>
+<p>result = add(5, 3)</p>
+<pre>print(result)</pre>
+<p># Bug 3</p>
+<pre>import maths
+print(maths.sqrt(25))</pre>
+<p># Bug 4</p>
+<pre>from random import randint
+print(randint) # Oops, forgot the parentheses</pre>
+<p># Bug 5</p>
+<pre>def greet(name=&quot;World&quot;, greeting):
+    print(greeting, name)</pre>
+<p>Game: Build Your Own Calculator 🧮</p>
+<p>Write functions for a calculator:</p>
+<pre>def add(a, b): return a + b
+def subtract(a, b): return a - b
+def multiply(a, b): return a * b
+def divide(a, b): return a / b
+def power(a, b): return a ** b
+def mod(a, b): return a % b</pre>
+<p>Then build a menu:</p>
+<ul><li>Add</li><li>Subtract</li><li>Multiply</li><li>Divide</li><li>Power</li><li>Modulo</li></ul>
+<p>Choose: 1 Enter first number: 10</p>
+<p>Enter second number: 5 Result: 15</p>
+<p>Bonus: Add a history feature that stores all calculations in a list.</p>
+<p>Game: Function Chain Challenge 🔗</p>
+<p>Write these functions, then chain them together:</p>
+<pre>def double(x): return x * 2
+def add_one(x): return x + 1
+def square(x): return x ** 2
+def half(x): return x / 2</pre>
+<p>Challenge: Start with 5, apply double, then add_one, then square, then half. What do you get?</p>
+<p>Game: Import Detective 🕵</p>
+<p>For each task, figure out which module to import:</p>
+<ul><li>Generate a random decimal between 0 and 1 → ?</li><li>Calculate the cosine of 45 degrees → ?</li><li>Get today’s date → ?</li><li>Wait 3 seconds before continuing → ?</li><li>Round 3.7 down to 3 → ?</li></ul>
+<p>Answers: 1 = random.random(), 2 = math.cos(), 3 = datetime.datetime.now(), 4 = time.sleep(), 5 = math.floor()</p>
+<p>Game: Mad Libs — Function Edition</p>
+<p>Write a Mad Libs program using functions:</p>
+<pre>def mad_lib(name, place, animal, food, number):
+    story = f&quot;&quot;&quot;
+    {name} went to {place} and saw a giant {animal}.
+    The {animal} was eating {food}.
+    {name} counted {number} of them and ran away!
+    &quot;&quot;&quot;
+    print(story)</pre>
+<p># Get inputs from the user name = input(&quot;Enter a name: &quot;) place = input(&quot;Enter a place: &quot;) animal = input(&quot;Enter an animal: &quot;) food = input(&quot;Enter a food: &quot;) number = input(&quot;Enter a number: &quot;)</p>
+<p>mad_lib(name, place, animal, food, number)</p>
+<h2>Part Five: Real-World Python</h2>
+<h2>Lesson 15: Working with Files</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>How would you save data to a file so it exists after your program ends?</li><li>How would you read data from a file back into your program?</li></ul>
+<h3>Core Lesson</h3>
+<p>Writing to a file:</p>
+<p>with open(&quot;notes.txt&quot;, &quot;w&quot;) as file:</p>
+<pre>    file.write(&quot;Hello, file!\n&quot;)
+    file.write(&quot;This is line 2.\n&quot;)</pre>
+<p>&quot;w&quot; = write mode (creates a new file or overwrites existing). \n = new line.</p>
+<p>Reading from a file:</p>
+<p>with open(&quot;notes.txt&quot;, &quot;r&quot;) as file:</p>
+<pre>    content = file.read()
+    print(content)</pre>
+<p>&quot;r&quot; = read mode.</p>
+<p>Reading line by line:</p>
+<p>with open(&quot;notes.txt&quot;, &quot;r&quot;) as file:</p>
+<pre>    for line in file:
+        print(line) # Each line, one at a time</pre>
+<p>Appending to a file (add without overwriting):</p>
+<p>with open(&quot;notes.txt&quot;, &quot;a&quot;) as file:</p>
+<pre>    file.write(&quot;This line is added at the end.\n&quot;)</pre>
+<p>&quot;a&quot; = append mode.</p>
+<p>The with statement: It automatically closes the file when done. Always use it.</p>
+<p>Writing a list to a file:</p>
+<p>fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]</p>
+<p>with open(&quot;fruits.txt&quot;, &quot;w&quot;) as file:</p>
+<pre>    for fruit in fruits:
+        file.write(fruit + &quot;\n&quot;)</pre>
+<p>Reading a file back into a list:</p>
+<p>with open(&quot;fruits.txt&quot;, &quot;r&quot;) as file:</p>
+<pre>    fruits = [line.strip() for line in file]
+    print(fruits) # [&#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;cherry&#x27;]</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>How do you open a file for writing?</li><li>How do you read all content from a file?</li><li>What does &quot;a&quot; mode do?</li><li>What does with do?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Write a program that saves 5 of your favorite songs to a file called songs.txt.</li><li>Write a program that reads songs.txt and prints each song with a number.</li><li>Write a program that asks the user for a filename and content, then saves it.</li><li>Create a “diary” program: each time you run it, it asks for today’s entry</li></ul>
+<pre>      and appends it to diary.txt. Show all previous entries first.</pre>
+<ul><li>Interleaving: In SQL, you INSERT data into a table and SELECT to read it. In</li></ul>
+<pre>      Python, what’s the file equivalent of INSERT? What’s the equivalent of
+      SELECT?</pre>
+<h3>Spaced Review (from Lesson 14)</h3>
+<ul><li>How do you import the random module?</li><li>Write code to pick a random number between 1 and 6.</li><li>What module would you use for math functions?</li></ul>
+<h2>Lesson 16: Error Handling</h2>
+<p>Pre-Test Warm-Up</p>
+<ul><li>What happens when Python runs into an error?</li><li>Can you catch errors before they crash your program?</li></ul>
+<h3>Core Lesson</h3>
+<p>Try/Except — catch errors gracefully:</p>
+<p>try:</p>
+<pre>    number = int(input(&quot;Enter a number: &quot;))
+     print(&quot;You entered:&quot;, number)</pre>
+<p>except ValueError:</p>
+<pre>     print(&quot;That wasn&#x27;t a valid number!&quot;)</pre>
+<p>If the user types “hello” instead of a number, the program doesn’t crash. It prints the error message.</p>
+<p>Catching different errors:</p>
+<p>try:</p>
+<pre>    num1 = int(input(&quot;First number: &quot;))
+    num2 = int(input(&quot;Second number: &quot;))
+    result = num1 / num2
+     print(&quot;Result:&quot;, result)</pre>
+<p>except ValueError:</p>
+<pre>     print(&quot;Please enter valid numbers.&quot;)</pre>
+<p>except ZeroDivisionError:</p>
+<pre>     print(&quot;Can&#x27;t divide by zero!&quot;)</pre>
+<p>Try/Except/Else:</p>
+<p>try:</p>
+<pre>    number = int(input(&quot;Enter a number: &quot;))</pre>
+<p>except ValueError:</p>
+<pre>     print(&quot;Not a number!&quot;)
+else:
+     print(&quot;Your number squared is:&quot;, number ** 2)</pre>
+<p>The else block runs only if no error occurred.</p>
+<p>Try/Except/Finally:</p>
+<p>try:</p>
+<pre>    file = open(&quot;data.txt&quot;, &quot;r&quot;)
+    content = file.read()</pre>
+<p>except FileNotFoundError:</p>
+<pre>    print(&quot;File not found.&quot;)</pre>
+<p>finally:</p>
+<pre>    print(&quot;This always runs.&quot;)</pre>
+<p>finally runs whether there’s an error or not.</p>
+<p>Raise your own errors:</p>
+<pre>def set_age(age):
+    if age &lt; 0 or age &gt; 150:
+        raise ValueError(&quot;Age must be between 0 and 150&quot;)
+    print(&quot;Age set to:&quot;, age)</pre>
+<h3>Active Recall Checkpoint</h3>
+<ul><li>What keyword starts a block that catches errors?</li><li>What happens to the program if you don’t catch an error?</li><li>When does the else block in try/except run?</li></ul>
+<h3>Practice Set</h3>
+<ul><li>Ask the user for a number. Catch any ValueError and print a friendly message.</li><li>Ask for two numbers and divide them. Catch both ValueError and</li></ul>
+<pre>      ZeroDivisionError.</pre>
+<ul><li>Try to open a file that doesn’t exist. Catch the error and print “File not</li></ul>
+<pre>      found, creating it… then create the file.</pre>
+<ul><li>Write a function get_integer() that keeps asking until the user enters a valid</li></ul>
+<pre>      integer.</pre>
+<ul><li>Interleaving: In SQL, what happens if you run an invalid query? In Python,</li></ul>
+<pre>      what’s the equivalent of that error?</pre>
+<h3>Spaced Review (from Lesson 15)</h3>
+<ul><li>How do you write to a file?</li><li>What does &quot;a&quot; mode do?</li><li>How do you read a file line by line?</li></ul>
+<h2>Lesson 17: Final Project — Personal Journal</h2>
+<p>Pre-Test Warm-Up</p>
+<p>Before starting, review these concepts: 1. How do you write to a file? 2. How do you use input()? 3. How do you loop until a condition is met?</p>
+<p>Project: A Journal App</p>
+<p>Build a complete journal application. Features: - Add new entries (with date/time) - View all entries - Search entries by keyword - Delete all entries - Save everything to a file</p>
+<h3>Step 1: Setup</h3>
+<pre>import datetime
+import os</pre>
+<p>JOURNAL_FILE = &quot;journal.txt&quot;</p>
+<h3>Step 2: Add entry</h3>
+<pre>def add_entry():
+    date = datetime.datetime.now().strftime(&quot;%Y-%m-%d %H:%M&quot;)
+    text = input(&quot;Write your entry: &quot;)</pre>
+<pre>     with open(JOURNAL_FILE, &quot;a&quot;) as file:
+         file.write(f&quot;[{date}]\n{text}\n---\n&quot;)</pre>
+<pre>     print(&quot;Entry saved!&quot;)</pre>
+<h3>Step 3: View all entries</h3>
+<pre>def view_entries():
+    try:
+         with open(JOURNAL_FILE, &quot;r&quot;) as file:
+             content = file.read()
+             if content:
+                 print(&quot;\n=== YOUR JOURNAL ===\n&quot;)
+                 print(content)
+             else:
+                 print(&quot;No entries yet.&quot;)
+    except FileNotFoundError:
+         print(&quot;No entries yet.&quot;)</pre>
+<h3>Step 4: Search entries</h3>
+<pre>def search_entries():
+    keyword = input(&quot;Search for: &quot;).lower()
+    found = False</pre>
+<pre>     try:
+         with open(JOURNAL_FILE, &quot;r&quot;) as file:
+             for line in file:
+                 if keyword in line.lower():
+                     print(line.strip())
+                     found = True
+         if not found:
+             print(&quot;No matching entries.&quot;)
+     except FileNotFoundError:
+         print(&quot;No entries yet.&quot;)</pre>
+<h3>Step 5: Delete all</h3>
+<pre>def delete_all():
+    confirm = input(&quot;Delete all entries? (yes/no): &quot;)
+    if confirm.lower() == &quot;yes&quot;:
+        open(JOURNAL_FILE, &quot;w&quot;).close() # Clear the file
+        print(&quot;All entries deleted.&quot;)</pre>
+<h3>Step 6: Main menu</h3>
+<pre>def main():
+    while True:
+        print(&quot;\n=== JOURNAL ===&quot;)
+        print(&quot;1. Add entry&quot;)
+        print(&quot;2. View all&quot;)
+        print(&quot;3. Search&quot;)
+        print(&quot;4. Delete all&quot;)
+        print(&quot;5. Quit&quot;)</pre>
+<pre>          choice = input(&quot;Choose: &quot;)</pre>
+<pre>            if choice == &quot;1&quot;:
+                add_entry()</pre>
+<pre>          elif choice == &quot;2&quot;:
+              view_entries()
+          elif choice == &quot;3&quot;:
+              search_entries()
+          elif choice == &quot;4&quot;:
+              delete_all()
+          elif choice == &quot;5&quot;:
+              print(&quot;Goodbye!&quot;)
+              break
+          else:
+              print(&quot;Invalid choice.&quot;)</pre>
+<pre>if __name__ == &quot;__main__&quot;:
+    main()</pre>
+<p>For students: Run this, add a few entries, view them, search for a word. You’ve just built a real application.</p>
+<p>For parents: Your child just built a working program. This is the same structure used in real apps — just with more features.</p>
+<h3>Practice: Extend the Journal</h3>
+<p>Add these features: 1. Entry count: Show how many entries exist when viewing 2. Export: Save entries to a separate file as plain text 3. Password: Add a simple password to protect the journal 4. Starred entries: Add a star system (mark entries as important)</p>
+<p>🔥 Fun Zone: Part 5 Games Game: Spot the Bug 🔍</p>
+<p># Bug 1 with open(&quot;data.txt&quot;, &quot;r&quot;) as file:</p>
+<pre>    content = file.read
+print(content)</pre>
+<p># Bug 2 with open(&quot;data.txt&quot;, &quot;w&quot;) as file:</p>
+<pre>    file.write(&quot;Hello&quot;)
+    content = file.read() # Can&#x27;t read in write mode!</pre>
+<p># Bug 3 try:</p>
+<pre>    num = int(input(&quot;Enter: &quot;))</pre>
+<p>except:</p>
+<pre>     print(&quot;Error!&quot;)
+    num = 0</pre>
+<p>finally:</p>
+<pre>     print(num * 2) # What if &#x27;num&#x27; was never defined?</pre>
+<p># Bug 4</p>
+<pre>def divide(a, b):
+    return a / b</pre>
+<pre>print(divide(5, 0))</pre>
+<p># Bug 5 file = open(&quot;test.txt&quot;, &quot;w&quot;) file.write(&quot;data&quot;) # Oops, forgot to close the file!</p>
+<p>Game: File Explorer Challenge</p>
+<p>Write a program that: 1. Shows all .txt files in the current folder 2. Lets the user pick one by number 3. Displays its contents 4. Asks if they want to edit it 5. If yes, appends new text</p>
+<p>Hint: Use os.listdir() to see files. Use .endswith(&quot;.txt&quot;) to filter.</p>
+<p>Game: Error Handling Speedrun ⚡</p>
+<p>Write each of these in under 30 seconds:</p>
+<ul><li>Try to convert input to int, catch ValueError</li><li>Try to open a file, catch FileNotFoundError</li><li>Try to divide two numbers, catch ZeroDivisionError</li><li>Try to access a list index that might not exist, catch IndexError</li></ul>
+<p>Game: Build Your Own Quiz App</p>
+<p>Write a program that quizzes the user on Python:</p>
+<p>questions = [</p>
+<pre>    {
+        &quot;question&quot;: &quot;What function prints to the screen?&quot;,
+        &quot;options&quot;: [&quot;A. print()&quot;, &quot;B. input()&quot;, &quot;C. type()&quot;, &quot;D. len()&quot;],
+        &quot;answer&quot;: &quot;A&quot;
+    },
+    {
+        &quot;question&quot;: &quot;What symbol starts a comment?&quot;,
+        &quot;options&quot;: [&quot;A. //&quot;, &quot;B. #&quot;, &quot;C. /*&quot;, &quot;D. --&quot;],
+        &quot;answer&quot;: &quot;B&quot;
+    },
+    # Add 3 more questions</pre>
+<p>]</p>
+<p># Then write code to: # 1. Ask each question # 2. Show the options # 3. Check the answer # 4. Keep score # 5. Show final score</p>
+<h2>Part Six: The Python Arcade 🎮</h2>
+<h2>Lesson 18: Challenge Modes</h2>
+<p>Come back here anytime for quick, fun practice.</p>
+<h3>Mode 1: Python in 60 Seconds ⏱️</h3>
+<p>Beginner (aim: 90s):</p>
+<ul><li>Print &quot;Hello, Python!&quot;</li><li>Create variable name = &quot;You&quot;, print &quot;Hello, [name]&quot;</li><li>Ask for a number, print it doubled</li><li>For loop that prints 1 to 10</li><li>If/else that checks if a number is even</li></ul>
+<p>Intermediate (aim: 120s):</p>
+<ul><li>Function that takes a list and returns the sum</li><li>Loop through a dict and print key: value</li><li>Write to a file, then read it back</li><li>Try/except that catches a ValueError</li><li>List comprehension for squares of 1-10</li></ul>
+<p>Advanced (aim: 180s):</p>
+<ul><li>Function that returns the factorial of a number</li><li>Read a file, count the words, print the count</li><li>Nested loop: print a 5x5 multiplication table</li><li>Pick random item from list, remove it, repeat until empty</li><li>Build a mini menu system with while True and break</li></ul>
+<h3>Mode 2: Code Poker</h3>
+<p>Draw random components. Combine into valid Python.</p>
+<pre>Roll Structure Action           Data
+1    for loop   print()         numbers 1-10
+2    if/else    double it       list of names
+3    while loop add to list     user input
+4    function   check if even random numbers
+5    try/except write to file   dictionary
+6    list comp calculate sum string</pre>
+<p>Example: Roll 1, 2, 4 → for loop that doubles each item from a list of names. Wait, you can’t double names! Adapt: for name in names: print(name.upper())</p>
+<h3>Mode 3: Python Crossword 🧩</h3>
+<p>Across:</p>
+<ul><li>P _ _ _ T — Shows output</li><li>I _ _ _ _ — Reads input</li><li>W _ _ _ E — Loop with condition</li><li>L _ _ T — Collection []</li><li>D _ C T — Collection {key:val}</li><li>R _ _ _ R _ — Send back value</li><li>I _ _ _ _ T — Load a module</li></ul>
+<p>Down:</p>
+<ul><li>I _ — Decision maker</li><li>F _ R — Loop for each item</li><li>E _ _ F — Another condition</li><li>B _ E _ K — Exit loop</li><li>T _ P — Check data type</li><li>D _ F — Create a function</li><li>N _ _ E — The nothing value</li></ul>
+<h3>Mode 4: Python Chain 🔗</h3>
+<p>Start with this, modify step by step:</p>
+<p>numbers = [1, 2, 3, 4, 5]</p>
+<ul><li>Print each number</li><li>Print only even numbers</li><li>Print the square of each even number</li><li>Save the squares to a file</li><li>Read the file back and print each line</li><li>Catch the error if the file doesn’t exist</li></ul>
+<h3>Mode 5: Feynman Challenge 🧒</h3>
+<p>Explain each to a 10-year-old:</p>
+<h3>Roll Concept</h3>
+<pre>1     What is a variable?
+2     How does a for loop work?
+3     What’s the difference between a list and a dict?
+4     What does a function do?
+5     Why do we use try/except?
+6     How does a while loop differ from a for loop?</pre>
+<h3>Mode 6: Real-World Translator</h3>
+<p># Real world: &quot;I want to ask the user their name and say hello&quot; # Python: name = input(&quot;What&#x27;s your name? &quot;)</p>
+<pre>print(&quot;Hello,&quot;, name)</pre>
+<p>Translate these:</p>
+<ul><li>&quot;Count from 1 to 20 and print only the odd numbers.&quot;</li></ul>
+<pre>   Python: _________________________________</pre>
+<ul><li>&quot;Keep asking for a password until the user types &#x27;secret&#x27;.&quot;</li></ul>
+<pre>   Python: _________________________________</pre>
+<ul><li>&quot;Take a list of numbers and return only the ones greater than 10.&quot;</li></ul>
+<pre>   Python: _________________________________</pre>
+<ul><li>&quot;Save the user&#x27;s to-do list to a file so they can see it later.&quot;</li></ul>
+<pre>   Python: _________________________________</pre>
+<ul><li>&quot;Roll a 6-sided die 100 times and count how many times each number comes</li></ul>
+<pre>   Python: _________________________________</pre>
+<h3>Mode 7: Two-Player Showdown 👥</h3>
+<p>Setup: Two computers, or share one screen.</p>
+<p>How to play: 1. Player 1 says: “Write code that prints the 7 times table.” 2. Both write. Count to 3, show your code. 3. Both answers correct? +1 each. Faster? +1 bonus. 4. Player 2 says: “Write a function that checks if a word is a palindrome (reads the same backward).” 5. Repeat.</p>
+<p>Scoring: - Working code: +1 - Works on first try: +2 - Elegant solution (shorter, cleaner): +3</p>
+<h3>Mode 8: Python Code Golf ⛳</h3>
+<p>Write the shortest possible code for each task. Fewer characters = better score.</p>
+<ul><li>Print &quot;Hello&quot; 10 times                        (Short: _______ chars)</li><li>Print even numbers from 0-10                   (Short: _______ chars)</li><li>Sum all numbers in a list                       (Short: _______ chars)</li><li>Check if a number is even                       (Short: _______ chars)</li><li>Pick a random item from a list                 (Short: _______ chars)</li></ul>
+<h3>Example: Print “Hello” 10 times: - Normal: for i in range(10):</h3>
+<pre>print(&quot;Hello&quot;) — 31 chars - Short: exec(&#x27;print(&quot;Hello&quot;);&#x27;*10) — 25 chars</pre>
+<ul><li>Even shorter: print(&quot;Hello\n&quot;*10) — 20 chars</li></ul>
+<h3>Mode 9: The Error Hunt 🔦</h3>
+<p>Each program has an error. Find it without running.</p>
+<p># 1</p>
+<pre>print(&quot;Hello)</pre>
+<p># 2 name = &quot;Priya&quot;</p>
+<pre>print(&quot;Hello&quot; + name + &quot;!&quot;)</pre>
+<p># 3</p>
+<pre>for i in range(5)
+    print(i)</pre>
+<p># 4 x = 10</p>
+<pre>if x &gt; 5:
+print(&quot;Big&quot;)</pre>
+<p># 5</p>
+<pre>def add(a, b)
+    return a + b</pre>
+<p># 6 numbers = [1, 2, 3]</p>
+<pre>print(numbers[3])</pre>
+<p># 7</p>
+<pre>student = {&quot;name&quot;: &quot;Raj&quot;}
+print(student[&quot;age&quot;])</pre>
+<p># 8 with open(&quot;data.txt&quot;, &quot;w&quot;) as file:</p>
+<pre>    content = file.read()</pre>
+<p># 9 num = input(&quot;Enter: &quot;)</p>
+<pre>print(num + 5)</pre>
+<p># 10</p>
+<pre>def greet(name=&quot;World&quot;, greeting):
+     print(greeting, name)</pre>
+<p>Mode 10: Build Your Own Mini-Project</p>
+<p>Pick one and build it. Use everything you’ve learned.</p>
+<pre>Difficulty               Project                         Concepts
+                         Magic 8 Ball — ask a yes/
+â                       no question, get random         random, input, list
+                         answer
+                         Temperature Converter
+â                                                       functions, math, input
+                         — C to F, F to C
+                         To-Do List — add, view,
+ââ                                                     lists, files, loops
+                         remove, save to file
+                         Password Generator —
+ââ                     generate random secure          random, strings, loops
+                         passwords
+                         Hangman — guess the
+⭐⭐⭐                                                   strings, loops, lists, files
+                         word letter by letter
+                         Flashcard Quizzer —
+                                                      dicts, files, functions,
+⭐⭐⭐                   show questions, track score,
+                                                      random
+                         save results
+                         Weather Logger — record
+⭐⭐⭐                   daily temp, show min/max/ files, datetime, stats
+                         avg</pre>
+<h3>Appendix A: Quick Reference</h3>
+<p>Common Functions</p>
+<pre>Function              What it does
+print()               Display output
+input()               Read user input (returns string)
+type()                Check data type
+len()                 Get length of list/string</pre>
+<p>int(), str(), float() Convert between types</p>
+<pre>range()               Generate number sequence</pre>
+<p>Loop Types</p>
+<pre>Loop                 When to use
+for i in range(n) Known number of times
+for item in list     Loop through items
+while condition      Unknown number of times
+while True: + break Menu systems</pre>
+<p>List Operations</p>
+<pre>Operation Code                 Result for [1, 2, 3]
+Access      list[0]            1</pre>
+<p>Add to end list.append(4) [1, 2, 3, 4]</p>
+<pre>Remove      list.remove(2) [1, 3]
+Length      len(list)          3
+Sort        list.sort()        [1, 2, 3]
+Slice       list[1:3]          [2, 3]</pre>
+<p>Data Types</p>
+<pre>Type       Example      Mutable?
+int        42           No
+float      3.14         No
+str        &quot;hello&quot;      No
+bool       True         No
+list       [1, 2, 3] Yes
+dict       {&quot;a&quot;: 1} Yes
+NoneType None           —</pre>
+<p>File Modes</p>
+<p>Mode Meaning Creates file? Overwrites?</p>
+<pre>&quot;r&quot;     Read      No           —
+&quot;w&quot;     Write     Yes          Yes
+&quot;a&quot;     Append Yes             No</pre>
+<p>Common Errors</p>
+<pre>Error                   Meaning
+SyntaxError             Typo in code (missing colon, quote, etc.)
+NameError               Variable doesn’t exist
+TypeError               Wrong type (string + number)
+ValueError              Wrong value (text where number expected)
+IndexError              List index out of range
+KeyError                Dict key doesn’t exist</pre>
+<p>FileNotFoundError File doesn’t exist ZeroDivisionError Dividing by zero IndentationError Wrong indentation</p>
+<h3>Appendix B: Your Study Schedule</h3>
+<pre>Day Lesson       Review
+1      Lesson 1 —
+2      Lesson 2 Lesson 1
+3      Lesson 3 Lesson 2
+4      Lesson 4 Lesson 3
+5      Lesson 5 Lessons 2, 4
+6      Lesson 6 Lessons 3, 5
+7      Lesson 7 Lessons 4, 6
+8      Lesson 8 Lessons 5, 7
+9      Lesson 9 Lessons 6, 8
+10     Lesson 10 Lessons 7, 9
+11     Lesson 11 Lessons 8, 10
+12     Lesson 12 Lessons 9, 11
+13     Lesson 13 Lessons 10, 12
+14     Lesson 14 Lessons 11, 13
+15     Lesson 15 Lessons 12, 14
+16     Lesson 16 Lessons 13, 15
+17     Lesson 17 Lessons 1-16 (comprehensive)
+18     Lesson 18 Deliberate practice on weak areas</pre>
+<h3>Appendix C: Memory Palace for Python Concepts</h3>
+<p>Walk through your house to remember Python’s core ideas:</p>
+<ul><li>Front Door: print() — you greet people at the door by announcing</li><li>Hallway Closet: Variables — labeled boxes where things are stored</li><li>Living Room: if/else — deciding what to do based on conditions</li><li>Stairs: for loop — going up each step, one at a time</li><li>Kitchen Counter: list — ingredients lined up in a row</li><li>Fridge: dict — labeled containers (eggs → shelf 1, milk → shelf 2)</li><li>Dining Table: function — a recipe you follow each time</li><li>Study Desk: file — saving and reading notes</li><li>Bedroom Drawer: try/except — careful handling of fragile items</li><li>Window: import — looking outside to bring in new tools</li></ul>
+<p>This course was built using the Study Smarter learning system. Every technique — spaced repetition, active recall, Feynman, interleaving, dual coding, Pomodoro, deliberate practice, pre-testing, and Memory Palaces — is embedded in the structure.</p>
+<h2>Your Spaced Repetition System</h2>
+<p>Lock Every Python Lesson Into Long-Term Memory The Schedule</p>
+<p>For every lesson, review at these intervals:</p>
+<pre>Review When                      How
+1st      Same day (before bed) Write all syntax from memory
+2nd      Next day                Answer the review prompts without looking
+3rd      3 days later            Code the examples from scratch
+4th      7 days later            Solve all practice problems from memory
+5th      14 days later           Build a mini-project using those concepts
+6th      30 days later           Full coding challenge — all topics</pre>
+<h3>Lesson Review Prompts</h3>
+<h2>Lesson 1-2: Variables, Data Types, print() 1. What data types does Python have?</h2>
+<p>Write them from memory. 2. How do you convert between types (str to int, int to str)? 3. Write a program that asks for name and age, then prints a greeting. 4. What’s the difference between = and ==?</p>
+<h2>Lesson 3-4: Strings, f-strings, input() 1. How do you get user input in Python? 2.</h2>
+<p>Write 3 different ways to include variables in a string. 3. What methods can you call on strings? List 5. 4. How do you handle whitespace in strings (.strip(), etc.)?</p>
+<h2>Lesson 5-6: if/elif/else, Comparison Operators 1. Write the full if/elif/else syntax</h2>
+<pre>from memory. 2. What comparison operators exist? 3. How do you combine conditions</pre>
+<p>(and/or/not)? 4. What’s the difference between is and ==?</p>
+<h2>Lesson 7-8: Lists, List Methods 1. Write 5 ways to create or modify a list. 2. What’s</h2>
+<p>the index of the first item? The last item? 3. What does .append() do? What about .pop()? 4. How do you slice a list? Write the syntax.</p>
+<h2>Lesson 9-10: for/while Loops, range() 1. Write a for loop that iterates over a list. 2.</h2>
+<p>Write a for loop using range(). 3. What’s the difference between for and while? 4. How do you break out of a loop? Skip an iteration?</p>
+<h2>Lesson 11-12: Dictionaries, Sets 1. How is a dictionary different from a list? 2. Write</h2>
+<p>the syntax for creating, adding to, and reading from a dict. 3. What’s the difference between dict.keys(), .values(), and .items()? 4. When would you use a set instead of a list?</p>
+<h2>Lesson 13-14: Functions, Parameters 1. Write a function definition from memory. 2.</h2>
+<p>What’s the difference between a parameter and an argument? 3. What’s a return value? What happens without return? 4. What are default parameters and how do you use them?</p>
+<h2>Lesson 15-16: Modules, File I/O 1. How do you import a module? Write 3 different</h2>
+<p>ways. 2. How do you read a file line by line? 3. What’s the with statement and why use it? 4. Write code that writes user input to a file.</p>
+<h3>Active Recall Coding Drills</h3>
+<p>For each drill: close the book, write the code, then check.</p>
+<p>Drill 1: “Create a list of 5 numbers. Loop through and print each doubled.” → for loop, list iteration</p>
+<p>Drill 2: “Ask the user for a number. Tell them if it’s even or odd.” → if/else, modulo</p>
+<p>Drill 3: “Create a dictionary with 3 student names and scores. Find the highest score.” → dict, max()</p>
+<p>Drill 4: “Write a function that takes a list and returns only the even numbers.” → function, list comprehension or loop</p>
+<p>Drill 5: “Read numbers from a file, sum them, print the result.” → file I/O, sum()</p>
+<p>SR Tracking Sheet</p>
+<p>Copy this for each lesson:</p>
+<h3>Lesson: _______________</h3>
+<p>□ Day 1 (same day) — Wrote syntax from memory □ Day 2 (next day) — Answered review prompts □ Day 3 (3 days) — Coded examples from scratch □ Day 7 (1 week) — Coding drills without notes □ Day 14 (2 weeks) — Built mini-project □ Day 30 (1 month) — Full coding challenge</p>
+<p>Pair this with “Learn Anything” and “Memory Techniques Handbook” for the complete learning system. Code a little every day — and review what you coded yesterday.</p>
+<p>Learn Python. Not by memorizing. By building.</p>
+</article>
+<div class="foot"><p>📚 Khatm! Aur kitabein padho:</p><a href="../../?tool=booklibrary">← Free Books Library</a></div>
+</main>
+<script>
+(function(){var K="tj_book_python-foundations",art=document.getElementById("book"),bar=document.getElementById("bar"),pct=document.getElementById("pct");
+var fs=parseInt(localStorage.getItem(K+"_fs")||"18",10);function setFs(){fs=Math.max(15,Math.min(26,fs));art.style.fontSize=fs+"px";localStorage.setItem(K+"_fs",fs)}
+document.getElementById("fplus").onclick=function(){fs+=1;setFs()};document.getElementById("fminus").onclick=function(){fs-=1;setFs()};setFs();
+var saved=parseFloat(localStorage.getItem(K+"_pos")||"0");
+if(saved>0.02&&saved<0.98){setTimeout(function(){window.scrollTo(0,saved*(document.documentElement.scrollHeight-innerHeight))},60)}
+var t;addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-innerHeight,p=h>0?scrollY/h:0;
+bar.style.width=(p*100)+"%";pct.textContent=Math.round(p*100)+"% padha";
+clearTimeout(t);t=setTimeout(function(){localStorage.setItem(K+"_pos",p);localStorage.setItem(K+"_pct",Math.round(p*100))},250)},{passive:true});
+})();
+</script></body></html>

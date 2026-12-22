@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Dev for Beginners — Free Book | ToolJaldi</title><link rel="canonical" href="https://aamirqureshiji.github.io/tooljaldi/books/web-dev-for-beginners/">
+<meta name="description" content="Hands-on web development for beginners — HTML, CSS and JavaScript, building 3 real projects from scratch. Read free online on ToolJaldi, no sign-up.">
+<meta property="og:title" content="Web Dev for Beginners — Free Book | ToolJaldi"><meta property="og:description" content="Hands-on web development for beginners — HTML, CSS and JavaScript, building 3 real projects from scratch.">
+<meta property="og:type" content="book"><meta property="og:url" content="https://aamirqureshiji.github.io/tooljaldi/books/web-dev-for-beginners/">
+<meta property="og:image" content="https://aamirqureshiji.github.io/tooljaldi/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "Web Dev for Beginners", "url": "https://aamirqureshiji.github.io/tooljaldi/books/web-dev-for-beginners/", "numberOfPages": 21, "inLanguage": "en", "isAccessibleForFree": true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>:root{--lime:#c8f169;--ink:#101820;--bg:#f7f9f2;--panel:#fff;--line:#dfe6d8;--muted:#5a6a72}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1116;--panel:#141e26;--ink:#eef4ea;--line:#26343e;--muted:#9db3ad}}
+*{box-sizing:border-box}body{margin:0;font-family:Archivo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+#bar{position:fixed;top:0;left:0;height:5px;background:var(--lime);width:0;z-index:50}
+header{position:sticky;top:0;background:var(--panel);border-bottom:2px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:40}
+header a{color:var(--ink);font-weight:800;text-decoration:none;background:var(--lime);padding:8px 12px;border-radius:999px;font-size:14px}
+header .sp{flex:1}header button{font:inherit;font-weight:800;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:22px 18px 70px}
+.cover{border-radius:20px;padding:30px 22px;color:#101820;margin-bottom:22px}
+.cover .em{font-size:52px}.cover h1{margin:10px 0 6px;font-size:clamp(26px,6vw,38px);line-height:1.12}.cover p{margin:4px 0;font-weight:600}
+article{font-size:18px;line-height:1.75}article p{margin:0 0 14px}
+article h2{font-size:1.45em;line-height:1.25;margin:34px 0 12px;border-bottom:3px solid var(--lime);padding-bottom:6px}
+article h3{font-size:1.15em;margin:26px 0 8px}
+article ul{margin:0 0 16px;padding-left:24px}article li{margin-bottom:7px}
+article pre{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;overflow-x:auto;font-size:.82em;line-height:1.55;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.foot{margin-top:44px;text-align:center}.foot a{display:inline-block;background:var(--lime);color:#101820;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:999px}
+.meta{color:var(--muted);font-size:14px;font-weight:600}</style></head><body>
+<div id="bar"></div>
+<header><a href="../../?tool=booklibrary">← 📚 Library</a><span class="sp"></span><span class="meta" id="pct"></span><button id="fminus" aria-label="Smaller font">A−</button><button id="fplus" aria-label="Bigger font">A+</button></header>
+<main>
+<div class="cover" style="background:linear-gradient(135deg,#ff8a5c,#c8f169)"><div class="em">🌐</div><h1>Web Dev for Beginners</h1><p>HTML, CSS &amp; JavaScript — Build Your First Website</p><p class="meta" style="color:#33413a">Coding · 21 pages · Free on ToolJaldi</p></div>
+<article id="book">
+<h2>Web Dev For Beginners</h2>
+<p>HTML, CSS &amp; JavaScript — Build Your First Website A hands-on course for teens who want to build real websites from scratch.</p>
+<h3>How This Course Works</h3>
+<p>This is not a theory book. You will build 3 real projects by the end.</p>
+<p>Every chapter: 1. Pre-Test — try before you learn 2. Learn by Building — code alongside the lessons 3. Active Recall — close this book, write the code from memory</p>
+<ul><li>Practice Challenges — build something yourself 5. Spaced Review — revisit at</li></ul>
+<p>1-3-7-14-30 days</p>
+<p>What You Need: - A laptop (any OS — Windows, Mac, Linux) - Google Chrome (free browser) - VS Code (free code editor) OR any text editor (Notepad works too) - 30 minutes per lesson</p>
+<h2>LESSON 1: How the Web Works</h2>
+<p>Pre-Test</p>
+<ul><li>What happens when you type google.com in your browser?</li><li>What language do browsers understand?</li><li>What’s the difference between a website and a web page?</li></ul>
+<h3>The Big Picture</h3>
+<p>You type URL → Browser sends request → Server sends back HTML</p>
+<pre>                                            ↓
+                                    Browser reads HTML
+                                    and shows the page</pre>
+<ul><li>HTML = structure (like the bones of a house)</li><li>CSS = styling (like paint, wallpaper, furniture)</li><li>JavaScript = interactivity (like lights, doorbells, moving parts)</li></ul>
+<h3>Your First HTML File</h3>
+<p>Create a file called index.html on your desktop. Open it in VS Code (or Notepad).</p>
+<p>Type this exactly:</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;</pre>
+<p>&lt;title&gt;My First Page&lt;/title&gt;</p>
+<pre>&lt;/head&gt;
+&lt;body&gt;</pre>
+<p>&lt;h1&gt;Hello, World!&lt;/h1&gt; &lt;p&gt;This is my first website.&lt;/p&gt;</p>
+<pre>&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>Now double-click the file. It opens in your browser. You just made a website.</p>
+<h3>Active Recall</h3>
+<p>Close this book. Write the HTML skeleton from memory: - &lt;!DOCTYPE html&gt; -</p>
+<pre>&lt;html&gt; - &lt;head&gt; + &lt;title&gt; - &lt;body&gt; - &lt;h1&gt; + &lt;p&gt;</pre>
+<p>Challenge Change the text in &lt;h1&gt; to your name. Add a second paragraph about your favourite hobby.</p>
+<h2>LESSON 2: HTML Structure — Building</h2>
+<p>Blocks Pre-Test</p>
+<ul><li>What’s the difference between &lt;h1&gt; and &lt;h6&gt;?</li><li>How do you make a list in HTML?</li><li>How do you add an image?</li></ul>
+<p>Headings</p>
+<pre>&lt;h1&gt;Biggest Heading&lt;/h1&gt;
+&lt;h2&gt;Section Title&lt;/h2&gt;
+&lt;h3&gt;Sub-section&lt;/h3&gt;
+&lt;h4&gt;Smaller&lt;/h4&gt;</pre>
+<pre>&lt;h5&gt;Even Smaller&lt;/h5&gt;
+&lt;h6&gt;Tiniest&lt;/h6&gt;</pre>
+<p>Rule: Only use one &lt;h1&gt; per page (it’s the title). Use &lt;h2&gt; to &lt;h6&gt; for sections.</p>
+<h3>Paragraphs &amp; Formatting</h3>
+<pre>&lt;p&gt;This is a paragraph of text.&lt;/p&gt;
+&lt;p&gt;This is &lt;strong&gt;bold&lt;/strong&gt; and &lt;em&gt;italic&lt;/em&gt; text.&lt;/p&gt;
+&lt;p&gt;Line&lt;br /&gt;break here.&lt;/p&gt;
+&lt;hr /&gt; &lt;!-- horizontal line / divider --&gt;</pre>
+<p>Lists Unordered (bullet points):</p>
+<pre>&lt;ul&gt;</pre>
+<p>&lt;li&gt;Apples&lt;/li&gt; &lt;li&gt;Bananas&lt;/li&gt; &lt;li&gt;Oranges&lt;/li&gt;</p>
+<pre>&lt;/ul&gt;</pre>
+<p>Ordered (numbered):</p>
+<pre>&lt;ol&gt;</pre>
+<p>&lt;li&gt;First step&lt;/li&gt; &lt;li&gt;Second step&lt;/li&gt; &lt;li&gt;Third step&lt;/li&gt;</p>
+<pre>&lt;/ol&gt;</pre>
+<p>Images</p>
+<pre>&lt;img src=&quot;https://example.com/cat.jpg&quot; alt=&quot;A cute cat&quot; width=&quot;300&quot; /&gt;</pre>
+<ul><li>src = the image URL or file path</li><li>alt = description (for accessibility + when image doesn’t load)</li><li>width = size in pixels</li></ul>
+<p>Links</p>
+<pre>&lt;a href=&quot;https://google.com&quot;&gt;Click here to visit Google&lt;/a&gt;
+&lt;a href=&quot;page2.html&quot;&gt;Go to my second page&lt;/a&gt;</pre>
+<h3>Build: Your Profile Page</h3>
+<p>Create profile.html. Include: - Your name as &lt;h1&gt; - A paragraph about yourself - A list of your hobbies - An image (use any image URL from Google Images) - A link to your favourite website</p>
+<h2>LESSON 3: CSS — Making Things</h2>
+<p>Beautiful Pre-Test</p>
+<ul><li>Where do you write CSS?</li><li>How do you change the colour of text?</li><li>What’s a CSS class vs an ID?</li></ul>
+<h3>Three Ways to Add CSS</h3>
+<p>Method 1: Inline (on the element itself)</p>
+<pre>&lt;p style=&quot;color: red;&quot;&gt;Red text&lt;/p&gt;</pre>
+<p>Method 2: Internal (in the &lt;head&gt; of your HTML)</p>
+<pre>&lt;head&gt;</pre>
+<p>&lt;style&gt;</p>
+<pre>    p {
+       color: blue;
+       font-size: 18px;
+    }</pre>
+<p>&lt;/style&gt;</p>
+<pre>&lt;/head&gt;</pre>
+<p>Method 3: External (separate file — BEST for real projects) Create style.css:</p>
+<pre>p {
+  color: green;
+  font-size: 20px;
+}</pre>
+<p>Link it in your HTML &lt;head&gt;:</p>
+<pre>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</pre>
+<h3>CSS Basic Properties</h3>
+<p>/* Text styling */</p>
+<pre>color: red;
+font-size: 24px;
+font-family: Arial, sans-serif;
+text-align: center;
+font-weight: bold;</pre>
+<p>/* Background */</p>
+<pre>background-color: lightblue;
+background-image: url(&#x27;bg.jpg&#x27;);</pre>
+<p>/* Box model */</p>
+<pre>width: 300px;
+height: 200px;
+padding: 20px;     /* space INSIDE the box */
+margin: 30px;      /* space OUTSIDE the box */
+border: 2px solid black;</pre>
+<p>border-radius: 10px; /* rounded corners */</p>
+<p>Selectors /* Tag selector — affects ALL paragraphs */</p>
+<pre>p { color: blue; }</pre>
+<p>/* Class selector — affects elements with class=&quot;highlight&quot; */</p>
+<pre>.highlight { background-color: yellow; }</pre>
+<p>/* ID selector — affects the element with id=&quot;header&quot; */</p>
+<pre>#header { font-size: 40px; }</pre>
+<p>/* Multiple selectors */</p>
+<pre>h1, h2, h3 { font-family: Arial; }</pre>
+<p>/* Descendant — links INSIDE nav */</p>
+<pre>nav a { color: white; }</pre>
+<h3>The Box Model (MEMORISE THIS)</h3>
+<pre>┌────────────────────────
+│       MARGIN (outside)   │
+│ ┌─────────────────── │</pre>
+<h2>│ │     Border          │ │</h2>
+<pre>│ │ ┌───────────── │ │</pre>
+<h2>│ │ │ Padding        │ │ │</h2>
+<pre>│ │ │ ┌───────── │ │ │</pre>
+<h2>│ │ │ │ Content │ │ │ │</h2>
+<pre>│ │ │ └─────────┘ │ │ │
+│ │ └─────────────┘ │ │
+│ └───────────────────┘ │
+└────────────────────────</pre>
+<h3>Build: Style Your Profile</h3>
+<p>Create style.css. Style your profile page: - Blue background for the whole page - White text for headings - Rounded corners on the image - A border around your “about me” section - Centre-aligned text</p>
+<p>Active Recall: Close this book. Write the CSS to make a paragraph red, 20px font, with a yellow background and 10px padding.</p>
+<h2>LESSON 4: Layout with Flexbox</h2>
+<p>Pre-Test</p>
+<ul><li>How do you put items side by side?</li><li>What’s the difference between flex and grid?</li></ul>
+<h3>The Flexbox Magic</h3>
+<p>Flexbox is the easiest way to arrange items in rows or columns.</p>
+<pre>.container {
+  display: flex;           /* turns on flexbox */</pre>
+<p>justify-content: center; /* horizontal: center, space-between, space-arou</p>
+<pre>  align-items: center;     /* vertical: center, flex-start, flex-end */
+  gap: 20px;               /* space between items */
+  flex-wrap: wrap;         /* items go to next line if no space */
+}</pre>
+<p>Common patterns:</p>
+<pre>Pattern                                     CSS
+                                            display: flex; justify-content:</pre>
+<p>Centre everything</p>
+<pre>                                            center; align-items: center;
+                                            display: flex; gap: 20px; (each</pre>
+<p>Three equal columns</p>
+<pre>                                            child has flex: 1)
+                                            display: flex; justify-content:</pre>
+<p>Navbar with logo + links</p>
+<pre>                                            space-between;</pre>
+<h3>Build: A Simple Navbar</h3>
+<pre>&lt;nav&gt;</pre>
+<p>&lt;div class=&quot;logo&quot;&gt;MySite&lt;/div&gt; &lt;div class=&quot;links&quot;&gt;</p>
+<pre>    &lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;About&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;</pre>
+<p>&lt;/div&gt;</p>
+<pre>&lt;/nav&gt;</pre>
+<pre>nav {
+  display: flex;
+  justify-content: space-between;</pre>
+<pre>  align-items: center;
+  padding: 20px;
+  background: #333;
+  color: white;
+}
+.links {
+  display: flex;
+  gap: 20px;
+}
+.links a {
+  color: white;
+  text-decoration: none;
+}</pre>
+<h2>LESSON 5: Build Project 1 — Personal</h2>
+<p>Portfolio This is your first real project. Build a one-page portfolio website.</p>
+<p>Requirements: - Header with your name and a tagline - Navigation bar (Home, About, Projects, Contact) - About section with a photo and bio - Projects section with 3 project cards - Contact section with email link - Footer - Use Flexbox for layout - Nice colours and fonts</p>
+<p>Starter Code:</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;</pre>
+<p>&lt;title&gt;My Portfolio&lt;/title&gt; &lt;link rel=&quot;stylesheet&quot; href=&quot;portfolio.css&quot;&gt;</p>
+<pre>&lt;/head&gt;
+&lt;body&gt;</pre>
+<p>&lt;nav&gt;</p>
+<pre>    &lt;div class=&quot;logo&quot;&gt;MyName&lt;/div&gt;
+    &lt;div class=&quot;nav-links&quot;&gt;
+       &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;
+       &lt;a href=&quot;#projects&quot;&gt;Projects&lt;/a&gt;
+       &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+    &lt;/div&gt;</pre>
+<p>&lt;/nav&gt;</p>
+<p>&lt;header&gt;</p>
+<pre>    &lt;h1&gt;Hi, I&#x27;m [Your Name]&lt;/h1&gt;
+    &lt;p&gt;Aspiring web developer&lt;/p&gt;</pre>
+<p>&lt;/header&gt;</p>
+<p>&lt;section id=&quot;about&quot;&gt;</p>
+<pre>    &lt;h2&gt;About Me&lt;/h2&gt;</pre>
+<pre>    &lt;p&gt;Write about yourself here...&lt;/p&gt;</pre>
+<p>&lt;/section&gt;</p>
+<p>&lt;section id=&quot;projects&quot;&gt;</p>
+<pre>    &lt;h2&gt;My Projects&lt;/h2&gt;
+    &lt;div class=&quot;project-grid&quot;&gt;
+      &lt;div class=&quot;project-card&quot;&gt;
+        &lt;h3&gt;Project 1&lt;/h3&gt;
+        &lt;p&gt;Description&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;project-card&quot;&gt;
+        &lt;h3&gt;Project 2&lt;/h3&gt;
+        &lt;p&gt;Description&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;project-card&quot;&gt;
+        &lt;h3&gt;Project 3&lt;/h3&gt;
+        &lt;p&gt;Description&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;</pre>
+<p>&lt;/section&gt;</p>
+<p>&lt;section id=&quot;contact&quot;&gt;</p>
+<pre>    &lt;h2&gt;Contact&lt;/h2&gt;
+    &lt;p&gt;Email me at: &lt;a href=&quot;mailto:you@email.com&quot;&gt;you@email.com&lt;/a&gt;&lt;/p&gt;</pre>
+<p>&lt;/section&gt;</p>
+<p>&lt;footer&gt;</p>
+<pre>    &lt;p&gt;&amp;copy; 2026 Your Name&lt;/p&gt;</pre>
+<p>&lt;/footer&gt;</p>
+<pre>&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>Style it yourself. Don’t copy someone else’s CSS. Experiment. Break things. Fix them. That’s how you learn.</p>
+<h2>LESSON 6: JavaScript — Making Things</h2>
+<p>Interactive Pre-Test</p>
+<ul><li>What’s the difference between HTML and JavaScript?</li><li>How do you show a message popup?</li><li>What’s a variable?</li></ul>
+<h3>Your First JavaScript</h3>
+<p>Create a new HTML file. Add this inside &lt;body&gt;:</p>
+<pre>&lt;button onclick=&quot;sayHello()&quot;&gt;Click Me&lt;/button&gt;</pre>
+<pre>&lt;script&gt;
+  function sayHello() {
+    alert(&quot;Hello! You clicked the button.&quot;);
+  }
+&lt;/script&gt;</pre>
+<p>Open it in a browser. Click the button. You just made something interactive.</p>
+<p>Variables // Three ways to create variables</p>
+<pre>let name = &quot;Rahul&quot;;           // can change later
+const age = 16;               // can&#x27;t change (constant)
+var oldWay = &quot;Don&#x27;t use this&quot;; // old style, avoid</pre>
+<p>// Types of data</p>
+<pre>let text = &quot;Hello&quot;;           // string
+let number = 42;              // number
+let isStudent = true;         // boolean
+let fruits = [&quot;Apple&quot;, &quot;Banana&quot;, &quot;Mango&quot;];               // array (list)
+let person = { name: &quot;Rahul&quot;, age: 16 };                 // object</pre>
+<p>Functions // Define a function</p>
+<pre>function greet(name) {
+  return &quot;Hello, &quot; + name + &quot;!&quot;;
+}</pre>
+<p>// Call it</p>
+<pre>let message = greet(&quot;Priya&quot;);
+console.log(message); // &quot;Hello, Priya!&quot;</pre>
+<p>Events</p>
+<pre>&lt;button id=&quot;myBtn&quot;&gt;Click&lt;/button&gt;
+&lt;p id=&quot;output&quot;&gt;&lt;/p&gt;</pre>
+<pre>&lt;script&gt;
+  document.getElementById(&quot;myBtn&quot;).onclick = function() {
+     document.getElementById(&quot;output&quot;).textContent = &quot;Button was clicked!&quot;;
+  };
+&lt;/script&gt;</pre>
+<p>Challenge Create a page with: - A text input field - A button that says “Submit” - When clicked, show the text from the input in a paragraph below</p>
+<h2>LESSON 7: DOM Manipulation</h2>
+<p>The DOM (Document Object Model) is how JavaScript talks to HTML.</p>
+<h3>Selecting Elements</h3>
+<p>// By ID</p>
+<pre>let header = document.getElementById(&quot;header&quot;);</pre>
+<p>// By class (returns a list)</p>
+<pre>let cards = document.getElementsByClassName(&quot;card&quot;);</pre>
+<p>// By tag</p>
+<pre>let paragraphs = document.getElementsByTagName(&quot;p&quot;);</pre>
+<p>// Modern way (use this)</p>
+<pre>let element = document.querySelector(&quot;.my-class&quot;);                   // first match
+let all = document.querySelectorAll(&quot;p&quot;);                            // all matches</pre>
+<h3>Changing Elements</h3>
+<p>// Change text</p>
+<pre>element.textContent = &quot;New text&quot;;</pre>
+<h3>// Change HTML</h3>
+<pre>element.innerHTML = &quot;&lt;strong&gt;Bold text&lt;/strong&gt;&quot;;</pre>
+<p>// Change style</p>
+<pre>element.style.color = &quot;red&quot;;
+element.style.backgroundColor = &quot;black&quot;;
+element.style.fontSize = &quot;20px&quot;;</pre>
+<p>// Add/remove classes</p>
+<pre>element.classList.add(&quot;active&quot;);
+element.classList.remove(&quot;hidden&quot;);
+element.classList.toggle(&quot;dark-mode&quot;);</pre>
+<h3>Creating Elements</h3>
+<pre>let newPara = document.createElement(&quot;p&quot;);
+newPara.textContent = &quot;I was created by JavaScript!&quot;;
+document.body.appendChild(newPara);</pre>
+<h3>Build: A To-Do List</h3>
+<pre>&lt;input type=&quot;text&quot; id=&quot;todoInput&quot; placeholder=&quot;Add a task...&quot; /&gt;
+&lt;button onclick=&quot;addTodo()&quot;&gt;Add&lt;/button&gt;
+&lt;ul id=&quot;todoList&quot;&gt;&lt;/ul&gt;</pre>
+<pre>&lt;script&gt;
+  function addTodo() {
+    let input = document.getElementById(&quot;todoInput&quot;);
+    let text = input.value;
+    if (text === &quot;&quot;) return;</pre>
+<pre>     let li = document.createElement(&quot;li&quot;);
+     li.textContent = text;</pre>
+<pre>     let deleteBtn = document.createElement(&quot;button&quot;);
+     deleteBtn.textContent = &quot;✕&quot;;
+     deleteBtn.onclick = function() {
+       li.remove();
+     };</pre>
+<pre>     li.appendChild(deleteBtn);
+     document.getElementById(&quot;todoList&quot;).appendChild(li);
+     input.value = &quot;&quot;;
+  }
+&lt;/script&gt;</pre>
+<h2>LESSON 8: Build Project 2 — Quiz App</h2>
+<p>Build an interactive quiz app.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;</pre>
+<p>&lt;title&gt;Quiz App&lt;/title&gt; &lt;style&gt;</p>
+<pre>    body { font-family: Arial; max-width: 600px; margin: 50px auto; padding
+    .question { font-size: 1.3rem; margin-bottom: 20px; }
+    .option { display: block; width: 100%; padding: 12px; margin: 8px 0;
+              background: #f0f0f0; border: none; border-radius: 8px;
+              cursor: pointer; text-align: left; font-size: 1rem; }
+    .option:hover { background: #e0d4f7; }
+    .correct { background: #a5d6a7 !important; }
+    .wrong { background: #ef9a9a !important; }
+    .score { font-size: 1.2rem; margin-top: 20px; font-weight: bold; }</pre>
+<p>&lt;/style&gt;</p>
+<pre>&lt;/head&gt;
+&lt;body&gt;</pre>
+<p>&lt;h1&gt; Quiz Time!&lt;/h1&gt; &lt;div id=&quot;quiz&quot;&gt;</p>
+<p>&lt;div class=&quot;question&quot; id=&quot;question&quot;&gt;Loading...&lt;/div&gt; &lt;div id=&quot;options&quot;&gt;&lt;/div&gt; &lt;div class=&quot;score&quot; id=&quot;score&quot;&gt;Score: 0&lt;/div&gt; &lt;button id=&quot;nextBtn&quot; style=&quot;display:none;margin-top:16px;padding:10px 2</p>
+<pre>          background:#7c3aed;color:white;border:none;border-radius:8px;
+          cursor:pointer;&quot;&gt;Next →&lt;/button&gt;
+&lt;/div&gt;</pre>
+<pre>&lt;script&gt;</pre>
+<p>const questions = [</p>
+<pre>    {
+       question: &quot;What does HTML stand for?&quot;,
+       options: [&quot;Hyper Text Markup Language&quot;, &quot;Home Tool Markup Language&quot;
+                 &quot;Hyperlinks and Text Markup Language&quot;, &quot;High Tech Modern
+       answer: 0
+    },
+    {
+       question: &quot;Which CSS property makes text bold?&quot;,
+       options: [&quot;font-weight&quot;, &quot;text-bold&quot;, &quot;font-style&quot;, &quot;bold&quot;],
+       answer: 0
+    },
+    {
+       question: &quot;How do you write &#x27;Hello&#x27; in the console?&quot;,
+       options: [&quot;console.log(&#x27;Hello&#x27;)&quot;, &quot;print(&#x27;Hello&#x27;)&quot;,
+                 &quot;console.write(&#x27;Hello&#x27;)&quot;, &quot;log.console(&#x27;Hello&#x27;)&quot;],
+       answer: 0
+    },
+    {
+       question: &quot;What does CSS stand for?&quot;,
+       options: [&quot;Colorful Style Sheets&quot;, &quot;Computer Style Sheets&quot;,
+                 &quot;Cascading Style Sheets&quot;, &quot;Creative Style System&quot;],
+       answer: 2
+    }
+  ];</pre>
+<pre>  let current = 0;
+  let score = 0;</pre>
+<pre>  function loadQuestion() {
+    let q = questions[current];
+    document.getElementById(&quot;question&quot;).textContent = q.question;
+    let optionsDiv = document.getElementById(&quot;options&quot;);
+    optionsDiv.innerHTML = &quot;&quot;;
+    q.options.forEach((opt, i) =&gt; {
+      let btn = document.createElement(&quot;button&quot;);
+      btn.className = &quot;option&quot;;
+      btn.textContent = (i + 1) + &quot;. &quot; + opt;
+      btn.onclick = () =&gt; checkAnswer(i, btn);
+      optionsDiv.appendChild(btn);
+    });
+    document.getElementById(&quot;nextBtn&quot;).style.display = &quot;none&quot;;
+  }</pre>
+<pre>  function checkAnswer(selected, btn) {</pre>
+<pre>         let correct = questions[current].answer;
+         let allBtns = document.querySelectorAll(&quot;.option&quot;);
+         allBtns.forEach(b =&gt; b.onclick = null);
+         allBtns[correct].classList.add(&quot;correct&quot;);
+         if (selected === correct) {
+           score++;
+           document.getElementById(&quot;score&quot;).textContent = &quot;Score: &quot; + score;
+         } else {
+           btn.classList.add(&quot;wrong&quot;);
+         }
+         document.getElementById(&quot;nextBtn&quot;).style.display = &quot;block&quot;;
+     }</pre>
+<pre>     document.getElementById(&quot;nextBtn&quot;).onclick = function() {
+       current++;
+        if (current &lt; questions.length) {
+          loadQuestion();
+       } else {
+          document.getElementById(&quot;quiz&quot;).innerHTML =
+            &quot;&lt;h2&gt;🎉 Quiz Complete!&lt;/h2&gt;&lt;p&gt;Your score: &quot; + score +
+            &quot;/&quot; + questions.length + &quot;&lt;/p&gt;&quot;;
+       }
+     };</pre>
+<pre>    loadQuestion();</pre>
+<p>&lt;/script&gt;</p>
+<pre>&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>This is a complete working quiz app. Type it out, understand every line, then customise it with your own questions.</p>
+<h2>LESSON 9: Responsive Design</h2>
+<p>Make It Work on Mobile /* Mobile-first approach */</p>
+<pre>.container {
+  width: 100%;
+  padding: 20px;
+}</pre>
+<p>/* When screen is wider than 768px (tablet) */</p>
+<pre>@media (min-width: 768px) {
+  .container {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+  .grid {
+    display: grid;</pre>
+<pre>        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+}</pre>
+<p>/* When screen is wider than 1024px (desktop) */</p>
+<pre>@media (min-width: 1024px) {
+  .container {
+    max-width: 960px;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}</pre>
+<p>Viewport Meta Tag (Add to EVERY page)</p>
+<pre>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</pre>
+<p>Relative Units (Use These Instead of px) /* em = relative to parent font-size */</p>
+<pre>font-size: 1.5em;    /* 1.5x the parent&#x27;s font size */</pre>
+<p>/* rem = relative to root font-size */ font-size: 1.2rem;   /* 1.2x the browser default (16px) */</p>
+<p>/* vw/vh = relative to viewport */</p>
+<pre>width: 50vw;         /* 50% of screen width */
+height: 100vh;        /* 100% of screen height */</pre>
+<h2>LESSON 10: Build Project 3 — Weather</h2>
+<p>App (Using APIs) What’s an API? An API lets your website talk to other services. We’ll use a free weather API.</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;</pre>
+<p>&lt;title&gt;Weather App&lt;/title&gt; &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt; &lt;style&gt;</p>
+<pre>    body {
+       font-family: Arial; max-width: 500px; margin: 50px auto;
+       padding: 20px; text-align: center;</pre>
+<pre>    }
+    input { padding: 12px; font-size: 1rem; width: 70%; border-radius: 8px;
+    button { padding: 12px 24px; font-size: 1rem; background: #7c3aed; colo
+             border: none; border-radius: 8px; cursor: pointer; }
+    .weather-card { margin-top: 30px; padding: 30px; border-radius: 16px;
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+    .temp { font-size: 3rem; font-weight: bold; }
+    .city { font-size: 1.5rem; margin-bottom: 10px; }</pre>
+<p>&lt;/style&gt;</p>
+<pre>&lt;/head&gt;
+&lt;body&gt;</pre>
+<p>&lt;h1&gt;🌤 Weather App&lt;/h1&gt; &lt;input type=&quot;text&quot; id=&quot;cityInput&quot; placeholder=&quot;Enter city name...&quot; /&gt; &lt;button onclick=&quot;getWeather()&quot;&gt;Get Weather&lt;/button&gt; &lt;div class=&quot;weather-card&quot; id=&quot;weatherCard&quot;&gt;</p>
+<pre>    &lt;div class=&quot;city&quot; id=&quot;cityName&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;temp&quot; id=&quot;temp&quot;&gt;&lt;/div&gt;
+    &lt;p id=&quot;description&quot;&gt;&lt;/p&gt;</pre>
+<p>&lt;/div&gt;</p>
+<p>&lt;script&gt;</p>
+<pre>    function getWeather() {
+      let city = document.getElementById(&quot;cityInput&quot;).value;
+      if (city === &quot;&quot;) return;</pre>
+<pre>      // Free API — no key needed for this demo endpoint
+      let url = &quot;https://api.open-meteo.com/v1/forecast?&quot; +
+                &quot;latitude=28.61&amp;longitude=77.23&amp;current_weather=true&quot;;</pre>
+<pre>      // For real cities, use a geocoding API first
+      // This demo shows Delhi&#x27;s weather by default.
+      // To make it truly dynamic, sign up at openweathermap.org for a free</pre>
+<pre>      fetch(url)
+        .then(response =&gt; response.json())
+        .then(data =&gt; {
+          let temp = data.current_weather.temperature;
+          let weatherCode = data.current_weather.weathercode;</pre>
+<pre>         let descriptions = {
+            0: &quot;Clear sky ☀&quot;, 1: &quot;Mainly clear 🌤&quot;, 2: &quot;Partly c
+            3: &quot;Overcast â˜&quot;, 45: &quot;Foggy 🌫&quot;, 51: &quot;Light drizzle
+            61: &quot;Rain 🌧&quot;, 71: &quot;Snow 🌨&quot;, 95: &quot;Thunderstorm ⛈
+         };
+         let desc = descriptions[weatherCode] || &quot;Unknown&quot;;</pre>
+<pre>          document.getElementById(&quot;cityName&quot;).textContent = city;
+          document.getElementById(&quot;temp&quot;).textContent = temp + &quot;°C&quot;;
+          document.getElementById(&quot;description&quot;).textContent = desc;
+          document.getElementById(&quot;weatherCard&quot;).style.display = &quot;block&quot;;
+       })
+       .catch(error =&gt; {
+          alert(&quot;Couldn&#x27;t fetch weather. Try again.&quot;);</pre>
+<pre>          });
+    }</pre>
+<p>&lt;/script&gt;</p>
+<pre>&lt;/body&gt;
+&lt;/html&gt;</pre>
+<h2>LESSON 11: Git &amp; GitHub — Save &amp;</h2>
+<p>Share Your Code The Basics # Install Git from git-scm.com first</p>
+<p># Set up your identity git config --global user.name &quot;Your Name&quot; git config --global user.email &quot;you@email.com&quot;</p>
+<p># In your project folder</p>
+<pre>git init                    # start tracking
+git add .                   # stage all files</pre>
+<p>git commit -m &quot;First commit&quot; # save checkpoint</p>
+<h3>Push to GitHub</h3>
+<ul><li>Create a free account at github.com</li><li>Click “New Repository”</li><li>Copy the commands GitHub shows you</li><li>Run them in your terminal:</li></ul>
+<p>git remote add origin https://github.com/yourusername/your-repo.git git branch -M main git push -u origin main</p>
+<p>Now your code is online forever. Anyone can see it. You can show it to colleges and employers.</p>
+<h2>LESSON 12: Deploy — Put Your Site on</h2>
+<p>the Internet (Free) Option 1: Netlify (Easiest — 1 minute)</p>
+<ul><li>Go to netlify.com</li></ul>
+<ul><li>Sign up with GitHub</li><li>Click “Add new site” → “Deploy manually”</li><li>Drag your project folder in</li><li>Your site is live at random-name.netlify.app</li></ul>
+<h3>Option 2: GitHub Pages</h3>
+<ul><li>Push your code to GitHub</li><li>Go to repo → Settings → Pages</li><li>Select “main” branch → Save</li><li>Your site is live at yourusername.github.io/repo-name</li></ul>
+<h2>Quick Reference Html</h2>
+<p>&lt;!-- Basic structure --&gt;</p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Title&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>&lt;!-- Common tags --&gt;</p>
+<pre>&lt;h1&gt; to &lt;h6&gt;    Headings
+&lt;p&gt;              Paragraph
+&lt;a href=&quot;&quot;&gt;      Link
+&lt;img src=&quot;&quot;&gt;     Image
+&lt;ul&gt;&lt;li&gt;         Unordered list
+&lt;ol&gt;&lt;li&gt;         Ordered list
+&lt;div&gt;            Container (block)
+&lt;span&gt;           Container (inline)
+&lt;br&gt;             Line break
+&lt;hr&gt;             Horizontal rule</pre>
+<h2>CSS</h2>
+<p>/* Selectors */</p>
+<pre>element { }
+.class { }
+#id { }</pre>
+<p>/* Common properties */</p>
+<pre>color: red;
+background-color: blue;
+font-size: 16px;
+font-family: Arial;</pre>
+<pre>text-align: center;
+margin: 10px;
+padding: 10px;
+border: 1px solid black;
+border-radius: 8px;
+width: 100px;
+height: 100px;
+display: flex;
+gap: 10px;</pre>
+<p>JavaScript // Variables</p>
+<pre>let x = 5;
+const y = 10;</pre>
+<h3>// Function</h3>
+<pre>function name(params) { }</pre>
+<h2>// Dom</h2>
+<p>document.getElementById(&quot;id&quot;) document.querySelector(&quot;.class&quot;) element.textContent = &quot;...&quot; element.style.color = &quot;red&quot; element.classList.add(&quot;class&quot;)</p>
+<h3>// Events</h3>
+<pre>element.onclick = function() { }</pre>
+<p>element.addEventListener(&quot;click&quot;, fn)</p>
+<h3>// Conditions</h3>
+<pre>if (x &gt; 5) { } else { }</pre>
+<h3>// Loops</h3>
+<pre>for (let i = 0; i &lt; 10; i++) { }</pre>
+<p>array.forEach(item =&gt; { })</p>
+<h2>30-Day Challenge</h2>
+<p>Day Activity 1-3   Build your Profile Page 4-5   Style it with CSS 6-7   Add Flexbox layout 8-10 Build the Portfolio project 11-12 Learn JS basics 13-14 DOM manipulation 15-16 Build the To-Do List</p>
+<h3>Day Activity</h3>
+<p>17-19 Build the Quiz App 20-21 Responsive design 22-24 Build the Weather App 25-26 Learn Git &amp; GitHub</p>
+<pre>27    Deploy to Netlify</pre>
+<p>28-30 Add features to any project, fix bugs, refactor</p>
+<h2>Your Spaced Repetition System</h2>
+<p>Lock Every Web Dev Skill Into Long-Term Memory The Schedule</p>
+<p>For every lesson, review at these intervals:</p>
+<pre>Review When                     How
+1st      Same day (before bed) Write the code from memory
+2nd      Next day               Answer review prompts without looking
+3rd      3 days later           Code the example from scratch
+4th      7 days later           Build a mini-project using the concept
+5th      14 days later          Teach the concept to someone or document it
+6th      30 days later          Build a project that combines everything</pre>
+<h3>Lesson Review Prompts</h3>
+<p>HTML Basics (Structure, Elements, Attributes) 1. Write the basic HTML document structure from memory. 2. What’s the difference between &lt;div&gt; and &lt;span&gt;? 3. List 5 semantic HTML elements. Why use them? 4. How do you add an image? A link? A list?</p>
+<p>HTML Forms &amp; Tables 1. Write a form with 3 input types from memory. 2. What does action and method do in a form? 3. How do you create a table? Write the full structure. 4. What’s the difference between GET and POST?</p>
+<p>CSS Basics (Selectors, Colors, Units) 1. What are the 3 ways to add CSS to a page? 2. Write selectors for: class, id, element, descendant, child. 3. What’s the difference between px, em, rem, %, vh? 4. What’s the CSS box model? Draw it from memory.</p>
+<p>CSS Layout (Flexbox, Grid, Position) 1. Write the Flexbox properties for centering an item both ways. 2. What’s the difference between justify-content and align- items? 3. How does CSS Grid define rows and columns? 4. What’s the difference between position: relative and absolute?</p>
+<p>CSS Responsive Design 1. Write a media query from memory (mobile-first). 2. What’s the difference between mobile-first and desktop-first? 3. What units should you use for responsive design? 4. How do you make images responsive?</p>
+<p>JavaScript Basics (Variables, Functions, DOM) 1. What’s the difference between let, const, and var? 2. Write a function that takes two numbers and returns their sum. 3. How do you select an element from the DOM? List 3 ways. 4. How do you add an event listener to a button?</p>
+<p>JavaScript DOM Manipulation 1. Write code to change the text of a paragraph when a button is clicked. 2. How do you create a new element and add it to the page? 3. What’s the difference between innerHTML and textContent? 4. How do you toggle a class on an element?</p>
+<p>Basic Projects (To-Do List, Weather App) 1. What are the core features of a to-do list app? 2. How do you save to-do items so they persist (localStorage)? 3. What’s the structure of a fetch API call? 4. How do you display API data on a page?</p>
+<h3>Active Recall Coding Drills</h3>
+<p>Drill 1: Build a simple profile card (HTML + CSS) from memory. Drill 2: Create a responsive 3-column layout using Flexbox. Drill 3: Write a form with validation (name, email, password). Drill 4: Build a counter app (increment, decrement, reset) in JS. Drill 5: Fetch data from an API and display it in a list.</p>
+<p>Project-Based SR Tracker</p>
+<h3>Project: _______________</h3>
+<p>Concepts Used: _______________ □ Day 1 (same day) — Coded core feature from memory □ Day 2 (next day) — Added styling from memory □ Day 3 (3 days) — Added interactivity from scratch □ Day 7 (1 week) — Built a similar feature without help □ Day 14 (2 weeks) — Taught the concept to someone □ Day 30 (1 month) — Built complete project from scratch</p>
+<h3>My Biggest Roadblock: _______________</h3>
+<p>How I Fixed It: _______________</p>
+<p>The 30-Day Web Dev Sprint</p>
+<pre>Week Focus                        Daily Output
+1      HTML + CSS layout          1 page per day
+2      CSS responsive + Flexbox 1 responsive page per day
+3      JavaScript basics + DOM    1 interactive feature per day
+4      Projects (API + Full Stack) 1 mini-project in 2 days</pre>
+<p>Web development is a hands-on skill. You don’t learn it by reading — you learn it by building. This SR system makes sure you’re building from memory, not copying.</p>
+<p>Built with spaced repetition, active recall, and project-based learning. The best way to learn web dev? Build something every single day.</p>
+</article>
+<div class="foot"><p>📚 Khatm! Aur kitabein padho:</p><a href="../../?tool=booklibrary">← Free Books Library</a></div>
+</main>
+<script>
+(function(){var K="tj_book_web-dev-for-beginners",art=document.getElementById("book"),bar=document.getElementById("bar"),pct=document.getElementById("pct");
+var fs=parseInt(localStorage.getItem(K+"_fs")||"18",10);function setFs(){fs=Math.max(15,Math.min(26,fs));art.style.fontSize=fs+"px";localStorage.setItem(K+"_fs",fs)}
+document.getElementById("fplus").onclick=function(){fs+=1;setFs()};document.getElementById("fminus").onclick=function(){fs-=1;setFs()};setFs();
+var saved=parseFloat(localStorage.getItem(K+"_pos")||"0");
+if(saved>0.02&&saved<0.98){setTimeout(function(){window.scrollTo(0,saved*(document.documentElement.scrollHeight-innerHeight))},60)}
+var t;addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-innerHeight,p=h>0?scrollY/h:0;
+bar.style.width=(p*100)+"%";pct.textContent=Math.round(p*100)+"% padha";
+clearTimeout(t);t=setTimeout(function(){localStorage.setItem(K+"_pos",p);localStorage.setItem(K+"_pct",Math.round(p*100))},250)},{passive:true});
+})();
+</script></body></html>
