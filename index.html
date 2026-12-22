@@ -19484,7 +19484,7 @@ BUILDERS.latestjobs=function(body){
   var UAE_CITIES=["Al Ain","Abu Dhabi","Dubai","Sharjah"];
   var FILTERS=[["all","Sab"],["worldwide","🏠 Remote (Worldwide)"],["india","🇮🇳 India-eligible"],["uae","🇦🇪 UAE-eligible"],["saved","⭐ Saved"]];
   body.innerHTML=panel(
-    '<p class="hint">💼 <b>Latest Jobs — India &amp; UAE</b><br>Role + sheher chuno, phir kisi bhi badi job site par ek tap me wahi search kholo. Neeche live remote jobs bhi khud aati hain.</p>'
+    '<p class="hint">💼 <b>Latest Jobs — India &amp; UAE</b><br>Role + sheher chuno, phir kisi bhi badi job site par ek tap me wahi search kholo. Neeche UAE/India ki local jobs aur live remote jobs bhi khud aati hain.</p>'
     +'<input id="ljRole" type="search" placeholder="🔍 Role likho — accountant, sales, driver…" style="width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;background:var(--panel2);color:var(--ink);margin:10px 0 8px">'
     +'<div class="btnrow" id="ljRoles" style="margin-top:4px"></div>'
     +'<label class="hint" style="display:block;margin:14px 0 6px">📍 Sheher chuno</label>'
@@ -19492,13 +19492,13 @@ BUILDERS.latestjobs=function(body){
     +'<h3 style="margin:20px 0 4px">🔎 Sab sites par search karo</h3>'
     +'<p class="hint" id="ljSearchHint"></p>'
     +'<div class="btnrow" id="ljSites"></div>'
-    +'<h3 style="margin:24px 0 4px">🌍 Live remote jobs</h3>'
-    +'<p class="hint">Ye jobs Remote OK aur Remotive se live aati hain. Location dhyaan se padho — kuch jobs sirf kuch countries ke liye hoti hain, isliye India/UAE-eligible filter diya hai.</p>'
+    +'<h3 style="margin:24px 0 4px">🌍 Live jobs — local + remote</h3>'
+    +'<p class="hint">UAE/India ki local jobs Jooble se aati hain (din me 2 baar fresh), remote jobs Remote OK aur Remotive se live aati hain. Location dhyaan se padho — kuch jobs sirf kuch countries ke liye hoti hain, isliye India/UAE-eligible filter diya hai.</p>'
     +'<div class="btnrow" id="ljFilters" style="margin-top:10px"></div>'
     +'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0 4px"><span class="hint" id="ljStatus">Live jobs la raha hu…</span><button class="btn secondary" id="ljRefresh" type="button">↻ Refresh</button></div>'
     +'<div id="ljList"></div>'
     +'<p class="hint" style="margin-top:16px">⚠️ Job ke liye koi fees maange toh fraud hai — kabhi paise mat do. Asli company kabhi apply karne ke paise nahi maangti.</p>'
-    +'<p class="hint">Live jobs ke sources: <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a> aur <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>. Apply dabane par job usi source ki official site par khulti hai. LinkedIn/Indeed/Bayt/NaukriGulf ke button sirf unki official site par tumhari search kholte hain.</p>');
+    +'<p class="hint">Live jobs ke sources: Jooble, <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a> aur <a href="https://remotive.com" target="_blank" rel="noopener">Remotive</a>. Apply dabane par job usi source ki official site par khulti hai. LinkedIn/Indeed/Bayt/NaukriGulf ke button sirf unki official site par tumhari search kholte hain.</p>');
   var cur="all",items=[],loadedAt=0;
   var roleEl=document.getElementById("ljRole"),cityEl=document.getElementById("ljCity");
   CITIES.forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=(UAE_CITIES.indexOf(c)>=0?"🇦🇪 ":c==="Remote"?"🏠 ":"🇮🇳 ")+c;cityEl.appendChild(o)});
@@ -19600,6 +19600,20 @@ BUILDERS.latestjobs=function(body){
       return out;
     });
   }
+  function fetchJooble(){
+    var bust=Math.floor(Date.now()/(60*60*1000));
+    return fetchTimeout("jobs.json?h="+bust,12000).then(function(r){return r.json()}).then(function(j){
+      if(!j||!Array.isArray(j.jobs))throw new Error("bad");
+      var out=[];
+      j.jobs.forEach(function(it){
+        if(!it||!it.title||!okLink(it.link))return;
+        var loc=cleanText(it.location)||(it.country==="india"?"India":"United Arab Emirates");
+        var g=it.country==="india"?["india"]:it.country==="uae"?["uae"]:groups(loc);
+        out.push({t:cleanText(it.title),c:cleanText(it.company),loc:loc,sal:cleanText(it.salary),src:"Jooble",l:it.link,d:Date.parse(it.updated)||0,g:g});
+      });
+      return out;
+    });
+  }
   function renderFilters(){
     var box=document.getElementById("ljFilters");box.innerHTML="";
     FILTERS.forEach(function(f){
@@ -19668,9 +19682,14 @@ BUILDERS.latestjobs=function(body){
       var k=(it.t+"|"+it.c).toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
       if(k&&!seen[k]){seen[k]=1;merged.push(it)}
     });
-    var picked=merged.slice(0,70),pickedSet={};
-    picked.forEach(function(it){pickedSet[it.l]=1});
-    merged.slice(70).forEach(function(it){
+    var picked=[],pickedSet={};
+    merged.filter(function(it){return it.src==="Jooble"}).slice(0,40).forEach(function(it){
+      picked.push(it);pickedSet[it.l]=1;
+    });
+    merged.slice(0,85).forEach(function(it){
+      if(picked.length<85&&!pickedSet[it.l]){picked.push(it);pickedSet[it.l]=1}
+    });
+    merged.forEach(function(it){
       if(picked.length<100&&it.g.length&&!pickedSet[it.l]){picked.push(it);pickedSet[it.l]=1}
     });
     merged.forEach(function(it){
@@ -19681,12 +19700,13 @@ BUILDERS.latestjobs=function(body){
     var hh=new Date(loadedAt).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
     var india=items.filter(function(i){return i.g.indexOf("india")>=0}).length;
     var uae=items.filter(function(i){return i.g.indexOf("uae")>=0}).length;
-    setStatus(items.length?("Last updated "+hh+" · "+items.length+" live jobs · 🇮🇳 "+india+" India-eligible · 🇦🇪 "+uae+" UAE-eligible")
+    var local=items.filter(function(i){return i.src==="Jooble"}).length;
+    setStatus(items.length?("Last updated "+hh+" · "+items.length+" live jobs"+(local?" ("+local+" local)":"")+" · 🇮🇳 "+india+" India-eligible · 🇦🇪 "+uae+" UAE-eligible")
       :"Live jobs nahi aayi — Refresh try karo");
     renderList();
   }
   function load(force){
-    var cache=tjStore("tj_jobs_cache");
+    var cache=tjStore("tj_jobs_cache_v2");
     if(!force&&cache&&cache.t&&(Date.now()-cache.t)<30*60*1000&&cache.items&&cache.items.length){
       items=cache.items;loadedAt=cache.t;finish(cache.sources||2);return;
     }
@@ -19698,14 +19718,14 @@ BUILDERS.latestjobs=function(body){
       sk.textContent="💼 Job load ho rahi hai…";
       box.appendChild(sk);
     }
-    var jobs=[fetchRemoteOK(),fetchRemotive()].map(function(p){
+    var jobs=[fetchJooble(),fetchRemoteOK(),fetchRemotive()].map(function(p){
       return p.then(function(got){return{ok:true,got:got}},function(){return{ok:false,got:[]}});
     });
     Promise.all(jobs).then(function(results){
       items=[];var sources=0;
       results.forEach(function(r){if(r.ok&&r.got.length){sources++;items=items.concat(r.got)}});
       loadedAt=Date.now();
-      if(items.length)tjStore("tj_jobs_cache",{t:loadedAt,items:items,sources:sources});
+      if(items.length)tjStore("tj_jobs_cache_v2",{t:loadedAt,items:items,sources:sources});
       finish(sources);
     });
   }
