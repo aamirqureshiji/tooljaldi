@@ -1,0 +1,38 @@
+name: Fetch jobs
+
+on:
+  schedule:
+    - cron: "15 3,15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-jobs
+  cancel-in-progress: false
+
+jobs:
+  fetch-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Fetch Jooble jobs into jobs.json
+        env:
+          JOOBLE_UAE_KEY: ${{ secrets.JOOBLE_UAE_KEY }}
+          JOOBLE_IN_KEY: ${{ secrets.JOOBLE_IN_KEY }}
+        run: node scripts/fetch-jobs.mjs
+      - name: Commit jobs.json if changed
+        run: |
+          if git diff --quiet -- jobs.json; then
+            echo "jobs.json unchanged, nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jobs.json
+          git commit -m "Update jobs.json from Jooble"
+          git push
