@@ -9699,7 +9699,21 @@ var CamScanPure=(function(){
     var dw=videoW*scale,dh=videoH*scale;
     return {x:clamp((px-(boxW-dw)/2)/dw,0,1),y:clamp((py-(boxH-dh)/2)/dh,0,1)};
   }
+  function quadAspect(q){
+    var w=(sideLen(q[0],q[1])+sideLen(q[2],q[3]))/2;
+    var h=(sideLen(q[1],q[2])+sideLen(q[3],q[0]))/2;
+    return w/Math.max(0.01,h);
+  }
+  /* PDF sheet size for a page image: landscape content gets a landscape sheet. */
+  function pageSizeFor(sizeKey,imgW,imgH,perSheet){
+    var sizes={a4:[595.28,841.89],letter:[612,792],a5:[419.53,595.28]};
+    if(sizeKey==="fit"&&perSheet===1)return [imgW*72/150,imgH*72/150];
+    var sz=(sizes[sizeKey]||sizes.a4).slice();
+    if(perSheet===1&&imgW>imgH)sz=[sz[1],sz[0]];
+    return sz;
+  }
   return {detect:detect,detectCorners:detectCorners,warp:warp,applyLook:applyLook,
+    quadAspect:quadAspect,pageSizeFor:pageSizeFor,
     orderQuad:orderQuad,coverMap:coverMap,coverInverse:coverInverse,
     smoothCorners:smoothCorners,cornerDelta:cornerDelta,quadScore:quadScore,
     sharpness:sharpness,frameStats:frameStats,textOrientation:textOrientation,
@@ -9710,7 +9724,7 @@ if(typeof window!=="undefined")window.__camScan=CamScanPure;
 
 BUILDERS.camscanner=function(body){
   var LOOKS=[["magic","Magic colour"],["colour","Colour"],["grey","Grey"],["bw","Clean B&W"],["original","Original"]];
-  var autoCapture=true,scanMode="doc",gridOn=false,soundOn=false;
+  var autoCapture=true,scanMode="doc",gridOn=false,soundOn=false,orientLock="auto";
   try{autoCapture=localStorage.getItem("tj-camscan-auto")!=="0";
       gridOn=localStorage.getItem("tj-camscan-grid")==="1"}catch(e){}
   function autoName(){var d=new Date(),p=function(n){return (n<10?"0":"")+n};
@@ -9724,12 +9738,23 @@ BUILDERS.camscanner=function(body){
     +'<div id="csDrop" style="border:2px dashed var(--soft-line);border-radius:16px;padding:14px;text-align:center;margin-top:12px" class="hint">Drag &amp; drop document photos here, or paste (Ctrl+V). Up to 30 pages. Everything stays on your device — no upload, no watermark.</div>'
     +'<div id="csRecentWrap" style="display:none;margin-top:16px"><label class="flabel">Recent scans (saved on this device)</label><div id="csRecent" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px"></div></div>'
     /* full-screen camera */
+    +'<style>@media (orientation:landscape) and (max-height:560px){'
+    +'#csBottomBar{left:auto!important;right:0;top:0;width:196px;display:flex;flex-direction:column;justify-content:center;'
+    +'padding:12px calc(12px + env(safe-area-inset-right)) 12px 8px!important;'
+    +'background:linear-gradient(90deg,transparent,rgba(0,0,0,.68))!important}'
+    +'#csModeRow{flex-wrap:wrap}'
+    +'#csCtrlRow{flex-direction:column-reverse!important;gap:14px}'
+    +'#csCtrlRow>div{width:auto!important;text-align:center!important}'
+    +'#csStrip{max-width:150px!important;justify-content:center}'
+    +'#csTopBar{right:196px!important}'
+    +'#csZoomRow input{width:110px!important}'
+    +'}</style>'
     +'<div id="csCamBox" role="dialog" aria-label="Camera scanner" style="display:none;position:fixed;inset:0;width:100vw;height:100dvh;background:#000;z-index:9999;overflow:hidden;touch-action:none">'
     +'<video id="csVideo" autoplay playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block"></video>'
     +'<canvas id="csOverlay" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>'
     +'<div id="csFocusRing" style="position:absolute;width:74px;height:74px;border:2px solid #facc15;border-radius:50%;transform:translate(-50%,-50%) scale(1.5);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s"></div>'
     +'<div id="csFlash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s"></div>'
-    +'<div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(rgba(0,0,0,.55),transparent)">'
+    +'<div id="csTopBar" style="position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(rgba(0,0,0,.55),transparent)">'
     +'<button id="csCamStop" aria-label="Close camera" style="width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:none">✕</button>'
     +'<div style="flex:1;text-align:center;padding:0 6px"><p id="csCamHint" style="color:#fff;margin:4px 0 0;font-size:15px;font-weight:600;text-shadow:0 1px 4px #000">Point at a document</p>'
     +'<div id="csLevel" style="color:#fde68a;font-size:12px;margin-top:2px;text-shadow:0 1px 4px #000"></div></div>'
@@ -9738,14 +9763,15 @@ BUILDERS.camscanner=function(body){
     +'<button id="csSound" aria-label="Shutter sound" style="width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:19px;cursor:pointer">🔇</button>'
     +'<button id="csTorch" aria-label="Torch" style="display:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:21px;cursor:pointer">🔦</button>'
     +'<button id="csFlip" aria-label="Flip camera" style="width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:21px;cursor:pointer">🔄</button></div></div>'
-    +'<div style="position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.68))">'
-    +'<div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px" role="group" aria-label="Scan mode">'
+    +'<div id="csBottomBar" style="position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.68))">'
+    +'<div id="csModeRow" style="display:flex;justify-content:center;gap:8px;margin-bottom:10px" role="group" aria-label="Scan mode">'
     +'<button class="csMode" data-mode="doc" style="border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:#22c55e;color:#fff">Document</button>'
     +'<button class="csMode" data-mode="id" style="border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.22);color:#fff">ID card</button>'
     +'<button class="csMode" data-mode="book" style="border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.22);color:#fff">Book</button>'
-    +'<button id="csAuto" style="border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:#f59e0b;color:#111">Auto ✓</button></div>'
+    +'<button id="csAuto" style="border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:#f59e0b;color:#111">Auto ✓</button>'
+    +'<button id="csOrient" aria-label="Portrait or landscape guide" style="border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.22);color:#fff">⟳ Auto</button></div>'
     +'<div id="csZoomRow" style="display:none;align-items:center;gap:10px;justify-content:center;margin-bottom:8px;color:#fff;font-size:13px"><span>−</span><input type="range" id="csZoom" style="width:min(260px,55vw)" aria-label="Zoom"><span>+</span><span id="csZoomVal">1.0×</span></div>'
-    +'<div style="display:flex;align-items:center;justify-content:space-between">'
+    +'<div id="csCtrlRow" style="display:flex;align-items:center;justify-content:space-between">'
     +'<div style="width:118px"><div id="csStrip" style="display:flex;gap:6px;overflow-x:auto;max-width:118px;padding-bottom:2px"></div>'
     +'<div id="csCount" style="color:#fff;font-size:13px;margin-top:4px;text-shadow:0 1px 4px #000">0 pages</div></div>'
     +'<div style="position:relative;width:92px;height:92px;flex:none">'
@@ -9762,6 +9788,7 @@ BUILDERS.camscanner=function(body){
     +'<div style="display:flex;gap:10px;max-width:560px;margin:4px auto 0">'
     +'<button id="csRetake" style="flex:1;height:52px;border-radius:26px;border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:16px;cursor:pointer">↺ Retake</button>'
     +'<button id="csReviewCorners" style="flex:1;height:52px;border-radius:26px;border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:16px;cursor:pointer">Corners</button>'
+    +'<button id="csReviewRotate" aria-label="Rotate page" style="flex:0.7;height:52px;border-radius:26px;border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:20px;cursor:pointer">↻</button>'
     +'<button id="csKeep" style="flex:1.4;height:52px;border-radius:26px;border:0;background:#22c55e;color:#fff;font-weight:800;font-size:17px;cursor:pointer">Keep ✓</button></div></div>'
     +'</div>'
     +msgHTML("csMsg")
@@ -9866,8 +9893,20 @@ BUILDERS.camscanner=function(body){
       var data=probe.getContext("2d").getImageData(0,0,probe.width,probe.height);
       var ori=CamScanPure.textOrientation(data);
       var landscape=probe.width>probe.height*1.12;
-      if(page.mode!=="id"&&landscape&&ori.colVar>ori.rowVar*1.15)page.autoRot=90;
-      else page.autoRot=0;
+      if(page.mode!=="id"&&landscape&&ori.colVar>ori.rowVar*1.15){
+        /* text runs vertically: page was photographed sideways.
+           Pick the rotation whose top band is darker (title/header side). */
+        function topDark(rot){
+          var c=processedCanvas(Object.assign({},page,{look:"original",autoRot:rot,deskew:0}),420);
+          var dd=c.getContext("2d").getImageData(0,0,c.width,c.height).data;
+          var sum=0,n=0,band=Math.max(1,Math.round(c.height*0.16));
+          for(var yy=0;yy<band;yy+=3)for(var xx=0;xx<c.width;xx+=3){
+            sum+=255-dd[(yy*c.width+xx)*4];n++}
+          return n?sum/n:0;
+        }
+        page.autoRot=topDark(90)>=topDark(270)?90:270;
+      }
+      else page.autoRot=0; /* true landscape page stays landscape */
       var probe2=page.autoRot?processedCanvas(Object.assign({},page,{look:"original",deskew:0}),520):probe;
       var data2=probe2.getContext("2d").getImageData(0,0,probe2.width,probe2.height);
       var ang=CamScanPure.deskewAngle(data2);
@@ -10081,6 +10120,10 @@ BUILDERS.camscanner=function(body){
     ab.style.background=autoCapture?"#f59e0b":"rgba(255,255,255,.22)";
     ab.style.color=autoCapture?"#111":"#fff";
     $("#csGrid").style.background=gridOn?"#22c55e":"rgba(0,0,0,.55)";
+    var ob=$("#csOrient");
+    if(ob){ob.textContent=orientLock==="portrait"?"▯ Portrait"
+      :orientLock==="landscape"?"▭ Landscape":"⟳ Auto";
+      ob.style.background=orientLock==="auto"?"rgba(255,255,255,.22)":"#2563eb"}
     $("#csSound").textContent=soundOn?"🔊":"🔇";
   }
   body.querySelectorAll(".csMode").forEach(function(b){
@@ -10091,6 +10134,12 @@ BUILDERS.camscanner=function(body){
     try{localStorage.setItem("tj-camscan-auto",autoCapture?"1":"0")}catch(e){}
     syncModeButtons();buzz(15);
     setHint(autoCapture?"Auto capture on — hold the page steady":"Manual — tap the green button")});
+  $("#csOrient").addEventListener("click",function(){
+    orientLock=orientLock==="auto"?"portrait":orientLock==="portrait"?"landscape":"auto";
+    stableSince=0;syncModeButtons();buzz(15);
+    setHint(orientLock==="auto"?"Orientation: auto-detect"
+      :orientLock==="portrait"?"Portrait guide — hold phone upright"
+      :"Landscape guide — turn phone sideways")});
   $("#csGrid").addEventListener("click",function(){gridOn=!gridOn;
     try{localStorage.setItem("tj-camscan-grid",gridOn?"1":"0")}catch(e){}
     syncModeButtons()});
@@ -10217,6 +10266,18 @@ BUILDERS.camscanner=function(body){
       else ctx.rect((W-gw)/2,(H-gh)/2,gw,gh);
       ctx.stroke();ctx.setLineDash([]);
     }
+    if(orientLock!=="auto"&&scanMode==="doc"){
+      var ga=orientLock==="portrait"?1/1.414:1.414;
+      var gw2=Math.min(W*0.92,H*0.78*ga),gh2=gw2/ga;
+      if(gh2>H*0.78){gh2=H*0.78;gw2=gh2*ga}
+      ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=3;ctx.setLineDash([12,8]);
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect((W-gw2)/2,(H-gh2)/2,gw2,gh2,16);
+      else ctx.rect((W-gw2)/2,(H-gh2)/2,gw2,gh2);
+      ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle="rgba(255,255,255,.9)";ctx.font="600 13px sans-serif";ctx.textAlign="center";
+      ctx.fillText(orientLock==="portrait"?"PORTRAIT":"LANDSCAPE",W/2,(H-gh2)/2-10);
+    }
     if(scanMode==="book"){
       ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=2;ctx.setLineDash([10,8]);
       ctx.beginPath();ctx.moveTo(W/2,H*0.08);ctx.lineTo(W/2,H*0.92);ctx.stroke();
@@ -10266,7 +10327,11 @@ BUILDERS.camscanner=function(body){
       if(needMove&&((capturedCorners&&
          CamScanPure.cornerDelta(capturedCorners,det.corners)>0.035)
          ||now>needMoveUntil))needMove=false;
-      var stable=delta<0.010&&det.confidence>=0.52&&det.areaFrac>=0.16;
+      var qAsp=CamScanPure.quadAspect(det.corners);
+      var orientOk=orientLock==="auto"||scanMode!=="doc"
+        ||(orientLock==="portrait"&&qAsp<1.08)
+        ||(orientLock==="landscape"&&qAsp>0.92);
+      var stable=delta<0.010&&det.confidence>=0.52&&det.areaFrac>=0.16&&orientOk;
       var sharpOk=det.sharp>=170;
       if(stable&&sharpOk&&!needMove&&now>cooldownUntil){
         if(!stableSince)stableSince=now;
@@ -10279,7 +10344,10 @@ BUILDERS.camscanner=function(body){
         stableSince=0;capturePage(true);return;
       }
       setHint(ready?(autoCapture?"Ready — capturing… ✓":"Ready — tap capture ✓")
-        :(guide||"Hold steady…"));
+        :(!orientOk?(orientLock==="portrait"
+            ?"Page is sideways — turn it upright (Portrait guide)"
+            :"Page is upright — turn phone sideways (Landscape guide)")
+          :(guide||"Hold steady…")));
     }else{
       lastRaw=null;lastConf=0;stableSince=0;needMove=false;
       if(smooth&&now%400<90)smooth=null;
@@ -10410,6 +10478,10 @@ BUILDERS.camscanner=function(body){
       :autoCapture?"Next page — fit it in view":"Next page — tap capture");
   }
   $("#csKeep").addEventListener("click",closeReview);
+  $("#csReviewRotate").addEventListener("click",function(){
+    if(!reviewPage)return;
+    reviewPage.rot=(reviewPage.rot+90)%360;
+    render();showReview(reviewPage);buzz(15)});
   $("#csRetake").addEventListener("click",function(){
     if(reviewPage){var i=pages.indexOf(reviewPage);
       if(i>=0)pages.splice(i,1);render()}
@@ -10573,9 +10645,8 @@ BUILDERS.camscanner=function(body){
       var canvases=[];
       for(var j=0;j<perSheet&&i+j<pages.length;j++)
         canvases.push(processedCanvas(pages[i+j],q.dim));
-      var PW,PH;
-      if(sizeKey==="fit"&&perSheet===1){PW=canvases[0].width*72/150;PH=canvases[0].height*72/150}
-      else{var sz=sizes[sizeKey]||sizes.a4;PW=sz[0];PH=sz[1]}
+      var sz=CamScanPure.pageSizeFor(sizeKey,canvases[0].width,canvases[0].height,perSheet);
+      var PW=sz[0],PH=sz[1];
       var page=doc.addPage([PW,PH]),M=28;
       for(var k=0;k<canvases.length;k++){
         var jpg=await canvasBytes(canvases[k],"image/jpeg",q.jpg);
