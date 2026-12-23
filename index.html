@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f169'/%3E%3Cpath d='M36 6 16 36h13l-5 22L46 26H32z' fill='%23101820'/%3E%3Ccircle cx='47' cy='47' r='13' fill='%23ff6b4a' stroke='%23101820' stroke-width='3'/%3E%3C/svg%3E" />
-<title>ToolJaldi — 193 Free Online Tools, Done Fast</title>
+<title>ToolJaldi — 194 Free Online Tools, Done Fast</title>
 <link rel="canonical" href="https://aamirqureshiji.github.io/tooljaldi/" />
 <meta property="og:url" content="https://aamirqureshiji.github.io/tooljaldi/" />
-<meta name="description" content="ToolJaldi: 193 free online tools — exam form photo &amp; signature resizer (SSC/UPSC/Bank/Railway), Gulf CV builder, UAE expat money calculators, ShopWala khata &amp; GST bill maker, Shaadi posters, cricket tools, 28 AI tools, advanced PDF editor, Excel templates and viral fun tools. No sign-up, everything runs in your browser." />
+<meta name="description" content="ToolJaldi: 194 free online tools — exam form photo &amp; signature resizer (SSC/UPSC/Bank/Railway), Gulf CV builder, UAE expat money calculators, ShopWala khata &amp; GST bill maker, Shaadi posters, cricket tools, 28 AI tools, advanced PDF editor, Excel templates and viral fun tools. No sign-up, everything runs in your browser." />
 <meta property="og:title" content="ToolJaldi — Free tools, done jaldi" />
-<meta property="og:description" content="193 free tools that run entirely in your browser — exam photo resizer, Gulf CV builder, UAE salary &amp; leave calculators, udhaar khata, GST bill maker, Shaadi &amp; cricket posters, 28 AI tools, PDF editor and viral fun tools. No sign-up, no uploads, no fuss." />
+<meta property="og:description" content="194 free tools that run entirely in your browser — exam photo resizer, Gulf CV builder, UAE salary &amp; leave calculators, udhaar khata, GST bill maker, Shaadi &amp; cricket posters, 28 AI tools, PDF editor and viral fun tools. No sign-up, no uploads, no fuss." />
 <meta property="og:type" content="website" />
 <meta name="robots" content="index, follow">
 <meta property="og:image" content="https://aamirqureshiji.github.io/tooljaldi/og-cover.svg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ToolJaldi — 193 Free Online Tools, Done Fast">
+<meta name="twitter:title" content="ToolJaldi — 194 Free Online Tools, Done Fast">
 <meta name="twitter:description" content="Free AI, PDF, photo, UAE &amp; India calculator and WhatsApp tools that run in your browser. No sign-up, no uploads.">
 <meta name="twitter:image" content="https://aamirqureshiji.github.io/tooljaldi/og-cover.svg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ToolJaldi", "url": "https://aamirqureshiji.github.io/tooljaldi/", "description": "193 free online tools that run in your browser \u2014 AI tools, PDF editor, photo tools, UAE and India calculators, WhatsApp and shop tools. No sign-up, no uploads."}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ToolJaldi \u2014 193 Free Online Tools", "url": "https://aamirqureshiji.github.io/tooljaldi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ToolJaldi", "url": "https://aamirqureshiji.github.io/tooljaldi/", "description": "194 free online tools that run in your browser \u2014 AI tools, PDF editor, photo tools, UAE and India calculators, WhatsApp and shop tools. No sign-up, no uploads."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ToolJaldi \u2014 194 Free Online Tools", "url": "https://aamirqureshiji.github.io/tooljaldi/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#c8f169" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1116" />
@@ -1084,6 +1084,9 @@ var TOOLS=[
  {id:"htmlpdf",name:"HTML to PDF",cat:"pdf",catLabel:"PDF",tile:"#ff6b4a",icon:"code",
   desc:"Paste HTML code or plain text and convert it to a PDF. You can also try fetching a web page URL.",
   keys:"html to pdf webpage to pdf convert html code text pdf maker"},
+ {id:"camscanner",name:"Advanced Cam Scanner",hi:"Document Scan Karo — Cam Scanner",cat:"pdf",catLabel:"PDF",tile:"#22c55e",icon:"camera",isNew:true,
+  desc:"CamScanner-style document scanner: auto corner detection, perspective straightening, Magic colour and clean B/W looks, multi-page PDF with no watermark. Camera, upload or paste — up to 30 pages, everything on your device.",
+  keys:"camscanner cam scanner advanced scanner document scan scan karo kagaz scan photo scan id card scan receipt scan multi page pdf scanner no watermark"},
  {id:"scanpdf",name:"Scan to PDF",cat:"pdf",catLabel:"PDF",tile:"#ffd23f",icon:"camera",
   desc:"Scan documents with your camera or uploaded photos, apply a clean-scan contrast look, and combine pages into one A4 PDF.",
   keys:"scan to pdf scanner camera scan document photo to pdf camscanner"},
@@ -9373,6 +9376,509 @@ BUILDERS.scanpdf=function(body){
     btn.disabled=false;renderThumbs();
   });
   renderThumbs();
+};
+
+/* ----- Advanced Cam Scanner (tool 194) ----- */
+/*CAMPURE-START*/
+var CamScanPure=(function(){
+  function grayOf(d,i){return d[i]*0.299+d[i+1]*0.587+d[i+2]*0.114}
+  function otsu(hist,total){var sum=0;for(var i=0;i<256;i++)sum+=i*hist[i];var sumB=0,wB=0,max=0,thr=127;
+    for(var t=0;t<256;t++){wB+=hist[t];if(!wB)continue;var wF=total-wB;if(!wF)break;sumB+=t*hist[t];
+      var mB=sumB/wB,mF=(sum-sumB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>max){max=v;thr=t}}return thr}
+  function hull(pts){pts=pts.slice().sort(function(a,b){return a.x-b.x||a.y-b.y});
+    if(pts.length<4)return pts;function cross(o,a,b){return (a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x)}
+    var lo=[],hi=[],i,p;
+    for(i=0;i<pts.length;i++){p=pts[i];while(lo.length>=2&&cross(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+    for(i=pts.length-1;i>=0;i--){p=pts[i];while(hi.length>=2&&cross(hi[hi.length-2],hi[hi.length-1],p)<=0)hi.pop();hi.push(p)}
+    lo.pop();hi.pop();return lo.concat(hi)}
+  function orderQuad(q){var c={x:0,y:0};q.forEach(function(p){c.x+=p.x/4;c.y+=p.y/4});
+    q=q.slice().sort(function(a,b){return Math.atan2(a.y-c.y,a.x-c.x)-Math.atan2(b.y-c.y,b.x-c.x)});
+    var s=0,best=1e18;q.forEach(function(p,i){var v=p.x+p.y;if(v<best){best=v;s=i}});
+    return [q[s],q[(s+1)%4],q[(s+2)%4],q[(s+3)%4]]}
+  function approx4(h){if(h.length<=4)return h;
+    function dist(p,a,b){var dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;
+      return Math.abs((p.x-a.x)*dy-(p.y-a.y)*dx)/L}
+    function dp(pts,eps){if(pts.length<=2)return pts;var a=pts[0],b=pts[pts.length-1],mi=0,md=0;
+      for(var i=1;i<pts.length-1;i++){var d=dist(pts[i],a,b);if(d>md){md=d;mi=i}}
+      if(md<=eps)return [a,b];
+      return dp(pts.slice(0,mi+1),eps).slice(0,-1).concat(dp(pts.slice(mi),eps))}
+    var per=0;for(var i=0;i<h.length;i++){var a=h[i],b=h[(i+1)%h.length];per+=Math.hypot(b.x-a.x,b.y-a.y)}
+    for(var e=0.005;e<0.2;e+=0.005){var r=dp(h.concat([h[0]]),per*e);r.pop();
+      if(r.length===4)return r;if(r.length<4)break}
+    var tl=h[0],tr=h[0],br=h[0],bl=h[0];
+    h.forEach(function(p){if(p.x+p.y<tl.x+tl.y)tl=p;if(p.x-p.y>tr.x-tr.y)tr=p;
+      if(p.x+p.y>br.x+br.y)br=p;if(p.x-p.y<bl.x-bl.y)bl=p});
+    return [tl,tr,br,bl]}
+  /* img: {data,width,height} -> normalized corners [tl,tr,br,bl] or null */
+  function detectCorners(img){
+    var w=img.width,h=img.height,d=img.data,hist=new Array(256).fill(0),gray=new Float32Array(w*h);
+    for(var i=0,p=0;i<d.length;i+=4,p++){var g=grayOf(d,i);gray[p]=g;hist[Math.round(g)]++}
+    var thr=otsu(hist,w*h),pts=[],bright=0;
+    for(var y=0;y<h;y+=2)for(var x=0;x<w;x+=2){if(gray[y*w+x]>thr){bright++;pts.push({x:x,y:y})}}
+    var frac=bright/Math.max(1,(Math.ceil(w/2)*Math.ceil(h/2)));
+    if(frac<0.04||frac>0.97||pts.length<40){
+      pts=[]; /* fall back to strong edges */
+      for(var y2=1;y2<h-1;y2+=2)for(var x2=1;x2<w-1;x2+=2){
+        var gx=gray[y2*w+x2+1]-gray[y2*w+x2-1],gy=gray[(y2+1)*w+x2]-gray[(y2-1)*w+x2];
+        if(Math.abs(gx)+Math.abs(gy)>70)pts.push({x:x2,y:y2})}
+      if(pts.length<40)return null;
+    }
+    var hu=hull(pts);if(hu.length<4)return null;
+    var q=orderQuad(approx4(hu));
+    var area=0;for(var k=0;k<4;k++){var a=q[k],b=q[(k+1)%4];area+=a.x*b.y-b.x*a.y}
+    if(Math.abs(area)/2<w*h*0.03)return null;
+    return q.map(function(p){return {x:p.x/w,y:p.y/h}});
+  }
+  function homography(src,dst){ /* dst -> src mapping coefficients */
+    var A=[],b=[];
+    for(var i=0;i<4;i++){var x=dst[i].x,y=dst[i].y,u=src[i].x,v=src[i].y;
+      A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);
+      A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+    for(var c=0;c<8;c++){var piv=c;for(var r=c;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[piv][c]))piv=r;
+      var t=A[c];A[c]=A[piv];A[piv]=t;var tb=b[c];b[c]=b[piv];b[piv]=tb;
+      var div=A[c][c]||1e-9;for(var j=c;j<8;j++)A[c][j]/=div;b[c]/=div;
+      for(var r2=0;r2<8;r2++){if(r2===c)continue;var f=A[r2][c];
+        for(var j2=c;j2<8;j2++)A[r2][j2]-=f*A[c][j2];b[r2]-=f*b[c]}}
+    return b;
+  }
+  /* warp img quad (pixel coords) to outW x outH ImageData-like */
+  function warp(img,corners,outW,outH){
+    var dst=[{x:0,y:0},{x:outW-1,y:0},{x:outW-1,y:outH-1},{x:0,y:outH-1}];
+    var H=homography(corners,dst),out=new Uint8ClampedArray(outW*outH*4),d=img.data;
+    for(var y=0;y<outH;y++)for(var x=0;x<outW;x++){
+      var den=H[6]*x+H[7]*y+1,sx=(H[0]*x+H[1]*y+H[2])/den,sy=(H[3]*x+H[4]*y+H[5])/den;
+      var o=(y*outW+x)*4;
+      if(sx<0||sy<0||sx>img.width-1||sy>img.height-1){out[o]=out[o+1]=out[o+2]=255;out[o+3]=255;continue}
+      var x0=Math.floor(sx),y0=Math.floor(sy),x1=Math.min(img.width-1,x0+1),y1=Math.min(img.height-1,y0+1);
+      var fx=sx-x0,fy=sy-y0;
+      for(var ch=0;ch<3;ch++){
+        var v=d[(y0*img.width+x0)*4+ch]*(1-fx)*(1-fy)+d[(y0*img.width+x1)*4+ch]*fx*(1-fy)
+             +d[(y1*img.width+x0)*4+ch]*(1-fx)*fy+d[(y1*img.width+x1)*4+ch]*fx*fy;
+        out[o+ch]=v}
+      out[o+3]=255}
+    return {data:out,width:outW,height:outH};
+  }
+  function applyLook(img,look,bright,contrast){
+    var w=img.width,h=img.height,d=img.data,out=new Uint8ClampedArray(d);
+    bright=bright||0;contrast=contrast||0;
+    var cf=(259*(contrast+255))/(255*(259-contrast||1));
+    function adj(v){return Math.max(0,Math.min(255,cf*(v-128)+128+bright))}
+    if(look==="original"&&!bright&&!contrast)return {data:out,width:w,height:h};
+    if(look==="bw"){ /* adaptive threshold via integral image */
+      var integ=new Float64Array((w+1)*(h+1));
+      for(var y=0;y<h;y++){var row=0;for(var x=0;x<w;x++){row+=grayOf(d,(y*w+x)*4);
+        integ[(y+1)*(w+1)+x+1]=integ[y*(w+1)+x+1]+row}}
+      var R=Math.max(8,Math.round(Math.min(w,h)/24));
+      for(var y2=0;y2<h;y2++)for(var x2=0;x2<w;x2++){
+        var x0=Math.max(0,x2-R),x1=Math.min(w,x2+R),y0=Math.max(0,y2-R),y1=Math.min(h,y2+R);
+        var s=integ[y1*(w+1)+x1]-integ[y0*(w+1)+x1]-integ[y1*(w+1)+x0]+integ[y0*(w+1)+x0];
+        var mean=s/((x1-x0)*(y1-y0)),o=(y2*w+x2)*4;
+        var v=adj(grayOf(d,o))>mean-12?255:0;out[o]=out[o+1]=out[o+2]=v;out[o+3]=255}
+      return {data:out,width:w,height:h};
+    }
+    var lo=[255,255,255],hi=[0,0,0];
+    if(look==="magic"){var hist=[new Array(256).fill(0),new Array(256).fill(0),new Array(256).fill(0)];
+      for(var i=0;i<d.length;i+=16)for(var ch=0;ch<3;ch++)hist[ch][d[i+ch]]++;
+      var total=d.length/16;
+      for(var ch2=0;ch2<3;ch2++){var acc=0;for(var v2=0;v2<256;v2++){acc+=hist[ch2][v2];
+          if(acc>total*0.01){lo[ch2]=v2;break}}
+        acc=0;for(var v3=255;v3>=0;v3--){acc+=hist[ch2][v3];
+          if(acc>total*0.01){hi[ch2]=v3;break}}}}
+    for(var p=0;p<d.length;p+=4){
+      if(look==="grey"){var g=adj(grayOf(d,p));out[p]=out[p+1]=out[p+2]=g}
+      else if(look==="magic"){for(var c=0;c<3;c++){
+        var sc=255/Math.max(1,hi[c]-lo[c]);out[p+c]=adj((d[p+c]-lo[c])*sc)}}
+      else{for(var c2=0;c2<3;c2++)out[p+c2]=adj(d[p+c2])}
+      out[p+3]=255}
+    return {data:out,width:w,height:h};
+  }
+  return {detectCorners:detectCorners,warp:warp,applyLook:applyLook,orderQuad:orderQuad};
+})();
+/*CAMPURE-END*/
+if(typeof window!=="undefined")window.__camScan=CamScanPure;
+
+BUILDERS.camscanner=function(body){
+  var LOOKS=[["magic","Magic colour"],["colour","Colour"],["grey","Grey"],["bw","Clean B&W"],["original","Original"]];
+  body.innerHTML=panel(
+    '<div class="btnrow" style="margin-top:0">'
+    +'<button class="btn accent" id="csCamera" style="flex:1">📷 Camera scan</button>'
+    +'<button class="btn secondary" id="csUpload" style="flex:1">Upload photos</button>'
+    +'<button class="btn secondary" id="csSample" style="flex:1">Try a sample</button></div>'
+    +'<input type="file" id="csFile" accept="image/*" multiple class="sr-only" aria-label="Choose document photos">'
+    +'<div id="csDrop" style="border:2px dashed var(--soft-line);border-radius:16px;padding:14px;text-align:center;margin-top:12px" class="hint">Drag &amp; drop document photos here, or paste (Ctrl+V). Up to 30 pages. Everything stays on your device — no upload, no watermark.</div>'
+    +'<div id="csCamBox" style="display:none;margin-top:14px;position:relative">'
+    +'<video id="csVideo" autoplay playsinline muted style="width:100%;border-radius:16px;background:#000;display:block"></video>'
+    +'<canvas id="csOverlay" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>'
+    +'<div class="btnrow"><button class="btn accent" id="csCapture" style="flex:1">Capture page</button>'
+    +'<button class="btn secondary" id="csTorch" style="display:none">Torch</button>'
+    +'<button class="btn secondary" id="csFlip">Flip</button>'
+    +'<button class="btn secondary" id="csCamStop">Stop</button></div>'
+    +'<p class="hint" id="csCamHint">Green outline = document detected. Keep capturing pages in a row, then stop.</p></div>'
+    +msgHTML("csMsg")
+    +'<div id="csPages" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px"></div>'
+    +'<div id="csEditor" style="display:none;margin-top:16px">'
+    +'<label class="flabel">Adjust corners — drag the dots</label>'
+    +'<div style="position:relative"><canvas id="csEditCanvas" style="width:100%;border-radius:16px;touch-action:none;display:block;background:#222"></canvas>'
+    +'<canvas id="csMag" width="110" height="110" style="position:absolute;top:8px;right:8px;border-radius:50%;border:3px solid #22c55e;display:none;background:#000"></canvas></div>'
+    +'<div class="btnrow"><button class="btn accent" id="csEditDone" style="flex:1">Done</button>'
+    +'<button class="btn secondary" id="csEditAuto">Auto-detect again</button>'
+    +'<button class="btn secondary" id="csEditFull">Full photo</button></div></div>'
+    +'<div id="csControls" style="display:none">'
+    +'<label class="flabel" style="margin-top:18px">Look for selected page</label>'
+    +'<div class="togglerow" id="csLooks">'+LOOKS.map(function(l){
+      return '<button class="toggle" data-look="'+l[0]+'" aria-pressed="false">'+l[1]+'</button>'}).join("")+'</div>'
+    +'<div class="cols"><div class="field"><label class="flabel" for="csBright">Brightness</label>'
+    +'<input type="range" id="csBright" min="-60" max="60" value="0" style="width:100%"></div>'
+    +'<div class="field"><label class="flabel" for="csContrast">Contrast</label>'
+    +'<input type="range" id="csContrast" min="-60" max="60" value="0" style="width:100%"></div></div>'
+    +'<div class="btnrow"><button class="btn secondary" id="csApplyAll" style="flex:1">Apply look to all pages</button></div>'
+    +'<div class="cols"><div class="field"><label class="flabel" for="csSize">PDF page size</label>'
+    +'<select id="csSize"><option value="a4">A4</option><option value="letter">Letter</option>'
+    +'<option value="a5">A5</option><option value="fit">Fit image</option></select></div>'
+    +'<div class="field"><label class="flabel" for="csLayout">Layout</label>'
+    +'<select id="csLayout"><option value="1">1 page per sheet</option>'
+    +'<option value="2">2 per sheet (ID card style)</option></select></div>'
+    +'<div class="field"><label class="flabel" for="csQuality">Quality</label>'
+    +'<select id="csQuality"><option value="high">High</option><option value="medium" selected>Medium</option>'
+    +'<option value="small">Small file</option></select></div>'
+    +'<div class="field"><label class="flabel" for="csName">File name</label>'
+    +'<input type="text" id="csName" value="scan" maxlength="60"></div></div>'
+    +pdfProgressHTML("csProg")
+    +'<div class="btnrow"><button class="btn accent" id="csPdf" style="flex:1">Download PDF</button>'
+    +'<button class="btn secondary" id="csZip" style="flex:1">JPG ZIP</button>'
+    +'<button class="btn secondary" id="csJpg" style="flex:1">Single JPG</button></div>'
+    +'<div id="csResult" style="margin-top:12px"></div>'
+    +'<label class="flabel" style="margin-top:18px">OCR — read text from pages</label>'
+    +'<div class="btnrow" style="margin-top:0"><select id="csLang" style="flex:1">'
+    +'<option value="eng">English</option><option value="hin+eng">Hindi + English</option>'
+    +'<option value="urd+eng">Urdu + English</option><option value="ara+eng">Arabic + English</option></select>'
+    +'<button class="btn secondary" id="csOcr" style="flex:1">Run OCR</button>'
+    +'<button class="btn secondary" id="csOcrCopy">Copy text</button></div>'
+    +'<textarea id="csOcrOut" rows="7" placeholder="Recognised text will appear here…" readonly style="width:100%;margin-top:10px"></textarea>'
+    +'</div>'
+    +'<p class="hint">How it works: photograph or upload a document, corners are found automatically and the page is straightened. Tap a page to select it, use “Corners” to fix the outline, pick a look, then download a clean multi-page PDF. No sign-up, no watermark, photos never leave your phone.</p>'
+  );
+  var pages=[],sel=0,stream=null,facing="environment",detectTimer=null,editIdx=-1;
+  function $(s){return body.querySelector(s)}
+  function fullCorners(){return [{x:0.02,y:0.02},{x:0.98,y:0.02},{x:0.98,y:0.98},{x:0.02,y:0.98}]}
+  function smallImageData(canvas,maxDim){
+    var s=Math.min(1,maxDim/Math.max(canvas.width,canvas.height));
+    var c=document.createElement("canvas");
+    c.width=Math.max(2,Math.round(canvas.width*s));c.height=Math.max(2,Math.round(canvas.height*s));
+    c.getContext("2d").drawImage(canvas,0,0,c.width,c.height);
+    return c.getContext("2d").getImageData(0,0,c.width,c.height);
+  }
+  function processedCanvas(page,maxDim){
+    var src=page.src,rot=page.rot%360,base=src;
+    if(rot){base=document.createElement("canvas");
+      base.width=(rot%180)?src.height:src.width;base.height=(rot%180)?src.width:src.height;
+      var bctx=base.getContext("2d");bctx.translate(base.width/2,base.height/2);
+      bctx.rotate(rot*Math.PI/180);bctx.drawImage(src,-src.width/2,-src.height/2)}
+    var corners=page.corners.map(function(p){return {x:p.x*base.width,y:p.y*base.height}});
+    var wTop=Math.hypot(corners[1].x-corners[0].x,corners[1].y-corners[0].y);
+    var wBot=Math.hypot(corners[2].x-corners[3].x,corners[2].y-corners[3].y);
+    var hL=Math.hypot(corners[3].x-corners[0].x,corners[3].y-corners[0].y);
+    var hR=Math.hypot(corners[2].x-corners[1].x,corners[2].y-corners[1].y);
+    var outW=Math.max(50,Math.round((wTop+wBot)/2)),outH=Math.max(50,Math.round((hL+hR)/2));
+    var s=Math.min(1,(maxDim||1600)/Math.max(outW,outH));
+    outW=Math.round(outW*s);outH=Math.round(outH*s);
+    var img=base.getContext("2d").getImageData(0,0,base.width,base.height);
+    var warped=CamScanPure.warp(img,corners,outW,outH);
+    var looked=CamScanPure.applyLook(warped,page.look,page.bright,page.contrast);
+    var c=document.createElement("canvas");c.width=outW;c.height=outH;
+    c.getContext("2d").putImageData(new ImageData(looked.data,outW,outH),0,0);
+    return c;
+  }
+  function render(){
+    $("#csControls").style.display=pages.length?"block":"none";
+    if(sel>=pages.length)sel=Math.max(0,pages.length-1);
+    var box=$("#csPages");box.innerHTML="";
+    pages.forEach(function(page,i){
+      var card=document.createElement("div");
+      card.style.cssText="border:3px solid "+(i===sel?"#22c55e":"var(--soft-line)")+";border-radius:14px;padding:6px;cursor:pointer";
+      var img=document.createElement("img");
+      img.alt="Scanned page "+(i+1);img.style.cssText="width:100%;border-radius:10px;display:block;background:#fff";
+      try{img.src=processedCanvas(page,420).toDataURL("image/jpeg",0.8)}catch(e){}
+      card.appendChild(img);
+      var label=document.createElement("div");label.className="hint";
+      label.textContent="Page "+(i+1)+" · "+page.look;card.appendChild(label);
+      var row=document.createElement("div");row.className="file-actions";
+      [["Corners","corners"],["↻","rot"],["⧉","dup"],["←","left"],["→","right"],["✕","del"]].forEach(function(a){
+        var b=document.createElement("button");b.className="copy-mini";b.textContent=a[0];
+        b.setAttribute("aria-label",a[1]+" page "+(i+1));
+        b.addEventListener("click",function(ev){ev.stopPropagation();pageAction(a[1],i)});
+        row.appendChild(b)});
+      card.appendChild(row);
+      card.addEventListener("click",function(){sel=i;render()});
+      box.appendChild(card);
+    });
+    var cur=pages[sel];
+    if(cur){
+      body.querySelectorAll("#csLooks [data-look]").forEach(function(b){
+        b.setAttribute("aria-pressed",b.getAttribute("data-look")===cur.look?"true":"false")});
+      $("#csBright").value=cur.bright;$("#csContrast").value=cur.contrast;
+    }
+  }
+  function pageAction(act,i){
+    if(act==="del")pages.splice(i,1);
+    else if(act==="dup"&&pages.length<30){var p=pages[i];
+      pages.splice(i+1,0,{src:p.src,corners:JSON.parse(JSON.stringify(p.corners)),
+        look:p.look,bright:p.bright,contrast:p.contrast,rot:p.rot})}
+    else if(act==="rot")pages[i].rot=(pages[i].rot+90)%360;
+    else if(act==="left"&&i>0){var t=pages[i];pages[i]=pages[i-1];pages[i-1]=t;sel=i-1}
+    else if(act==="right"&&i<pages.length-1){var t2=pages[i];pages[i]=pages[i+1];pages[i+1]=t2;sel=i+1}
+    else if(act==="corners"){sel=i;openEditor(i);return}
+    render();
+  }
+  function addCanvas(canvas){
+    if(pages.length>=30){toast("Maximum 30 pages");return}
+    var corners=null;
+    try{corners=CamScanPure.detectCorners(smallImageData(canvas,420))}catch(e){}
+    pages.push({src:canvas,corners:corners||fullCorners(),look:"magic",bright:0,contrast:0,rot:0});
+    sel=pages.length-1;render();
+    toast("Page "+pages.length+" added"+(corners?" — corners detected":""));
+  }
+  function addFile(file){
+    if(!/^image\//.test(file.type))return;
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      var s=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));
+      var c=document.createElement("canvas");
+      c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);addCanvas(c)};
+    img.onerror=function(){URL.revokeObjectURL(url);showMsg("csMsg","That photo could not be opened.")};
+    img.src=url;
+  }
+  $("#csUpload").addEventListener("click",function(){$("#csFile").click()});
+  $("#csFile").addEventListener("change",function(){
+    Array.prototype.forEach.call(this.files,addFile);this.value=""});
+  var drop=$("#csDrop");
+  ["dragover","dragenter"].forEach(function(ev){drop.addEventListener(ev,function(e){
+    e.preventDefault();drop.style.borderColor="#22c55e"})});
+  ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){
+    e.preventDefault();drop.style.borderColor="var(--soft-line)"})});
+  drop.addEventListener("drop",function(e){
+    Array.prototype.forEach.call(e.dataTransfer.files,addFile)});
+  body.addEventListener("paste",function(e){
+    Array.prototype.forEach.call((e.clipboardData||{}).items||[],function(it){
+      if(it.type.indexOf("image")===0)addFile(it.getAsFile())})});
+  $("#csSample").addEventListener("click",function(){
+    var c=document.createElement("canvas");c.width=900;c.height=1150;
+    var x=c.getContext("2d");x.fillStyle="#3a3f44";x.fillRect(0,0,900,1150);
+    x.save();x.translate(450,575);x.rotate(-0.14);
+    x.fillStyle="#fdfdf8";x.fillRect(-300,-420,600,840);
+    x.fillStyle="#111";x.font="bold 44px sans-serif";x.textAlign="center";
+    x.fillText("RENT RECEIPT",0,-330);
+    x.font="30px sans-serif";x.textAlign="left";
+    ["Received from: A. Khan","Amount: AED 1,500","Month: December 2026","Flat: 204, Al Ain","","Signature: __________"].forEach(function(t,i){
+      x.fillText(t,-250,-220+i*85)});
+    x.restore();addCanvas(c);
+  });
+  /* camera */
+  function stopCamera(){
+    if(detectTimer){clearInterval(detectTimer);detectTimer=null}
+    if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+    $("#csCamBox").style.display="none";
+  }
+  async function startCamera(){
+    hideMsg("csMsg");stopCamera();
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      showMsg("csMsg","Camera is not available in this browser. Upload photos instead.");return}
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{
+        facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:2560}}});
+    }catch(e){showMsg("csMsg","Camera permission was denied or no camera was found. Allow camera access, or upload photos instead.");return}
+    var video=$("#csVideo");video.srcObject=stream;$("#csCamBox").style.display="block";
+    var track=stream.getVideoTracks()[0],caps=track.getCapabilities?track.getCapabilities():{};
+    $("#csTorch").style.display=caps&&caps.torch?"":"none";
+    var ov=$("#csOverlay");
+    detectTimer=setInterval(function(){
+      if(!video.videoWidth)return;
+      ov.width=video.clientWidth;ov.height=video.clientHeight;
+      var c=document.createElement("canvas");c.width=320;
+      c.height=Math.round(320*video.videoHeight/video.videoWidth);
+      c.getContext("2d").drawImage(video,0,0,c.width,c.height);
+      var corners=null;
+      try{corners=CamScanPure.detectCorners(c.getContext("2d").getImageData(0,0,c.width,c.height))}catch(e){}
+      var ctx=ov.getContext("2d");ctx.clearRect(0,0,ov.width,ov.height);
+      if(corners){ctx.strokeStyle="#22c55e";ctx.lineWidth=4;ctx.beginPath();
+        corners.forEach(function(p,i){var px=p.x*ov.width,py=p.y*ov.height;
+          if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});
+        ctx.closePath();ctx.stroke();
+        $("#csCamHint").textContent="Document detected — tap Capture page.";
+      }else{$("#csCamHint").textContent="Point at a document on a darker table for the green outline."}
+    },350);
+  }
+  $("#csCamera").addEventListener("click",startCamera);
+  $("#csCamStop").addEventListener("click",stopCamera);
+  $("#csFlip").addEventListener("click",function(){
+    facing=facing==="environment"?"user":"environment";startCamera()});
+  var torchOn=false;
+  $("#csTorch").addEventListener("click",async function(){
+    if(!stream)return;torchOn=!torchOn;
+    try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:torchOn}]})}catch(e){}});
+  $("#csCapture").addEventListener("click",function(){
+    var video=$("#csVideo");if(!video.videoWidth){toast("Camera is still starting…");return}
+    var c=document.createElement("canvas");c.width=video.videoWidth;c.height=video.videoHeight;
+    c.getContext("2d").drawImage(video,0,0);addCanvas(c);
+  });
+  /* corner editor */
+  function drawEditor(){
+    if(editIdx<0||!pages[editIdx])return;
+    var page=pages[editIdx],cv=$("#csEditCanvas");
+    var s=Math.min(1,900/Math.max(page.src.width,page.src.height));
+    cv.width=Math.round(page.src.width*s);cv.height=Math.round(page.src.height*s);
+    var ctx=cv.getContext("2d");ctx.drawImage(page.src,0,0,cv.width,cv.height);
+    ctx.strokeStyle="#22c55e";ctx.lineWidth=3;ctx.beginPath();
+    page.corners.forEach(function(p,i){var px=p.x*cv.width,py=p.y*cv.height;
+      if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});
+    ctx.closePath();ctx.stroke();
+    page.corners.forEach(function(p){
+      ctx.fillStyle="#22c55e";ctx.beginPath();
+      ctx.arc(p.x*cv.width,p.y*cv.height,14,0,7);ctx.fill();
+      ctx.fillStyle="#fff";ctx.beginPath();
+      ctx.arc(p.x*cv.width,p.y*cv.height,6,0,7);ctx.fill()});
+  }
+  function openEditor(i){editIdx=i;$("#csEditor").style.display="block";drawEditor();
+    $("#csEditor").scrollIntoView({behavior:"smooth",block:"nearest"})}
+  $("#csEditDone").addEventListener("click",function(){
+    $("#csEditor").style.display="none";editIdx=-1;render()});
+  $("#csEditFull").addEventListener("click",function(){
+    if(editIdx>=0){pages[editIdx].corners=fullCorners();drawEditor()}});
+  $("#csEditAuto").addEventListener("click",function(){
+    if(editIdx<0)return;
+    var c=CamScanPure.detectCorners(smallImageData(pages[editIdx].src,420));
+    if(c)pages[editIdx].corners=c;else toast("No document outline found — drag corners manually");
+    drawEditor()});
+  var dragIdx=-1;
+  function editorPos(e){var cv=$("#csEditCanvas"),r=cv.getBoundingClientRect();
+    return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),
+            y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))}}
+  $("#csEditCanvas").addEventListener("pointerdown",function(e){
+    if(editIdx<0)return;var pos=editorPos(e),best=1e9;
+    pages[editIdx].corners.forEach(function(p,i){
+      var d=Math.hypot(p.x-pos.x,p.y-pos.y);if(d<best){best=d;dragIdx=i}});
+    if(best>0.18)dragIdx=-1;
+    if(dragIdx>=0){this.setPointerCapture(e.pointerId);moveCorner(e)}
+  });
+  function moveCorner(e){
+    if(dragIdx<0||editIdx<0)return;
+    var pos=editorPos(e);pages[editIdx].corners[dragIdx]=pos;drawEditor();
+    var mag=$("#csMag"),page=pages[editIdx];
+    mag.style.display="block";
+    var mctx=mag.getContext("2d"),zoom=220;
+    mctx.fillStyle="#000";mctx.fillRect(0,0,110,110);
+    mctx.drawImage(page.src,pos.x*page.src.width-zoom/2,pos.y*page.src.height-zoom/2,
+      zoom,zoom,0,0,110,110);
+    mctx.strokeStyle="#22c55e";mctx.lineWidth=2;
+    mctx.beginPath();mctx.moveTo(55,0);mctx.lineTo(55,110);
+    mctx.moveTo(0,55);mctx.lineTo(110,55);mctx.stroke();
+  }
+  $("#csEditCanvas").addEventListener("pointermove",moveCorner);
+  ["pointerup","pointercancel"].forEach(function(ev){
+    $("#csEditCanvas").addEventListener(ev,function(){
+      dragIdx=-1;$("#csMag").style.display="none";render()})});
+  /* looks */
+  $("#csLooks").addEventListener("click",function(e){
+    var b=e.target.closest("[data-look]");if(!b||!pages[sel])return;
+    pages[sel].look=b.getAttribute("data-look");render()});
+  $("#csBright").addEventListener("input",function(){
+    if(pages[sel]){pages[sel].bright=+this.value;render()}});
+  $("#csContrast").addEventListener("input",function(){
+    if(pages[sel]){pages[sel].contrast=+this.value;render()}});
+  $("#csApplyAll").addEventListener("click",function(){
+    if(!pages[sel])return;var cur=pages[sel];
+    pages.forEach(function(p){p.look=cur.look;p.bright=cur.bright;p.contrast=cur.contrast});
+    render();toast("Look applied to all "+pages.length+" pages")});
+  function fileBase(){return ($("#csName").value||"scan").replace(/[^\w\- ]+/g,"").trim()||"scan"}
+  function qualityOpts(){var q=$("#csQuality").value;
+    return q==="high"?{dim:2200,jpg:0.92}:q==="small"?{dim:1100,jpg:0.68}:{dim:1600,jpg:0.82}}
+  $("#csPdf").addEventListener("click",async function(){
+    if(!pages.length)return;hideMsg("csMsg");stopCamera();
+    var btn=this;btn.disabled=true;btn.textContent="Building PDF…";
+    try{
+      var doc=await PDFLib.PDFDocument.create(),q=qualityOpts();
+      var sizes={a4:[595.28,841.89],letter:[612,792],a5:[419.53,595.28]};
+      var perSheet=+$("#csLayout").value,sizeKey=$("#csSize").value;
+      for(var i=0;i<pages.length;i+=perSheet){
+        setPdfProgress(body,"csProg",i/pages.length*100,"Adding page "+(i+1)+" of "+pages.length+"…");
+        var canvases=[];
+        for(var j=0;j<perSheet&&i+j<pages.length;j++)
+          canvases.push(processedCanvas(pages[i+j],q.dim));
+        var PW,PH;
+        if(sizeKey==="fit"&&perSheet===1){PW=canvases[0].width*72/150;PH=canvases[0].height*72/150}
+        else{var sz=sizes[sizeKey]||sizes.a4;PW=sz[0];PH=sz[1]}
+        var page=doc.addPage([PW,PH]),M=28;
+        for(var k=0;k<canvases.length;k++){
+          var jpg=await canvasBytes(canvases[k],"image/jpeg",q.jpg);
+          var emb=await doc.embedJpg(jpg);
+          var slotH=(PH-2*M)/perSheet,slotY=PH-M-slotH*(k+1);
+          var fit=Math.min((PW-2*M)/canvases[k].width,slotH/canvases[k].height);
+          var w=canvases[k].width*fit,h=canvases[k].height*fit;
+          page.drawImage(emb,{x:(PW-w)/2,y:slotY+(slotH-h)/2,width:w,height:h});
+        }
+        await tick();
+      }
+      doc.setProducer("ToolJaldi Advanced Cam Scanner");
+      var out=await doc.save();hidePdfProgress(body,"csProg");
+      showDownloadResult(body,"csResult",new Blob([out],{type:"application/pdf"}),
+        fileBase()+".pdf","Scanned PDF ready",
+        pages.length+" page"+(pages.length===1?"":"s")+" · no watermark","Download PDF");
+      toast("Scanned PDF ready");
+    }catch(e){hidePdfProgress(body,"csProg");
+      showMsg("csMsg","The PDF could not be built. Try fewer pages or lower quality.")}
+    btn.disabled=false;btn.textContent="Download PDF";
+  });
+  $("#csZip").addEventListener("click",async function(){
+    if(!pages.length)return;hideMsg("csMsg");
+    var btn=this;btn.disabled=true;
+    try{
+      await loadCdn("jszip");var zip=new JSZip(),q=qualityOpts();
+      for(var i=0;i<pages.length;i++){
+        setPdfProgress(body,"csProg",i/pages.length*100,"Preparing page "+(i+1)+"…");
+        zip.file(fileBase()+"-page-"+(i+1)+".jpg",
+          await canvasBytes(processedCanvas(pages[i],q.dim),"image/jpeg",q.jpg));
+        await tick()}
+      var blob=await zip.generateAsync({type:"blob"});
+      hidePdfProgress(body,"csProg");
+      showDownloadResult(body,"csResult",blob,fileBase()+"-pages.zip","JPG ZIP ready",
+        pages.length+" JPG pages","Download ZIP");
+    }catch(e){hidePdfProgress(body,"csProg");
+      showMsg("csMsg","The ZIP could not be built. Check your connection and retry.")}
+    btn.disabled=false;
+  });
+  $("#csJpg").addEventListener("click",async function(){
+    if(!pages[sel])return;var q=qualityOpts();
+    var blob=await canvasBlob(processedCanvas(pages[sel],q.dim),"image/jpeg",q.jpg);
+    showDownloadResult(body,"csResult",blob,fileBase()+"-page-"+(sel+1)+".jpg",
+      "JPG ready","Page "+(sel+1),"Download JPG");
+  });
+  $("#csOcr").addEventListener("click",async function(){
+    if(!pages.length)return;hideMsg("csMsg");
+    var btn=this;btn.disabled=true;btn.textContent="Reading text…";
+    try{
+      await loadCdn("tesseract");
+      var lang=$("#csLang").value,texts=[];
+      for(var i=0;i<pages.length;i++){
+        setPdfProgress(body,"csProg",i/pages.length*100,"OCR page "+(i+1)+" of "+pages.length+"…");
+        var res=await Tesseract.recognize(processedCanvas(pages[i],1800),lang,{
+          logger:function(m){if(m.status==="recognizing text")
+            setPdfProgress(body,"csProg",(i+m.progress)/pages.length*100,
+              "OCR page "+(i+1)+" — "+Math.round(m.progress*100)+"%")}});
+        texts.push(res.data.text.trim());await tick()}
+      hidePdfProgress(body,"csProg");
+      $("#csOcrOut").value=texts.join("\n\n--- Page break ---\n\n");
+      toast("OCR complete");
+    }catch(e){hidePdfProgress(body,"csProg");
+      showMsg("csMsg","OCR could not run. Check your connection (first run downloads the OCR engine) and retry.")}
+    btn.disabled=false;btn.textContent="Run OCR";
+  });
+  $("#csOcrCopy").addEventListener("click",function(){
+    var t=$("#csOcrOut").value;if(!t){toast("Run OCR first");return}
+    if(navigator.clipboard)navigator.clipboard.writeText(t);
+    toast("Text copied")});
+  render();
 };
 
 /* ----- OCR PDF ----- */
@@ -19520,6 +20026,7 @@ nrr:{hi:["Team ke kul runs aur overs likho (19.3 = 19 over 3 ball).","Opposition
 gullyscorer:{hi:["Har ball par sahi button dabao — 0,1,2,3,4,6 ya W.","Score, overs aur run rate live dikhega.","Galti ho to Undo; chase ho to target likh do.","4, 1, 6, W → score 11/1, 0.4 overs, run rate 16.50."],en:["Tap the right button each ball — 0,1,2,3,4,6 or W.","Score, overs and run rate update live.","Undo fixes mistakes; set a target for a chase.","4, 1, 6, W → score 11/1, 0.4 overs, run rate 16.50."]},
 auctionpurse:{hi:["Total purse, squad size aur base price likho.","Jo player kharida, naam aur price add karo.","Bacha purse aur max safe bid hamesha dikhega.","Purse 100 cr, kharide 14 + 9.5 + 7 = 30.5 → bacha 69.5 cr; 15 slots baaki, max bid 66.7 cr."],en:["Enter total purse, squad size and base price.","Add each bought player with price.","Remaining purse and max safe bid always visible.","Purse 100 cr, bought 14 + 9.5 + 7 = 30.5 → 69.5 cr left; 15 slots left, max bid 66.7 cr."]}
 };
+EXAMPLES.camscanner={"hi":["Camera scan dabao ya document ki photo upload karo — kone (corners) khud pehchan liye jayenge.","Page tedha hai to Corners dabakar dot ghumao, page seedha ho jayega.","Magic colour ya Clean B&W look chuno, brightness theek karo.","Download PDF dabao — bina watermark, saaf multi-page PDF milegi. Rent receipt ki photo se A4 PDF ban jayegi."],"en":["Tap Camera scan or upload a document photo — corners are detected automatically.","If the page is crooked, tap Corners and drag the dots to straighten it.","Pick Magic colour or Clean B&W, adjust brightness.","Tap Download PDF for a clean multi-page PDF with no watermark. A rent receipt photo becomes an A4 PDF."]};
 Object.keys(PACK_EXAMPLES).forEach(function(id){EXAMPLES[id]=PACK_EXAMPLES[id]});
 var AI2_EXAMPLES={"ai-urdu": {"hi": ["Upar direction chuno — Urdu → English ya English → Urdu. Box me pehle se example hai, pehle usi par try karo.", "“Translate Karo” dabao. Pehli baar ~142 MB model download hoga (Wi-Fi best), phir cache se chalega.", "Translation neeche milega — Copy dabao. Naam/jagah kabhi galat ho sakte hain, simple sentence best hai.", "“میں کل دفتر جاؤں گا…” → “I'll go to office tomorrow and join in the meeting.”"], "en": ["Pick the direction on top — Urdu → English or English → Urdu. The box already has an example; try that first.", "Tap “Translate Karo”. First time a ~142 MB model downloads (Wi-Fi best), then it's cached.", "The translation appears below — tap Copy. Names/places can sometimes be wrong; simple sentences work best.", "“میں کل دفتر جاؤں گا…” → “I'll go to office tomorrow and join in the meeting.”"]}, "ai-arabic": {"hi": ["Upar direction chuno — Arabic → English ya English → Arabic. Box me pehle se example hai.", "“Translate Karo” dabao. Pehli baar ~116 MB model download hoga (Wi-Fi best), phir cache se chalega.", "Translation neeche milega — Copy dabao. UAE ke board/notice samajhne ke liye perfect hai.", "“اسمي أمير وأعيش في دبي…” → “My name is Amir and I live in Dubai…”"], "en": ["Pick the direction on top — Arabic → English or English → Arabic. The box already has an example.", "Tap “Translate Karo”. First time a ~116 MB model downloads (Wi-Fi best), then it's cached.", "The translation appears below — tap Copy. Perfect for understanding UAE boards and notices.", "“اسمي أمير وأعيش في دبي…” → “My name is Amir and I live in Dubai…”"]}, "ai-hindi-voice": {"hi": ["“Mic se Record Karo” dabao, permission do, aur Hindi me saaf, paas se bolo. Rokne ke liye wahi button phir dabao. Ya Hindi audio file chuno.", "“Text Banao” dabao. Pehli baar ~78 MB model download hoga (Wi-Fi best), phir cache se chalega.", "Likha hua text milega — Copy dabao. Text Devanagari ya Urdu script, dono me se kisi me bhi aa sakta hai.", "“आज मौसम बहुत अच्छा है” bolo → AI wahi line likh kar dega (script alag ho sakti hai)."], "en": ["Tap “Mic se Record Karo”, allow permission, and speak Hindi clearly and close. Tap again to stop. Or choose a Hindi audio file.", "Tap “Text Banao”. First time a ~78 MB model downloads (Wi-Fi best), then it's cached.", "You get the written text — tap Copy. It may appear in Devanagari or Urdu script.", "Say “आज मौसम बहुत अच्छा है” → AI writes that line back (script may differ)."]}, "ai-hindi-tts": {"hi": ["Box me Hindi Devanagari (देवनागरी) me likho — pehle se example hai, pehle usi par try karo. Roman Hinglish nahi chalegi.", "“Awaaz Banao” dabao. Pehli baar ~37 MB model download hoga, phir cache se chalega.", "Awaaz taiyaar hogi — Play dabao, ya WAV download karke reel/video me lagao.", "“नमस्ते दोस्तों…” likho → AI wahi line bol kar sunayega."], "en": ["Write Hindi in Devanagari (देवनागरी) in the box — there's an example already; try that first. Roman Hinglish won't work.", "Tap “Awaaz Banao”. First time a ~37 MB model downloads, then it's cached.", "The voice is ready — tap Play, or download the WAV for your reel/video.", "Write “नमस्ते दोस्तों…” → AI speaks that line aloud."]}, "ai-spam": {"hi": ["Jo SMS/WhatsApp message shak wala lage, use copy karke box me paste karo. Pehle example par try karo.", "“Check Karo” dabao. Model sirf ~5 MB hai, jaldi download ho jayega.", "AI batayega Spam/Fraud lagta hai ya Safe, % ke saath. Ye estimate hai, guarantee nahi — OTP/PIN kabhi mat batao.", "“Bank account band ho jayega, OTP batao” wala message → 🚨 Spam/Fraud zyada % ke saath."], "en": ["Copy the suspicious SMS/WhatsApp message and paste it in the box. Try the example first.", "Tap “Check Karo”. The model is only ~5 MB, so it downloads fast.", "AI says if it looks like Spam/Fraud or Safe, with %. It's an estimate, not a guarantee — never share OTP/PIN.", "A “bank account will be blocked, share OTP” message → 🚨 Spam/Fraud with a high %."]}, "ai-grammar": {"hi": ["Box me apna English sentence likho — pehle se ek galat example hai, pehle usi par try karo.", "“Grammar Theek Karo” dabao. Pehli baar ~94 MB model download hoga (Wi-Fi best), phir cache se chalega.", "Pehle/baad dono sentence dikhenge — theek wala Copy karo. Bhejne se pehle khud padh lena, AI 100% perfect nahi hai.", "“I has went to office yesterday…” → “I have gone to office and he doesn't know anything about it.”"], "en": ["Write your English sentence in the box — there's a wrong example already; try that first.", "Tap “Grammar Theek Karo”. First time a ~94 MB model downloads (Wi-Fi best), then it's cached.", "Before/after both show — copy the fixed one. Read it yourself before sending; AI is not 100% perfect.", "“I has went to office yesterday…” → “I have gone to office and he doesn't know anything about it.”"]}, "ai-faceblur": {"hi": ["Pehle Sample photo se try karo, ya apni group/selfie photo chuno.", "“Chehre Blur Karo” dabao. Pehli baar ~10 MB download hoga, phir cache se chalega.", "AI chehre gin kar sab blur kar dega — PNG download karke bina pehchan share karo.", "Sample photo (ladki + billi) → 1 chehra blur, billi saaf dikhegi."], "en": ["First try the Sample photo, or choose your own group/selfie photo.", "Tap “Chehre Blur Karo”. First time ~10 MB downloads, then it's cached.", "AI counts the faces and blurs them all — download the PNG and share without identities.", "Sample photo (woman + cat) → 1 face blurred, the cat stays clear."]}, "ai-bgblur": {"hi": ["Pehle Sample photo se try karo, ya apni selfie chuno. Slider se blur kitna ho, ye set karo.", "“Background Blur Karo” dabao. Pehli baar ~10 MB download hoga, phir cache se chalega.", "Portrait-mode jaisi photo milegi — slider badlo to turant naya blur, phir PNG download karo.", "Selfie dalo → tum saaf, peeche ki deewar/bheed blur."], "en": ["First try the Sample photo, or choose your selfie. Set how much blur with the slider.", "Tap “Background Blur Karo”. First time ~10 MB downloads, then it's cached.", "You get a portrait-mode photo — move the slider for instant new blur, then download the PNG.", "Add a selfie → you stay sharp, the wall/crowd behind blurs."]}, "ai-photosort": {"hi": ["Pehle Sample photo se try karo, ya apni photo chuno. Labels English me rakho — chaaho to badal sakte ho.", "“Photo Sort Karo” dabao. Pehli baar ~150 MB model download hoga (Wi-Fi best), phir cache se chalega.", "Har label ka % bar dikhega — sabse upar wala label photo se sabse zyada milta hai.", "Billi wali sample photo → “an animal” sabse upar aayega."], "en": ["First try the Sample photo, or choose your own. Keep labels in English — you can edit them.", "Tap “Photo Sort Karo”. First time a ~150 MB model downloads (Wi-Fi best), then it's cached.", "Every label gets a % bar — the top label matches the photo most.", "The cat sample photo → “an animal” comes out on top."]}, "ai-food": {"hi": ["Khane ki saaf photo chuno — plate upar se li hui photo best chalti hai.", "“Khana Pehchano” dabao. Pehli baar ~89 MB model download hoga (Wi-Fi best), phir cache se chalega.", "Dish ka naam aur top-5 guess % ke saath milenge. Desi khane me AI kabhi galti kar sakta hai.", "Pizza ki photo → “pizza” lagbhag 100% ke saath sabse upar."], "en": ["Choose a clear food photo — a top-down plate photo works best.", "Tap “Khana Pehchano”. First time an ~89 MB model downloads (Wi-Fi best), then it's cached.", "You get the dish name and top-5 guesses with %. AI can sometimes miss desi dishes.", "A pizza photo → “pizza” on top with almost 100%."]}, "ai-emotion": {"hi": ["Box me message likho — pehle se khushi wala example hai. English me likho to sabse sahi jawab milega.", "“Emotion Check Karo” dabao. Pehli baar ~82 MB model download hoga (Wi-Fi best), phir cache se chalega.", "Sabse badi feeling upar bade aksharo me, baaki feelings % bars me dikhengi.", "“I am so happy today, I got the job!” → 😊 Khushi (joy) sabse zyada %."], "en": ["Write a message in the box — there's a happy example already. English gives the best result.", "Tap “Emotion Check Karo”. First time an ~82 MB model downloads (Wi-Fi best), then it's cached.", "The strongest feeling shows big on top, the rest as % bars.", "“I am so happy today, I got the job!” → 😊 Joy with the highest %."]}, "ai-gesture": {"hi": ["“Camera Start Karo” dabao aur browser ko camera ki permission do. Video record/upload nahi hoti.", "Haath camera ke saamne lao — AI haath par points/lines banayega.", "Thumbs-up 👍, victory ✌️, open palm 🖐️, fist ✊ — ek-ek karke dikhao, naam screen par aayega. “Band Karo” se camera ruk jayega.", "👍 dikhao → “Thumbs-Up — bahut badhiya!” likha aayega."], "en": ["Tap “Camera Start Karo” and allow camera permission. Video is never recorded or uploaded.", "Bring your hand in front of the camera — AI draws points/lines on it.", "Show thumbs-up 👍, victory ✌️, open palm 🖐️, fist ✊ one by one; the name appears on screen. “Band Karo” stops the camera.", "Show 👍 → “Thumbs-Up — bahut badhiya!” appears."]}};
 Object.keys(AI2_EXAMPLES).forEach(function(id){EXAMPLES[id]=AI2_EXAMPLES[id]});
