@@ -9492,7 +9492,13 @@ var CamScanPure=(function(){
       out[p+3]=255}
     return {data:out,width:w,height:h};
   }
-  return {detectCorners:detectCorners,warp:warp,applyLook:applyLook,orderQuad:orderQuad};
+  /* map normalized video point to display px under object-fit:cover */
+  function coverMap(pt,videoW,videoH,boxW,boxH){
+    var scale=Math.max(boxW/videoW,boxH/videoH);
+    var dw=videoW*scale,dh=videoH*scale;
+    return {x:(boxW-dw)/2+pt.x*dw,y:(boxH-dh)/2+pt.y*dh};
+  }
+  return {detectCorners:detectCorners,warp:warp,applyLook:applyLook,orderQuad:orderQuad,coverMap:coverMap};
 })();
 /*CAMPURE-END*/
 if(typeof window!=="undefined")window.__camScan=CamScanPure;
@@ -9506,14 +9512,20 @@ BUILDERS.camscanner=function(body){
     +'<button class="btn secondary" id="csSample" style="flex:1">Try a sample</button></div>'
     +'<input type="file" id="csFile" accept="image/*" multiple class="sr-only" aria-label="Choose document photos">'
     +'<div id="csDrop" style="border:2px dashed var(--soft-line);border-radius:16px;padding:14px;text-align:center;margin-top:12px" class="hint">Drag &amp; drop document photos here, or paste (Ctrl+V). Up to 30 pages. Everything stays on your device — no upload, no watermark.</div>'
-    +'<div id="csCamBox" style="display:none;margin-top:14px;position:relative">'
-    +'<video id="csVideo" autoplay playsinline muted style="width:100%;border-radius:16px;background:#000;display:block"></video>'
+    +'<div id="csCamBox" role="dialog" aria-label="Camera scanner" style="display:none;position:fixed;inset:0;width:100vw;height:100dvh;background:#000;z-index:9999;overflow:hidden;touch-action:none">'
+    +'<video id="csVideo" autoplay playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block"></video>'
     +'<canvas id="csOverlay" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>'
-    +'<div class="btnrow"><button class="btn accent" id="csCapture" style="flex:1">Capture page</button>'
-    +'<button class="btn secondary" id="csTorch" style="display:none">Torch</button>'
-    +'<button class="btn secondary" id="csFlip">Flip</button>'
-    +'<button class="btn secondary" id="csCamStop">Stop</button></div>'
-    +'<p class="hint" id="csCamHint">Green outline = document detected. Keep capturing pages in a row, then stop.</p></div>'
+    +'<div id="csFlash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s"></div>'
+    +'<div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(rgba(0,0,0,.55),transparent)">'
+    +'<button id="csCamStop" aria-label="Close camera" style="width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer">✕</button>'
+    +'<p id="csCamHint" style="color:#fff;margin:10px 8px 0;text-align:center;font-size:14px;text-shadow:0 1px 4px #000;flex:1">Point at a document</p>'
+    +'<div style="display:flex;gap:10px"><button id="csTorch" aria-label="Torch" style="display:none;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:21px;cursor:pointer">🔦</button>'
+    +'<button id="csFlip" aria-label="Flip camera" style="width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:21px;cursor:pointer">🔄</button></div></div>'
+    +'<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:14px 18px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.6))">'
+    +'<div style="width:76px;text-align:center"><img id="csThumb" alt="Last scanned page" style="display:none;width:46px;height:60px;object-fit:cover;border:2px solid #fff;border-radius:8px;margin:0 auto">'
+    +'<div id="csCount" style="color:#fff;font-size:13px;margin-top:4px;text-shadow:0 1px 4px #000">0 pages</div></div>'
+    +'<button id="csCapture" aria-label="Capture page" style="width:78px;height:78px;border-radius:50%;border:5px solid #fff;background:#22c55e;box-shadow:0 2px 14px rgba(0,0,0,.6);cursor:pointer;flex:none"></button>'
+    +'<div style="width:76px;text-align:center"><button id="csDone" style="min-width:70px;height:48px;border-radius:24px;border:0;background:#fff;color:#111;font-weight:700;font-size:16px;cursor:pointer">Done</button></div></div></div>'
     +msgHTML("csMsg")
     +'<div id="csPages" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px"></div>'
     +'<div id="csEditor" style="display:none;margin-top:16px">'
@@ -9676,26 +9688,54 @@ BUILDERS.camscanner=function(body){
     x.restore();addCanvas(c);
   });
   /* camera */
+  var camOpen=false,prevBodyOverflow="";
+  function updateCamCount(){
+    $("#csCount").textContent=pages.length+(pages.length===1?" page":" pages");
+    var th=$("#csThumb");
+    if(pages.length){try{th.src=processedCanvas(pages[pages.length-1],220).toDataURL("image/jpeg",0.75);
+      th.style.display="block"}catch(e){th.style.display="none"}}
+    else th.style.display="none";
+  }
   function stopCamera(){
     if(detectTimer){clearInterval(detectTimer);detectTimer=null}
     if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+    var v=$("#csVideo");if(v)v.srcObject=null;
     $("#csCamBox").style.display="none";
+    if(camOpen){camOpen=false;document.body.style.overflow=prevBodyOverflow}
+    if(document.fullscreenElement&&document.exitFullscreen){
+      try{var pr=document.exitFullscreen();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
   }
   async function startCamera(){
-    hideMsg("csMsg");stopCamera();
+    hideMsg("csMsg");
+    var wasOpen=camOpen;
+    if(detectTimer){clearInterval(detectTimer);detectTimer=null}
+    if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+      stopCamera();
       showMsg("csMsg","Camera is not available in this browser. Upload photos instead.");return}
+    /* fullscreen must be requested inside the tap gesture, before any await */
+    var box=$("#csCamBox");
+    box.style.display="block"; /* must be visible for requestFullscreen */
+    $("#csCamHint").textContent="Starting camera…";
+    if(!wasOpen&&box.requestFullscreen){
+      try{var fp=box.requestFullscreen();if(fp&&fp.catch)fp.catch(function(){})}catch(e){}}
     try{
       stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{
         facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:2560}}});
-    }catch(e){showMsg("csMsg","Camera permission was denied or no camera was found. Allow camera access, or upload photos instead.");return}
-    var video=$("#csVideo");video.srcObject=stream;$("#csCamBox").style.display="block";
+    }catch(e){stopCamera();
+      showMsg("csMsg","Camera permission was denied or no camera was found. Allow camera access, or upload photos instead.");return}
+    var video=$("#csVideo");video.srcObject=stream;
+    box.style.display="block";
+    if(!camOpen){camOpen=true;prevBodyOverflow=document.body.style.overflow;
+      document.body.style.overflow="hidden"}
+    updateCamCount();
     var track=stream.getVideoTracks()[0],caps=track.getCapabilities?track.getCapabilities():{};
     $("#csTorch").style.display=caps&&caps.torch?"":"none";
     var ov=$("#csOverlay");
     detectTimer=setInterval(function(){
       if(!video.videoWidth)return;
       ov.width=video.clientWidth;ov.height=video.clientHeight;
+      var vw=video.videoWidth,vh=video.videoHeight;
       var c=document.createElement("canvas");c.width=320;
       c.height=Math.round(320*video.videoHeight/video.videoWidth);
       c.getContext("2d").drawImage(video,0,0,c.width,c.height);
@@ -9703,15 +9743,20 @@ BUILDERS.camscanner=function(body){
       try{corners=CamScanPure.detectCorners(c.getContext("2d").getImageData(0,0,c.width,c.height))}catch(e){}
       var ctx=ov.getContext("2d");ctx.clearRect(0,0,ov.width,ov.height);
       if(corners){ctx.strokeStyle="#22c55e";ctx.lineWidth=4;ctx.beginPath();
-        corners.forEach(function(p,i){var px=p.x*ov.width,py=p.y*ov.height;
-          if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});
+        corners.forEach(function(p,i){var m=CamScanPure.coverMap(p,vw,vh,ov.width,ov.height);
+          if(i===0)ctx.moveTo(m.x,m.y);else ctx.lineTo(m.x,m.y)});
         ctx.closePath();ctx.stroke();
-        $("#csCamHint").textContent="Document detected — tap Capture page.";
-      }else{$("#csCamHint").textContent="Point at a document on a darker table for the green outline."}
+        $("#csCamHint").textContent="Document detected — tap the green button.";
+      }else{$("#csCamHint").textContent="Point at a document on a darker table"}
     },350);
   }
   $("#csCamera").addEventListener("click",startCamera);
   $("#csCamStop").addEventListener("click",stopCamera);
+  $("#csDone").addEventListener("click",function(){stopCamera();
+    if(pages.length)toast(pages.length+(pages.length===1?" page":" pages")+" scanned — check below")});
+  document.addEventListener("fullscreenchange",function(){
+    /* user swiped/pressed back out of fullscreen: keep fixed full-viewport camera */
+    if(camOpen)$("#csCamBox").style.display="block"});
   $("#csFlip").addEventListener("click",function(){
     facing=facing==="environment"?"user":"environment";startCamera()});
   var torchOn=false;
@@ -9720,8 +9765,12 @@ BUILDERS.camscanner=function(body){
     try{await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:torchOn}]})}catch(e){}});
   $("#csCapture").addEventListener("click",function(){
     var video=$("#csVideo");if(!video.videoWidth){toast("Camera is still starting…");return}
+    var fl=$("#csFlash");fl.style.transition="none";fl.style.opacity="0.85";
+    requestAnimationFrame(function(){fl.style.transition="opacity .35s";fl.style.opacity="0"});
+    if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
     var c=document.createElement("canvas");c.width=video.videoWidth;c.height=video.videoHeight;
-    c.getContext("2d").drawImage(video,0,0);addCanvas(c);
+    c.getContext("2d").drawImage(video,0,0); /* full frame, not cover-cropped view */
+    addCanvas(c);updateCamCount();
   });
   /* corner editor */
   function drawEditor(){
