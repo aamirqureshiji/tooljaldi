@@ -1,4 +1,4 @@
-# ToolJaldi — 176 Free Online Tools, Done Fast ⚡
+# ToolJaldi — 195 Free Online Tools, Done Fast ⚡
 
 **Free tools, done jaldi.**
 
@@ -6,10 +6,13 @@ ToolJaldi is a free, in-browser tools website by [Amir Qureshi](https://github.c
 
 ## Try it live
 
-- 🌐 Live site: https://aamirqureshiji.github.io/tooljaldi/
+- 🌐 Live site: [ToolJaldi — 195 Free Online Tools](https://aamirqureshiji.github.io/tooljaldi/)
+- 🪪 Popular: [Aadhaar PVC Card Maker](https://aamirqureshiji.github.io/tooljaldi/tools/aadhaar-pvc-card-maker/) · [Compress PDF Online](https://aamirqureshiji.github.io/tooljaldi/tools/compress-pdf/) · [UAE Gratuity Calculator](https://aamirqureshiji.github.io/tooljaldi/tools/uae-gratuity-calculator/)
+- ✍️ Blog: [ToolJaldi Blog — guides in simple words](https://aamirqureshiji.github.io/tooljaldi/blog/)
+- 👤 About the maker: [Mohammad Amir Quereshi — Portfolio](https://aamirqureshiji.github.io/tooljaldi/portfolio/)
 - 📸 Instagram: [@dubai_best_content](https://www.instagram.com/dubai_best_content/)
 
-## What's inside (190 tools)
+## What's inside (195 tools)
 
 - **New packs** — FormPhoto India (exam photo/signature/thumb resizer), Gulf Job CV builder, UAE Expat Money calculators, ShopWala (udhaar khata, GST bill), Shaadi posters and ledger, Cricket Fan tools
 
