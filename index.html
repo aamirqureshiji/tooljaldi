@@ -127,6 +127,11 @@
   .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:3px 3px 0 color-mix(in srgb,var(--ink) 35%,transparent)}
   @media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{background:var(--lime);color:#16210a}}
   .count-note{margin-left:auto;color:var(--muted);font-weight:700;font-size:14px}
+  @media(max-width:700px){.searchbar{position:sticky;top:8px;z-index:60}}
+  .group-head{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;letter-spacing:-.02em;margin:34px 0 0}
+  .group-head .gcount{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--muted);border:1.5px solid var(--soft-line);border-radius:999px;padding:2px 10px}
+  .show-all-btn{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 22px;font-weight:800;font-size:14.5px;min-height:44px;cursor:pointer;margin:2px 0 6px}
+  .show-all-btn:hover{transform:translateY(-1px)}
 
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 0 10px}
   @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -850,28 +855,21 @@
     <section id="installPanel" class="install-panel" aria-label="Install ToolJaldi"><h3>📲 Add ToolJaldi to your home screen</h3><p>ToolJaldi opens like an app from your home screen — full screen, one tap away. (This single-file site cannot ship a true installable PWA package, so use your browser's Add to Home Screen — it works the same for daily use.)</p><p><strong>Android (Chrome):</strong></p><ol><li>Tap the ⋮ menu (top right)</li><li>Tap “Add to Home screen” / “Install app”</li><li>Tap “Add” — ToolJaldi icon appears on your home screen</li></ol><p><strong>iPhone (Safari):</strong></p><ol><li>Tap the Share button (square with arrow)</li><li>Scroll and tap “Add to Home Screen”</li><li>Tap “Add” — done</li></ol></section>
     <section id="favSection" style="display:none"><h2 class="section-head" id="favHead">⭐ Your favourites</h2><div class="fav-grid" id="favGrid"></div></section>
     <section id="recentSection" style="display:none"><h2 class="section-head" id="recentHead">🕘 Recently used</h2><div class="fav-grid" id="recentGrid"></div></section>
+    <section id="topSection"><h2 class="section-head" id="topHead">⭐ Most used tools</h2><div class="grid" id="topGrid"></div></section>
     <div class="filters" id="filters" role="group" aria-label="Filter tools by category">
       <button class="chip" data-cat="all" aria-pressed="true">All tools</button>
+      <button class="chip" data-cat="gulf" aria-pressed="false">🇦🇪 UAE &amp; Gulf</button>
+      <button class="chip" data-cat="formphoto" aria-pressed="false">📝 Form Photo &amp; Documents</button>
+      <button class="chip" data-cat="pdf" aria-pressed="false">📄 PDF Tools</button>
+      <button class="chip" data-cat="dukaan" aria-pressed="false">🏪 Dukaan &amp; Business</button>
+      <button class="chip" data-cat="calc" aria-pressed="false">💰 Paise Calculator</button>
       <button class="chip" data-cat="ai" aria-pressed="false">🤖 AI Tools</button>
-      <button class="chip" data-cat="image" aria-pressed="false">Image &amp; QR</button>
-      <button class="chip" data-cat="pdf" aria-pressed="false">PDF</button>
-      <button class="chip" data-cat="text" aria-pressed="false">Text</button>
-      <button class="chip" data-cat="dev" aria-pressed="false">Developer</button>
-      <button class="chip" data-cat="calc" aria-pressed="false">Calculate</button>
-      <button class="chip" data-cat="business" aria-pressed="false">Business &amp; Career</button>
-      <button class="chip" data-cat="security" aria-pressed="false">Security</button>
-      <button class="chip" data-cat="excel" aria-pressed="false">📊 Excel Templates</button>
-      <button class="chip" data-cat="fun" aria-pressed="false">🔥 Fun &amp; Viral</button>
-      <button class="chip" data-cat="media" aria-pressed="false">🎵 Audio &amp; Video</button>
-      <button class="chip" data-cat="formphoto" aria-pressed="false">📝 FormPhoto India</button>
-      <button class="chip" data-cat="gulfcv" aria-pressed="false">🧳 Gulf Job CV</button>
-      <button class="chip" data-cat="expat" aria-pressed="false">🇦🇪 UAE Expat Money</button>
-      <button class="chip" data-cat="shopwala" aria-pressed="false">🏪 ShopWala</button>
-      <button class="chip" data-cat="shaadi" aria-pressed="false">💍 Shaadi</button>
-      <button class="chip" data-cat="cricket" aria-pressed="false">🏏 Cricket Fan</button>
+      <button class="chip" data-cat="photo" aria-pressed="false">🖼️ Photo, Text &amp; Media</button>
+      <button class="chip" data-cat="fun" aria-pressed="false">🔥 Fun &amp; Stories</button>
       <span class="count-note" id="countNote"></span>
     </div>
 
+    <div id="groupSections"></div>
     <div class="grid" id="toolGrid"></div>
     <div class="empty" id="emptyState">No tool matches that search yet.<br>Try “excel”, “budget”, “vat tracker”, “meme”, “gratuity” or “invoice”.</div>
 
@@ -1325,6 +1323,24 @@ function cardHTML(t){
     +'<button class="fav-star" data-fav="'+t.id+'" aria-pressed="false" aria-label="Favourite '+esc(t.name)+'"></button></div>';
 }
 var activeCat="all";
+/* Homepage simplify (2026-12-24): 18 categories merged into 8 audience groups.
+   Tool ids/URLs unchanged; grouping is display-only. */
+var TJ_GROUPS=[
+ {key:"gulf",cats:["expat","gulfcv"],en:"🇦🇪 UAE & Gulf",hi:"🇦🇪 UAE & Gulf walo ke liye"},
+ {key:"formphoto",cats:["formphoto"],en:"📝 Form Photo & Documents",hi:"📝 Form Photo & Documents"},
+ {key:"pdf",cats:["pdf"],en:"📄 PDF Tools",hi:"📄 PDF Tools"},
+ {key:"dukaan",cats:["shopwala","business","excel"],en:"🏪 Dukaan & Business",hi:"🏪 Dukaan & Business"},
+ {key:"calc",cats:["calc"],en:"💰 Paise Calculator",hi:"💰 Paise Calculator"},
+ {key:"ai",cats:["ai"],en:"🤖 AI Tools",hi:"🤖 AI Tools"},
+ {key:"photo",cats:["image","text","media","dev","security"],en:"🖼️ Photo, Text & Media",hi:"🖼️ Photo, Text & Media"},
+ {key:"fun",cats:["fun","cricket","shaadi","stories","🐱"],en:"🔥 Fun & Stories",hi:"🔥 Fun & Stories"}
+];
+var TJ_CAT2GROUP={};
+TJ_GROUPS.forEach(function(g){g.cats.forEach(function(c){TJ_CAT2GROUP[c]=g.key})});
+function tjGroupOf(t){return TJ_CAT2GROUP[t.cat]||"photo"}
+var TJ_TOP12=["gratuity","examphoto","photokb","pdfeditor","udhaar","gulfcv","aadhaarpvc","examsign","overtime","walink","qr","ai-bg"];
+var tjExpanded={};
+function tjIsHi(){return typeof tjLang!=="undefined"&&tjLang==="hi"}
 var SEARCH_SYN={photo:"image picture tasveer",tasveer:"photo image",chhota:"compress resize kb size",size:"resize compress kb",naukri:"job cv career naukari",job:"cv career naukri",tankhwah:"salary pay wage",salary:"pay tankhwah paisa",paisa:"money salary budget paisa",hisaab:"khata udhaar budget calculator hisab",hisab:"khata udhaar budget calculator hisaab",khata:"udhaar hisaab shop",dukaan:"shop shopwala khata",shop:"shopwala dukaan khata",bhasha:"translator translate language",bolna:"voice speech text",awaaz:"voice audio sound",awaz:"voice audio sound",gaana:"music audio song",video:"media mp4",shaadi:"wedding shadi invitation",shadi:"shaadi wedding invitation",khel:"cricket game fun",form:"exam photo signature sarkari",sarkari:"exam form govt ssc",sign:"signature sign",dastakhat:"signature sign",qr:"code whatsapp menu",bill:"invoice gst receipt",tax:"gst vat",chutti:"leave salary holiday",overtime:"salary hours pay",rent:"kiraya house room",kiraya:"rent house",umr:"age umar",umar:"age umr",janam:"age birthday date",password:"security strong pass",suraksha:"security password privacy",spam:"fraud scam sms",dhokha:"fraud spam scam",chehra:"face photo blur",khana:"food photo",meme:"fun viral sticker",poster:"design invitation banner",likhna:"text write essay",padhna:"ocr text read",scan:"ocr pdf image text"};
 function tjNorm(x){return (x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]+/g," ")}
 function tjFuzzy(word,hay){
@@ -1342,11 +1358,54 @@ function tjFuzzy(word,hay){
 function renderGrid(){
   var raw=($("#searchInput").value||"").trim();
   var tokens=tjNorm(raw).split(/\s+/).filter(Boolean);
+  var clr=$("#searchClear"); if(clr)clr.style.display=raw?"block":"none";
+  var topSec=$("#topSection"),grpSec=$("#groupSections"),grid=$("#toolGrid");
+  if(!tokens.length&&activeCat==="all"){
+    /* Default homepage: top 12 + 8 collapsed audience groups (first 6 each) */
+    var hi=tjIsHi();
+    if(topSec){
+      topSec.style.display="block";
+      var th=$("#topHead"); if(th)th.textContent=hi?"⭐ Sabse zyada use hone wale tools":"⭐ Most used tools";
+      $("#topGrid").innerHTML=TJ_TOP12.map(toolById).filter(Boolean).map(cardHTML).join("");
+      bindCards($("#topGrid"));
+    }
+    if(grpSec){
+      grpSec.style.display="block";
+      grpSec.innerHTML=TJ_GROUPS.map(function(g){
+        var tools=TOOLS.filter(function(t){return tjGroupOf(t)===g.key});
+        if(!tools.length)return "";
+        var open=!!tjExpanded[g.key];
+        var shown=open?tools:tools.slice(0,6);
+        var btn=tools.length>6?'<button class="show-all-btn" data-expand="'+g.key+'" aria-expanded="'+(open?"true":"false")+'">'
+          +(open?(hi?"Kam dikhao ▲":"Show less ▲"):(hi?"Saare dekho ("+tools.length+") ▼":"Show all ("+tools.length+") ▼"))+"</button>":"";
+        return '<section><h2 class="group-head">'+esc(hi?g.hi:g.en)
+          +' <span class="gcount">'+tools.length+'</span></h2>'
+          +'<div class="grid">'+shown.map(cardHTML).join("")+"</div>"+btn+"</section>";
+      }).join("");
+      bindCards(grpSec);
+      $$("[data-expand]",grpSec).forEach(function(b){
+        b.addEventListener("click",function(){
+          var k=b.getAttribute("data-expand");
+          tjExpanded[k]=!tjExpanded[k];
+          renderGrid();
+        });
+      });
+    }
+    grid.innerHTML="";grid.style.display="none";
+    $("#emptyState").classList.remove("show");
+    $("#countNote").textContent=TOOLS.length+" tools";
+    if(typeof renderFavRecent==="function")renderFavRecent();
+    return;
+  }
+  /* Search or category chip: full filtered grid (search covers ALL tools) */
+  if(topSec)topSec.style.display="none";
+  if(grpSec){grpSec.style.display="none";grpSec.innerHTML=""}
+  grid.style.display="";
   var expanded=tokens.slice();
   tokens.forEach(function(t){if(SEARCH_SYN[t])expanded=expanded.concat(SEARCH_SYN[t].split(" "))});
   var scored=[];
   TOOLS.forEach(function(t){
-    if(!(activeCat==="all"||t.cat===activeCat))return;
+    if(!(activeCat==="all"||tjGroupOf(t)===activeCat))return;
     if(!tokens.length){scored.push({t:t,score:0});return}
     var name=tjNorm(t.name+" "+(t.hi||""));
     var hay=tjNorm(t.name+" "+(t.hi||"")+" "+t.desc+" "+t.keys+" "+t.catLabel);
@@ -1362,11 +1421,10 @@ function renderGrid(){
   });
   scored.sort(function(a,b){return b.score-a.score});
   var list=scored.map(function(x){return x.t});
-  $("#toolGrid").innerHTML=list.map(cardHTML).join("");
+  grid.innerHTML=list.map(cardHTML).join("");
   $("#emptyState").classList.toggle("show",list.length===0);
   $("#countNote").textContent=tokens.length?(list.length+" result"+(list.length===1?"":"s")+" for \u201c"+raw+"\u201d"):(list.length+" of "+TOOLS.length+" tools");
-  var clr=$("#searchClear"); if(clr)clr.style.display=raw?"block":"none";
-  bindCards($("#toolGrid"));
+  bindCards(grid);
   if(typeof renderFavRecent==="function")renderFavRecent();
 }
 function bindCards(root){
@@ -16731,8 +16789,7 @@ var HI_NAMES={
  rentplanner:"Rent Cheque Planner (Excel)",emischedule:"Loan EMI Schedule (Excel)",
  cashbook:"Cash Book (Excel)",salaryplanner:"Salary & Savings Planner (Excel)"
 };
-var HI_CATS={all:"Saare Tools",image:"Photo & QR",pdf:"PDF",text:"Text",dev:"Developer",calc:"Calculator",
- business:"Business & Naukri",security:"Security",excel:"📊 Excel Templates",fun:"🔥 Fun & Viral",media:"🎵 Audio & Video",ai:"🤖 AI Tools",formphoto:"📝 FormPhoto India",gulfcv:"🧳 Gulf Job CV",expat:"🇦🇪 UAE Expat Money",shopwala:"🏪 ShopWala",shaadi:"💍 Shaadi",cricket:"🏏 Cricket Fan"};
+var HI_CATS={all:"Saare Tools",gulf:"🇦🇪 UAE & Gulf walo ke liye",formphoto:"📝 Form Photo & Documents",pdf:"📄 PDF Tools",dukaan:"🏪 Dukaan & Business",calc:"💰 Paise Calculator",ai:"🤖 AI Tools",photo:"🖼️ Photo, Text & Media",fun:"🔥 Fun & Stories"};
 var HI_CATLABEL={"Image & QR":"Photo & QR","PDF":"PDF","Text":"Text","Developer":"Developer","Calculate":"Calculator",
  "Business & Career":"Business & Naukri","Security":"Security","Excel Templates":"Excel Templates","Fun & Viral":"Fun & Viral","Audio & Video":"Audio & Video","AI Tools":"AI Tools","📝 FormPhoto India":"📝 FormPhoto India","🧳 Gulf Job CV":"🧳 Gulf Job CV","🇦🇪 UAE Expat Money":"🇦🇪 UAE Expat Money","🏪 ShopWala":"🏪 ShopWala","💍 Shaadi":"💍 Shaadi","🏏 Cricket Fan":"🏏 Cricket Fan"};
 var tjLang=tjStore("tj_lang")==="hi"?"hi":"en";
@@ -16766,7 +16823,7 @@ function applyLang(){
   $$("#filters .chip").forEach(function(chip){
     var cat=chip.getAttribute("data-cat");
     chip.textContent=tjLang==="hi"?(HI_CATS[cat]||chip.textContent)
-      :({all:"All tools",image:"Image & QR",pdf:"PDF",text:"Text",dev:"Developer",calc:"Calculate",business:"Business & Career",security:"Security",excel:"📊 Excel Templates",fun:"🔥 Fun & Viral",media:"🎵 Audio & Video",ai:"🤖 AI Tools",formphoto:"📝 FormPhoto India",gulfcv:"🧳 Gulf Job CV",expat:"🇦🇪 UAE Expat Money",shopwala:"🏪 ShopWala",shaadi:"💍 Shaadi",cricket:"🏏 Cricket Fan"}[cat]||chip.textContent);
+      :({all:"All tools",gulf:"🇦🇪 UAE & Gulf",formphoto:"📝 Form Photo & Documents",pdf:"📄 PDF Tools",dukaan:"🏪 Dukaan & Business",calc:"💰 Paise Calculator",ai:"🤖 AI Tools",photo:"🖼️ Photo, Text & Media",fun:"🔥 Fun & Stories"}[cat]||chip.textContent);
   });
   $$(".why-item").forEach(function(item,i){
     if(!u.why[i])return;
