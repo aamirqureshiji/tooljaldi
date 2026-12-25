@@ -5,6 +5,7 @@
 <meta name="description" content="Make a free Republic Day greeting card with your name, tricolour DP maker for WhatsApp, and 26 January wishes in English and Hindi. No sign-up, photo never leaves your device.">
 <link rel="canonical" href="https://aamirqureshiji.github.io/tooljaldi/events/republic-day/">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1e3a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Republic Day Greeting Card Maker Free — 26 January Wishes & Tricolour DP Maker | ToolJaldi">
 <meta property="og:description" content="Apne naam ke saath Republic Day greeting card banao, WhatsApp ke liye tricolour DP lagao, aur 26 January wishes bhejo — bilkul free, bina sign-up.">
@@ -15,282 +16,420 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Republic Day Greeting Card Maker — 26 January Wishes & Tricolour DP Maker","url":"https://aamirqureshiji.github.io/tooljaldi/events/republic-day/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Republic Day greeting card maker with your name, tricolour WhatsApp DP maker and 26 January wishes in English and Hindi. No sign-up, everything runs on your device."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Republic Day 2027 me kab hai?","acceptedAnswer":{"@type":"Answer","text":"Republic Day har saal 26 January ko hota hai. 2027 me 26 January Tuesday ko padegi."}},{"@type":"Question","name":"Kya greeting card par mera naam aayega?","acceptedAnswer":{"@type":"Answer","text":"Haan. Naam likho, design chuno, card turant ban jayega. Download karke WhatsApp par bhej sakte ho."}},{"@type":"Question","name":"Meri photo upload hoti hai kya?","acceptedAnswer":{"@type":"Answer","text":"Nahi. DP maker photo ko sirf tumhare phone/browser me use karta hai, kisi server par nahi bhejta."}},{"@type":"Question","name":"Republic Day kyun manaya jata hai?","acceptedAnswer":{"@type":"Answer","text":"26 January 1950 ko Bharat ka Samvidhan (Constitution) lagu hua tha. Isi din ki yaad me har saal Republic Day manaya jata hai."}}]}</script>
 <style>
-body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;background:#edf1f4;color:#101820;line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
-a{color:#0e7c66;font-weight:700}
-.brand{font-size:26px;font-weight:900;text-decoration:none;color:#101820}.brand span{color:#0e7c66}
-h1{font-size:32px;line-height:1.2;margin:26px 0 12px}
-h2{margin-top:38px;font-size:24px}
-.card{background:#fff;border:2px solid #101820;border-radius:16px;padding:18px 22px;margin:20px 0}
-label{display:block;font-weight:800;margin:14px 0 6px}
-input[type=text],select{width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:2px solid #101820;border-radius:12px;background:#fff}
-input[type=file]{width:100%;padding:12px 0;font-size:16px}
-canvas{width:100%;max-width:480px;height:auto;display:block;margin:16px auto;border:2px solid #101820;border-radius:16px;background:#fff}
-.btn{display:inline-block;background:#c8f169;color:#101820;border:2px solid #101820;border-radius:14px;padding:14px 22px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:4px 4px 0 #101820;margin:10px 8px 4px 0;min-height:48px}
-.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #101820}
-.designs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
-.designs button{flex:1 1 70px;min-height:52px;border:2px solid #101820;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px;background:#fff}
-.designs button[aria-pressed=true]{outline:3px solid #0e7c66}
-.d1{background:linear-gradient(180deg,#ff9933 33%,#fff 33% 66%,#138808 66%)!important}
-.d2{background:linear-gradient(135deg,#ff9933,#fff 55%,#138808)!important}
-.d3{background:#101820!important;color:#fff}
-.d4{background:#fff7e8!important}
-.wish{background:#fff;border:2px solid #101820;border-radius:14px;padding:14px 18px;margin:12px 0}
-.wish p{margin:0 0 10px}
-.wish button,.wish a.wa{display:inline-block;border:2px solid #101820;border-radius:10px;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer;background:#c8f169;color:#101820;text-decoration:none;margin-right:8px;min-height:44px}
-.wish a.wa{background:#25d366;color:#101820}
-.check{display:flex;align-items:center;gap:10px;font-weight:700;margin:12px 0}
-.check input{width:24px;height:24px}
-footer{margin-top:44px;color:#5b6a75;font-size:14px}
-.hint{color:#5b6a75;font-size:14px}
+:root{--bg:#eef2f7;--ink:#101820;--mut:#5b6a75;--card:rgba(255,255,255,.82);--line:rgba(16,24,32,.14);--acc:#0e7c66;--saf:#ff9933;--grn:#138808;--navy:#0b1e3a;--shadow:0 18px 44px rgba(11,30,58,.16)}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1220;--ink:#eef3f8;--mut:#9fb0bf;--card:rgba(20,32,50,.82);--line:rgba(255,255,255,.16);--shadow:0 18px 44px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 64px}
+a{color:var(--acc);font-weight:700}
+.hero{position:relative;overflow:hidden;border-radius:0 0 34px 34px;padding:34px 22px 40px;color:#fff;background:linear-gradient(160deg,#0b1e3a 0%,#123a6d 55%,#0e5c46 130%)}
+.aurora{position:absolute;inset:-40%;pointer-events:none;opacity:.55;background:radial-gradient(38% 30% at 22% 30%,rgba(255,153,51,.75),transparent 70%),radial-gradient(36% 30% at 80% 22%,rgba(255,255,255,.5),transparent 70%),radial-gradient(42% 34% at 62% 82%,rgba(19,136,8,.7),transparent 70%);animation:drift 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
+.hero-in{position:relative;max-width:820px;margin:0 auto}
+.brand{font-size:26px;font-weight:900;text-decoration:none;color:#fff;letter-spacing:-.02em}.brand span{color:#c8f169}
+.hero h1{font-size:clamp(30px,6.4vw,46px);line-height:1.12;margin:22px 0 10px;letter-spacing:-.02em}
+.hero p{max-width:620px;color:rgba(255,255,255,.88);margin:0 0 8px}
+.tribar{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--saf) 0 33%,#fff 33% 66%,var(--grn) 66%);margin:20px 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.glass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px;padding:18px;margin-top:22px}
+.glass h2{margin:0 0 12px;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+.cd{display:flex;gap:10px}
+.cd div{flex:1;text-align:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:12px 4px}
+.cd b{display:block;font-size:clamp(26px,6vw,38px);line-height:1;font-variant-numeric:tabular-nums}
+.cd b.tick{animation:tick .45s ease}@keyframes tick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.cd span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+nav.mini{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;padding:12px 10px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.mini a{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:10px 18px;border-radius:99px;font-weight:800;box-shadow:0 6px 18px rgba(11,30,58,.10)}
+section{scroll-margin-top:76px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin:22px 0;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+h2.sec{font-size:clamp(23px,4.6vw,30px);letter-spacing:-.01em;margin:34px 0 4px}
+.sub{color:var(--mut);margin:0 0 6px}
+label{display:block;font-weight:800;margin:16px 0 6px}
+input[type=text],textarea,select{width:100%;padding:14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit}
+input[type=file]{width:100%;padding:10px 0;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--acc);height:36px}
+canvas.prev{width:100%;max-width:460px;height:auto;display:block;margin:18px auto;border-radius:20px;box-shadow:0 22px 50px rgba(11,30,58,.28);background:#fff;touch-action:none}
+.btn{display:inline-block;background:linear-gradient(135deg,#c8f169,#8fe388);color:#101820;border:0;border-radius:16px;padding:15px 22px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 12px 26px rgba(14,124,102,.35);margin:10px 8px 4px 0;min-height:52px;font-family:inherit;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 8px 20px rgba(11,30,58,.12)}
+.btn.wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0}
+.chips button{flex:1 1 86px;min-height:54px;border:1.5px solid var(--line);border-radius:14px;font-weight:800;cursor:pointer;font-size:13.5px;background:var(--card);color:var(--ink);font-family:inherit;padding:6px 4px;transition:transform .15s ease,outline-color .15s}
+.chips button:hover{transform:translateY(-2px)}
+.chips button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:1px}
+.t0{background:linear-gradient(180deg,#ff9933 33%,#fff 33% 66%,#138808 66%)!important;color:#101820}
+.t1{background:linear-gradient(135deg,#ff9933,#fff 55%,#138808)!important;color:#101820}
+.t2{background:linear-gradient(160deg,#0b1e3a,#123a6d)!important;color:#fff}
+.t3{background:#fff7e8!important;color:#101820}
+.t4{background:linear-gradient(180deg,#ffd9a8,#ff9933 70%,#7a3c10)!important;color:#101820}
+.t5{background:linear-gradient(150deg,#0e5c46,#138808 60%,#ffd23f)!important;color:#fff}
+.t6{background:#fff!important;color:#101820}
+.t7{background:linear-gradient(180deg,#fff 62%,#ff9933 62% 81%,#138808 81%)!important;color:#101820}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.swatches button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.swatches button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row>div{flex:1 1 200px}
+.check{display:flex;align-items:center;gap:10px;font-weight:700;margin:14px 0}
+.check input{width:24px;height:24px;accent-color:var(--acc)}
+.wish{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:0 10px 26px rgba(11,30,58,.08)}
+.wish p{margin:0 0 10px;font-size:16.5px}
+.wish.hl{outline:3px solid var(--saf)}
+.wish button,.wish a.wa{display:inline-block;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-size:14px;cursor:pointer;background:#c8f169;color:#101820;text-decoration:none;margin-right:8px;min-height:44px;font-family:inherit}
+.wish a.wa{background:#25d366}
+.fchips button{flex:0 1 auto;padding:10px 18px;min-height:46px;border-radius:99px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.hint{color:var(--mut);font-size:14px}
+footer{margin-top:44px;color:var(--mut);font-size:14px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aurora,.cd b.tick{animation:none}.rv{opacity:1;transform:none;transition:none}.btn,.chips button{transition:none}}
 </style>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zwdkiaq3jn");</script>
-</head><body><div class="wrap">
+</head><body>
+<header class="hero"><div class="aurora" aria-hidden="true"></div><div class="hero-in">
 <a class="brand" href="../../">Tool<span>Jaldi</span></a>
-<h1>🇮🇳 Republic Day Greeting Card Maker — 26 January Wishes &amp; Tricolour DP</h1>
-<p><strong>Republic Day 2027 me Tuesday, 26 January ko hai.</strong> Apne naam ke saath greeting card banao, WhatsApp par tricolour DP lagao, aur doston ko 26 January wishes bhejo — sab free, bina sign-up, aur tumhari photo phone se bahar nahi jati.</p>
-
-<h2>🎨 Greeting Card Maker — naam ke saath</h2>
+<h1>🇮🇳 Republic Day Greeting Card Maker</h1>
+<p><strong>Republic Day 2027 me Tuesday, 26 January ko hai.</strong> Apne naam aur photo ke saath modern greeting card banao, tricolour DP lagao, aur wishes bhejo — bilkul free, bina sign-up. Photo phone se bahar nahi jati.</p>
+<div class="tribar" aria-hidden="true"></div>
+<div class="glass"><h2>⏳ 26 January Countdown</h2>
+<div class="cd" role="timer" aria-label="Countdown to Republic Day">
+<div><b id="cdD">–</b><span>Days</span></div><div><b id="cdH">–</b><span>Hours</span></div><div><b id="cdM">–</b><span>Minutes</span></div><div><b id="cdS">–</b><span>Seconds</span></div>
+</div></div>
+</div></header>
+<nav class="mini" aria-label="Page sections"><a href="#card">🎴 Card</a><a href="#dp">🖼️ DP Maker</a><a href="#wishes">💌 Wishes</a></nav>
+<div class="wrap">
+<section id="card" class="rv"><h2 class="sec">🎴 Greeting Card Maker — naam ke saath</h2>
+<p class="sub">8 modern designs, apni photo, apna message. Square ya Story size — dono download honge.</p>
 <div class="card">
-<label for="cardName">Tumhara naam (card par aayega)</label>
-<input type="text" id="cardName" maxlength="40" placeholder="Jaise: Amir" autocomplete="off">
+<label for="cName">Tumhara naam</label>
+<input type="text" id="cName" maxlength="40" placeholder="Jaise: Amir" autocomplete="name">
 <label>Design chuno</label>
-<div class="designs" id="designBtns">
-<button type="button" class="d1" data-design="0" aria-pressed="true">Classic</button>
-<button type="button" class="d2" data-design="1" aria-pressed="false">Wave</button>
-<button type="button" class="d3" data-design="2" aria-pressed="false">Night</button>
-<button type="button" class="d4" data-design="3" aria-pressed="false">Cream</button>
+<div class="chips" id="tplChips" role="group" aria-label="Card design"></div>
+<div class="row"><div>
+<label for="cMsgSel">Message</label>
+<select id="cMsgSel"></select>
+</div><div>
+<label for="cFont">Font style</label>
+<select id="cFont"><option value="modern">Modern Bold</option><option value="classic">Classic Serif</option><option value="hand">Handwritten</option></select>
+</div></div>
+<label for="cCustom">Apna message likho (optional)</label>
+<textarea id="cCustom" rows="2" maxlength="140" placeholder="Khali chhodo to upar wala message aayega"></textarea>
+<label>Text colour</label>
+<div class="swatches" id="colSw" role="group" aria-label="Text colour"></div>
+<label for="cPhoto">Card par apni photo (optional, phone par hi rahegi)</label>
+<input type="file" id="cPhoto" accept="image/*">
+<label class="check"><input type="checkbox" id="cDecor" checked> Sajawat dikhao — Ashoka Chakra, sitare aur diya</label>
+<canvas class="prev" id="cardCanvas" width="1080" height="1080" aria-label="Card preview"></canvas>
+<div>
+<button class="btn" id="dlSquare" type="button">⬇️ Download 1080×1080</button>
+<button class="btn alt" id="dlStory" type="button">📱 Story 1080×1920</button>
+<button class="btn wa" id="shareCard" type="button">↗ Share card</button>
+<button class="btn alt" id="copyCard" type="button">📋 Copy image</button>
 </div>
-<label for="cardMsg">Message chuno</label>
-<select id="cardMsg">
-<option>Happy Republic Day! Jai Hind 🇮🇳</option>
-<option>Wishing you a proud and happy Republic Day!</option>
-<option>Gantantra Diwas ki hardik shubhkamnaye! Jai Hind</option>
-<option>Sare jahan se achha, Hindustan hamara. Happy Republic Day!</option>
-<option>26 January ki dher saari shubhkamnaye aapko aur parivaar ko</option>
-<option>Proud to be Indian. Happy Republic Day 2027!</option>
-</select>
-<canvas id="cardCanvas" width="1080" height="1080" aria-label="Greeting card preview"></canvas>
-<button type="button" class="btn" id="cardDownload">⬇️ Card Download Karo (PNG)</button>
-<p class="hint">Card 1080×1080 size me download hoga — WhatsApp status aur DP dono ke liye sahi.</p>
-</div>
+<p class="hint" id="cardHint"></p>
+</div></section>
 
-<h2>📸 Tricolour DP Maker — WhatsApp ke liye</h2>
+<section id="dp" class="rv"><h2 class="sec">🖼️ Tricolour DP Maker</h2>
+<p class="sub">Photo lagao, ungli se ghumao (drag), zoom karo — WhatsApp DP ready.</p>
 <div class="card">
-<label for="dpPhoto">Apni photo chuno (phone me hi rahegi, upload nahi hogi)</label>
+<label for="dpPhoto">Apni photo chuno</label>
 <input type="file" id="dpPhoto" accept="image/*">
-<label class="check"><input type="checkbox" id="dpText" checked> DP par "Happy Republic Day" likho</label>
-<canvas id="dpCanvas" width="640" height="640" aria-label="DP preview"></canvas>
-<button type="button" class="btn" id="dpDownload">⬇️ DP Download Karo (PNG)</button>
-<p class="hint">640×640 size — WhatsApp DP ke liye perfect. Photo gol (circle) me tricolour ring ke saath lagegi.</p>
+<label>Frame style</label>
+<div class="chips" id="frameChips" role="group" aria-label="DP frame style"></div>
+<div class="row"><div>
+<label for="dpZoom">Zoom</label>
+<input type="range" id="dpZoom" min="60" max="300" value="100">
+</div><div>
+<label for="dpBright">Brightness</label>
+<input type="range" id="dpBright" min="50" max="150" value="100">
+</div><div>
+<label for="dpContrast">Contrast</label>
+<input type="range" id="dpContrast" min="50" max="150" value="100">
+</div></div>
+<label class="check"><input type="checkbox" id="dpTextOn" checked> Neeche text dikhao</label>
+<label for="dpText">DP text</label>
+<input type="text" id="dpText" maxlength="34" value="Happy Republic Day">
+<canvas class="prev" id="dpCanvas" width="640" height="640" aria-label="DP preview — drag photo to position"></canvas>
+<p class="hint">Tip: photo ko preview par drag karke sahi jagah rakho.</p>
+<div>
+<button class="btn" id="dlDp640" type="button">⬇️ DP 640×640</button>
+<button class="btn alt" id="dlDp1080" type="button">⬇️ DP 1080×1080</button>
+<button class="btn wa" id="shareDp" type="button">↗ Share DP</button>
 </div>
+<p class="hint" id="dpHint"></p>
+</div></section>
 
-<h2>💌 26 January Wishes — copy karo ya WhatsApp bhejo</h2>
+<section id="wishes" class="rv"><h2 class="sec">💌 26 January Wishes</h2>
+<p class="sub">Copy karo ya seedha WhatsApp par bhejo.</p>
+<div class="chips fchips" id="wishChips" role="group" aria-label="Wish filter">
+<button type="button" data-f="all" aria-pressed="true">Saari</button>
+<button type="button" data-f="hi" aria-pressed="false">Hindi</button>
+<button type="button" data-f="en" aria-pressed="false">English</button>
+<button type="button" data-f="short" aria-pressed="false">Short</button>
+<button type="button" data-f="uae" aria-pressed="false">UAE se 🇦🇪</button>
+<button type="button" id="wishShuffle">🎲 Random wish</button>
+</div>
 <div id="wishList"></div>
+</section>
 
-<h2>ℹ️ Republic Day kab aur kyun manate hain?</h2>
+<section class="rv"><h2 class="sec">ℹ️ Republic Day kyun manate hain?</h2>
 <div class="card">
-<p><strong>Republic Day har saal 26 January ko manaya jata hai.</strong> 26 January 1950 ko Bharat ka Samvidhan (Constitution) lagu hua tha aur Bharat ek gantantra (republic) bana. Isi liye ye din Samvidhan aur desh ke loktantra ka jashn hai.</p>
-<p><strong>2027 me Republic Day Tuesday, 26 January 2027 ko hai.</strong> Delhi me Kartavya Path par badi parade hoti hai, aur poore desh me school, office aur mohalle me jhanda fehraya jata hai.</p>
-<p>UAE ya Gulf me rehne wale Bharatiya bhi is din ghar parivaar ko wishes bhejte hain — upar wala card maker usi ke liye hai.</p>
+<p><strong>26 January 1950</strong> ko Bharat ka Samvidhan (Constitution) lagu hua tha aur Bharat ek samprabhu loktantrik gantantra bana. Isi din ki yaad me har saal <strong>26 January</strong> ko Republic Day manaya jata hai. 2027 me ye <strong>Tuesday</strong> ko padega.</p>
+<p>Delhi me Kartavya Path par badi parade hoti hai, aur poore desh me school, office aur mohallo me tiranga fahraya jata hai. Jo Bharatiya videsh me hain — jaise UAE me — wo DP aur greeting card se apni shubhkamnaye ghar bhejte hain. 🇮🇳</p>
 </div>
-
-<h2>🔧 Aur kaam ke free tools</h2>
-<div class="card">
-<ul>
-<li><a href="../../tools/ssc-photo-resizer/">Exam Photo Resizer</a> — SSC/UPSC/Bank form ke liye exact KB photo</li>
-<li><a href="../../tools/image-compressor-target-kb/">Photo KB Compressor</a> — photo ko 20KB, 50KB exact size me karo</li>
-<li><a href="../../tools/whatsapp-link-generator/">WhatsApp Link Generator</a> — bina number save kiye chat link banao</li>
-<li><a href="../../blog/">ToolJaldi Blog</a> — UAE aur India ke kaam ki guides</li>
-</ul>
+<p class="hint">Aur kaam ke tools: <a href="../../tools/ssc-photo-resizer/">SSC Photo Resizer</a> · <a href="../../tools/image-compressor-target-kb/">Image Compressor (Target KB)</a> · <a href="../../tools/whatsapp-link-generator/">WhatsApp Link Generator</a> · <a href="../../blog/">ToolJaldi Blog</a></p>
+</section>
+<footer>ToolJaldi — 205 free tools, no sign-up, sab kuch tumhare device par. <a href="../../">Saare tools dekho →</a></footer>
 </div>
-
-<footer>
-<p><a href="../../">ToolJaldi</a> — 205 free tools, no sign-up, sab kuch tumhare browser me. · <a href="../../about/">About</a> · <a href="../../privacy/">Privacy</a></p>
-</footer>
-</div>
-
+<canvas id="confetti" aria-hidden="true"></canvas>
 <script>
 "use strict";
-var SAFFRON="#ff9933",GREEN="#138808",NAVY="#000080",INK="#101820";
-function drawChakra(ctx,cx,cy,r,color){
-  ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=Math.max(3,r*0.07);
-  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
-  ctx.beginPath();ctx.arc(cx,cy,r*0.14,0,Math.PI*2);ctx.fill();
-  for(var i=0;i<24;i++){var a=i*Math.PI/12;
-    ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*0.16,cy+Math.sin(a)*r*0.16);
-    ctx.lineTo(cx+Math.cos(a)*r*0.94,cy+Math.sin(a)*r*0.94);ctx.stroke();}
-  ctx.restore();
+var $=function(s){return document.querySelector(s)};
+var REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- countdown to 26 Jan 00:00 IST ---------- */
+function rdTarget(now){var y=now.getUTCFullYear();var t=Date.UTC(y,0,25,18,30,0);if(now.getTime()>=t)t=Date.UTC(y+1,0,25,18,30,0);return t}
+function pad(n){return (n<10?"0":"")+n}
+var cdPrev={};
+function cdSet(id,v){var el=$(id);if(cdPrev[id]!==v){el.textContent=v;if(!REDUCED){el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}cdPrev[id]=v}}
+function cdTick(){var now=new Date();var diff=rdTarget(now)-now.getTime();if(diff<0)diff=0;
+ var s=Math.floor(diff/1000);cdSet("#cdD",String(Math.floor(s/86400)));cdSet("#cdH",pad(Math.floor(s%86400/3600)));cdSet("#cdM",pad(Math.floor(s%3600/60)));cdSet("#cdS",pad(s%60))}
+cdTick();setInterval(cdTick,1000);
+
+/* ---------- reveal on scroll ---------- */
+if("IntersectionObserver" in window&&!REDUCED){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});
+ document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})}
+else{document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")})}
+
+/* ---------- confetti ---------- */
+function confetti(){if(REDUCED)return;var cv=$("#confetti"),ctx=cv.getContext("2d");
+ cv.width=innerWidth;cv.height=innerHeight;var cols=["#ff9933","#ffffff","#138808","#ffd23f","#2b6cb0"],ps=[];
+ for(var i=0;i<110;i++)ps.push({x:innerWidth/2+(Math.random()-.5)*220,y:innerHeight*.72,vx:(Math.random()-.5)*11,vy:-(6+Math.random()*8),w:5+Math.random()*7,h:8+Math.random()*8,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,c:cols[i%cols.length]});
+ var t0=performance.now();
+ (function frame(t){var el=t-t0;ctx.clearRect(0,0,cv.width,cv.height);
+  ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.32;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.max(0,1-el/1900);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()});
+  if(el<2000)requestAnimationFrame(frame);else ctx.clearRect(0,0,cv.width,cv.height)})(t0)}
+
+/* ---------- shared drawing helpers ---------- */
+function chakra(ctx,cx,cy,r,col){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=Math.max(2,r*.09);
+ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+ for(var i=0;i<24;i++){var a=i*Math.PI/12;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.stroke()}
+ ctx.fillStyle=col;ctx.beginPath();ctx.arc(cx,cy,r*.16,0,Math.PI*2);ctx.fill();ctx.restore()}
+function star(ctx,cx,cy,r,col){ctx.save();ctx.fillStyle=col;ctx.beginPath();
+ for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rad=i%2?r*.45:r;var x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+ ctx.closePath();ctx.fill();ctx.restore()}
+function diya(ctx,cx,cy,s){ctx.save();ctx.fillStyle="#8a4b12";ctx.beginPath();
+ ctx.moveTo(cx-s,cy);ctx.quadraticCurveTo(cx,cy+s*.85,cx+s,cy);ctx.quadraticCurveTo(cx,cy+s*.3,cx-s,cy);ctx.fill();
+ var g=ctx.createRadialGradient(cx,cy-s*.55,2,cx,cy-s*.55,s*.8);g.addColorStop(0,"#fff3b0");g.addColorStop(.5,"#ffb703");g.addColorStop(1,"rgba(255,140,0,0)");
+ ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy-s*.55,s*.34,s*.62,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+function wrapText(ctx,text,cx,y,maxW,lh,maxLines){var words=text.split(/\s+/),lines=[],line="";
+ words.forEach(function(w){var t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});
+ if(line)lines.push(line);lines=lines.slice(0,maxLines||4);
+ lines.forEach(function(l,i){ctx.fillText(l,cx,y+i*lh)});return lines.length}
+function circlePhoto(ctx,img,cx,cy,r){ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
+ var sc=Math.max(2*r/img.width,2*r/img.height);ctx.drawImage(img,cx-img.width*sc/2,cy-img.height*sc/2,img.width*sc,img.height*sc);ctx.restore();
+ ctx.save();ctx.lineWidth=r*.07;var g=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
+ g.addColorStop(0,"#ff9933");g.addColorStop(.5,"#ffffff");g.addColorStop(1,"#138808");ctx.strokeStyle=g;
+ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.restore()}
+function loadImg(file,cb){if(!file)return;var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){cb(img)};img.src=url}
+function download(cv,name){var a=document.createElement("a");a.download=name;a.href=cv.toDataURL("image/png");a.click();confetti()}
+function shareCanvas(cv,name,text,hintEl){cv.toBlob(function(blob){if(!blob)return;
+ var file=new File([blob],name,{type:"image/png"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"Happy Republic Day",text:text}).then(confetti).catch(function(){})}
+ else{download(cv,name);if(hintEl)hintEl.textContent="Share is phone par available nahi — image download ho gayi, WhatsApp se bhej do."}},"image/png")}
+
+/* ---------- greeting card ---------- */
+var TEMPLATES=["Classic","Wave","Night Sky","Cream","India Gate","Peacock","Minimal","Photo Frame"];
+var MESSAGES=["Wishing you a proud and joyful Republic Day!",
+ "Gantantra Diwas ki hardik shubhkamnaye!",
+ "May our nation keep rising — Jai Hind!",
+ "Samvidhan ka samman, desh ka abhimaan. Happy Republic Day!",
+ "UAE se Bharat ko Republic Day ki shubhkamnaye! 🇮🇳",
+ "Tiranga uncha rahe, desh aage badhe. Happy 26 January!"];
+var FONTS={modern:"system-ui,-apple-system,'Segoe UI',sans-serif",classic:"Georgia,'Times New Roman',serif",hand:"'Segoe Print','Comic Sans MS',cursive"};
+var COLORS=[["auto","Auto","linear-gradient(135deg,#ff9933,#138808)"],["#101820","Dark","#101820"],["#ffffff","White","#ffffff"],["#0b1e3a","Navy","#0b1e3a"],["#c2570a","Saffron","#e06a00"],["#0d6e06","Green","#138808"]];
+var card={tpl:0,color:"auto",photo:null};
+var tplChips=$("#tplChips");
+TEMPLATES.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.className="t"+i;b.textContent=n;
+ b.setAttribute("aria-pressed",i===0?"true":"false");b.onclick=function(){card.tpl=i;
+  tplChips.querySelectorAll("button").forEach(function(x,j){x.setAttribute("aria-pressed",j===i?"true":"false")});drawCard()};
+ tplChips.appendChild(b)});
+var msgSel=$("#cMsgSel");MESSAGES.forEach(function(m,i){var o=document.createElement("option");o.value=i;o.textContent=m;msgSel.appendChild(o)});
+var colSw=$("#colSw");
+COLORS.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.title=c[1];b.setAttribute("aria-label","Text colour "+c[1]);
+ b.style.background=c[2];b.setAttribute("aria-pressed",i===0?"true":"false");
+ b.onclick=function(){card.color=c[0];colSw.querySelectorAll("button").forEach(function(x,j){x.setAttribute("aria-pressed",j===i?"true":"false")});drawCard()};
+ colSw.appendChild(b)});
+
+function autoInk(tpl){return (tpl===2||tpl===5)?"#ffffff":"#101820"}
+function drawCardTo(cv,W,H){
+ var ctx=cv.getContext("2d");cv.width=W;cv.height=H;var u=W/1080,story=H>W;
+ var name=($("#cName").value||"").trim(),custom=($("#cCustom").value||"").trim();
+ var msg=custom||MESSAGES[+msgSel.value],font=FONTS[$("#cFont").value],decor=$("#cDecor").checked;
+ var ink=card.color==="auto"?autoInk(card.tpl):card.color,t=card.tpl;
+ /* background */
+ if(t===0){ctx.fillStyle="#ff9933";ctx.fillRect(0,0,W,H/3);ctx.fillStyle="#ffffff";ctx.fillRect(0,H/3,W,H/3);ctx.fillStyle="#138808";ctx.fillRect(0,2*H/3,W,H/3)}
+ else if(t===1){var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#ff9933");g.addColorStop(.5,"#ffffff");g.addColorStop(1,"#138808");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.moveTo(0,H*.62);
+  for(var x=0;x<=W;x+=20)ctx.lineTo(x,H*.62+Math.sin(x/W*Math.PI*2.2)*46*u);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill()}
+ else if(t===2){var g2=ctx.createLinearGradient(0,0,0,H);g2.addColorStop(0,"#081630");g2.addColorStop(1,"#123a6d");ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#ff9933";ctx.fillRect(0,0,W,16*u);ctx.fillStyle="#138808";ctx.fillRect(0,H-16*u,W,16*u);
+  for(var i=0;i<70;i++){ctx.globalAlpha=.35+((i*37)%60)/100;star(ctx,(i*173)%W,(i*271)%H,(3+(i%4)*2)*u,"#ffffff")}ctx.globalAlpha=1}
+ else if(t===3){ctx.fillStyle="#fff7e8";ctx.fillRect(0,0,W,H);ctx.strokeStyle="#ff9933";ctx.lineWidth=10*u;ctx.strokeRect(36*u,36*u,W-72*u,H-72*u);
+  ctx.strokeStyle="#138808";ctx.lineWidth=4*u;ctx.strokeRect(58*u,58*u,W-116*u,H-116*u)}
+ else if(t===4){var g4=ctx.createLinearGradient(0,0,0,H);g4.addColorStop(0,"#ffe3bd");g4.addColorStop(.55,"#ffb26b");g4.addColorStop(1,"#e06a00");ctx.fillStyle=g4;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.arc(W*.8,H*.16,86*u,0,Math.PI*2);ctx.fill();
+  /* India Gate silhouette */
+  ctx.fillStyle="#5b2d0c";var gw=W*.52,gh=H*.34,gx=(W-gw)/2,gy=H*.86-gh;
+  ctx.fillRect(gx,gy+gh*.18,gw,gh*.82);ctx.beginPath();ctx.arc(W/2,gy+gh*.18,gw/2,Math.PI,0);ctx.fill();
+  ctx.fillRect(W/2-26*u,gy-gh*.16,52*u,gh*.2);ctx.beginPath();ctx.arc(W/2,gy-gh*.16,40*u,Math.PI,0);ctx.fill();
+  ctx.globalCompositeOperation="destination-out";ctx.beginPath();
+  ctx.moveTo(W/2-gw*.17,H*.86);ctx.lineTo(W/2-gw*.17,gy+gh*.42);ctx.arc(W/2,gy+gh*.42,gw*.17,Math.PI,0);ctx.lineTo(W/2+gw*.17,H*.86);ctx.closePath();ctx.fill();
+  ctx.globalCompositeOperation="source-over";ctx.fillStyle="#3d1e08";ctx.fillRect(0,H*.86,W,H*.14);
+  ctx.fillStyle="#138808";ctx.fillRect(0,H-14*u,W,14*u)}
+ else if(t===5){var g5=ctx.createLinearGradient(0,0,W,H);g5.addColorStop(0,"#0a4d3a");g5.addColorStop(1,"#138808");ctx.fillStyle=g5;ctx.fillRect(0,0,W,H);
+  /* peacock feather */
+  ctx.save();ctx.translate(W*.82,H*.3);ctx.rotate(.5);
+  for(var f=0;f<26;f++){var a=(f/25-.5)*1.5;ctx.strokeStyle="rgba(64,224,208,.55)";ctx.lineWidth=3*u;ctx.beginPath();ctx.moveTo(0,190*u);
+   ctx.quadraticCurveTo(Math.sin(a)*150*u,-40*u,Math.sin(a)*215*u,-215*u+Math.abs(a)*70*u);ctx.stroke()}
+  var eg=ctx.createRadialGradient(0,-120*u,8,0,-120*u,105*u);eg.addColorStop(0,"#1d4ed8");eg.addColorStop(.55,"#0ea5a4");eg.addColorStop(.8,"#ffd23f");eg.addColorStop(1,"rgba(255,210,63,0)");
+  ctx.fillStyle=eg;ctx.beginPath();ctx.ellipse(0,-120*u,78*u,112*u,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  ctx.fillStyle="#ff9933";ctx.fillRect(0,0,W,14*u)}
+ else if(t===6){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#ff9933";ctx.fillRect(90*u,H*.14,150*u,14*u);ctx.fillStyle="#138808";ctx.fillRect(90*u,H*.14+22*u,150*u,14*u)}
+ else{ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#ff9933";ctx.fillRect(0,H*.8,W,H*.1);ctx.fillStyle="#138808";ctx.fillRect(0,H*.9,W,H*.1)}
+ /* decor */
+ if(decor){chakra(ctx,W*.14,H*.13,64*u,t===2?"rgba(255,255,255,.85)":"rgba(11,30,58,.75)");
+  star(ctx,W*.88,H*.1,20*u,"#ffd23f");star(ctx,W*.8,H*.19,13*u,"#ffd23f");
+  diya(ctx,W*.13,H*.9,44*u);diya(ctx,W*.87,H*.9,44*u)}
+ /* photo */
+ var photoY=story?H*.3:H*.34,photoR=(t===7?215:120)*u;
+ if(card.photo&&(t===7||true))circlePhoto(ctx,card.photo,W/2,t===7?photoY:H*.2,photoR);
+ else if(t===7){ctx.save();ctx.strokeStyle="#cbd5e1";ctx.setLineDash([14*u,12*u]);ctx.lineWidth=5*u;
+  ctx.beginPath();ctx.arc(W/2,photoY,photoR,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#64748b";ctx.font="700 "+40*u+"px "+font;ctx.textAlign="center";ctx.fillText("Apni photo lagao",W/2,photoY+14*u);ctx.restore()}
+ /* text */
+ ctx.fillStyle=ink;ctx.textAlign="center";
+ var titleY=t===7?H*.62:(card.photo?H*.44:H*.4);if(story)titleY=H*.52;if(t===6){ctx.textAlign="left";titleY=H*.34}
+ ctx.font="900 "+(t===6?96:88)*u+"px "+font;
+ var tx=t===6?90*u:W/2;
+ wrapText(ctx,"Happy Republic Day",tx,titleY,W-160*u,100*u,2);
+ ctx.font="800 "+44*u+"px "+font;ctx.globalAlpha=.92;
+ ctx.fillText("🇮🇳 26 January 🇮🇳",tx,titleY+(story?150:140)*u);ctx.globalAlpha=1;
+ ctx.font="600 "+46*u+"px "+font;
+ var msgY=titleY+(story?270:250)*u;
+ var used=wrapText(ctx,msg,tx,msgY,W-200*u,62*u,4);
+ if(name){ctx.font="italic 700 "+50*u+"px "+font;ctx.fillText("— "+name,tx,msgY+used*62*u+56*u)}
+ ctx.font="700 "+32*u+"px "+font;ctx.globalAlpha=.75;ctx.textAlign="center";
+ ctx.fillText("ToolJaldi par free banaya",W/2,H-44*u);ctx.globalAlpha=1;
 }
-function wrapText(ctx,text,cx,y,maxW,lineH){
-  var words=text.split(" "),line="",yy=y;
-  for(var i=0;i<words.length;i++){
-    var test=line?line+" "+words[i]:words[i];
-    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,cx,yy);line=words[i];yy+=lineH;}
-    else line=test;
-  }
-  if(line)ctx.fillText(line,cx,yy);
-  return yy;
-}
-/* ---------- Greeting card ---------- */
-var cardDesign=0;
-function drawCard(){
-  var c=document.getElementById("cardCanvas"),ctx=c.getContext("2d");
-  var W=c.width,H=c.height;
-  var name=(document.getElementById("cardName").value||"").trim();
-  var msg=document.getElementById("cardMsg").value;
-  ctx.clearRect(0,0,W,H);ctx.textAlign="center";
-  var dark=false;
-  if(cardDesign===0){ /* classic bands */
-    ctx.fillStyle=SAFFRON;ctx.fillRect(0,0,W,H/3);
-    ctx.fillStyle="#ffffff";ctx.fillRect(0,H/3,W,H/3);
-    ctx.fillStyle=GREEN;ctx.fillRect(0,2*H/3,W,H/3);
-    drawChakra(ctx,W/2,H/2,120,NAVY);
-  }else if(cardDesign===1){ /* wave diagonal */
-    var g=ctx.createLinearGradient(0,0,W,H);
-    g.addColorStop(0,SAFFRON);g.addColorStop(0.5,"#ffffff");g.addColorStop(1,GREEN);
-    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    ctx.fillStyle="rgba(255,255,255,0.82)";
-    ctx.beginPath();ctx.ellipse(W/2,H/2,430,330,0,0,Math.PI*2);ctx.fill();
-    drawChakra(ctx,W/2,300,80,NAVY);
-  }else if(cardDesign===2){ /* night */
-    dark=true;
-    ctx.fillStyle="#101820";ctx.fillRect(0,0,W,H);
-    ctx.fillStyle=SAFFRON;ctx.fillRect(0,0,W,26);
-    ctx.fillStyle="#ffffff";ctx.fillRect(0,26,W,26);
-    ctx.fillStyle=GREEN;ctx.fillRect(0,52,W,26);
-    ctx.fillRect(0,H-78,W,26);ctx.fillStyle="#ffffff";ctx.fillRect(0,H-52,W,26);
-    ctx.fillStyle=SAFFRON;ctx.fillRect(0,H-26,W,26);
-    drawChakra(ctx,W/2,290,95,"#7fb2ff");
-  }else{ /* cream */
-    ctx.fillStyle="#fff7e8";ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle=SAFFRON;ctx.lineWidth=18;ctx.strokeRect(24,24,W-48,H-48);
-    ctx.strokeStyle=GREEN;ctx.lineWidth=6;ctx.strokeRect(56,56,W-112,H-112);
-    drawChakra(ctx,W/2,290,85,NAVY);
-  }
-  var titleY=(cardDesign===0)?250:480;
-  ctx.fillStyle=dark?"#ffffff":INK;
-  ctx.font="900 92px system-ui,-apple-system,'Segoe UI',sans-serif";
-  wrapText(ctx,"Happy Republic Day",W/2,titleY,900,104);
-  ctx.font="700 44px system-ui,-apple-system,'Segoe UI',sans-serif";
-  ctx.fillStyle=dark?"#ffd23f":"#0e7c66";
-  ctx.fillText("26 January 2027",W/2,titleY+86);
-  ctx.fillStyle=dark?"#ffffff":INK;
-  ctx.font="600 46px system-ui,-apple-system,'Segoe UI',sans-serif";
-  var msgY=(cardDesign===0)?820:700;
-  wrapText(ctx,msg,W/2,msgY,880,58);
-  if(name){
-    ctx.font="800 52px system-ui,-apple-system,'Segoe UI',sans-serif";
-    ctx.fillStyle=dark?"#c8f169":"#b3541e";
-    ctx.fillText("— "+name,W/2,msgY+150);
-  }
-  ctx.font="700 34px system-ui,sans-serif";
-  ctx.fillStyle=dark?"rgba(255,255,255,0.75)":"rgba(16,24,32,0.65)";
-  ctx.fillText("ToolJaldi",W/2,H-40);
-}
-document.getElementById("cardName").addEventListener("input",drawCard);
-document.getElementById("cardMsg").addEventListener("change",drawCard);
-document.getElementById("designBtns").addEventListener("click",function(e){
-  var b=e.target.closest("button[data-design]");if(!b)return;
-  cardDesign=parseInt(b.getAttribute("data-design"),10);
-  var btns=this.querySelectorAll("button");
-  for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i]===b?"true":"false");
-  drawCard();
-});
-function downloadCanvas(id,filename){
-  var c=document.getElementById(id);
-  var a=document.createElement("a");
-  a.href=c.toDataURL("image/png");a.download=filename;
-  document.body.appendChild(a);a.click();a.remove();
-}
-document.getElementById("cardDownload").addEventListener("click",function(){
-  downloadCanvas("cardCanvas","republic-day-card.png");
-});
+function drawCard(){drawCardTo($("#cardCanvas"),1080,1080)}
+["cName","cCustom"].forEach(function(id){$("#"+id).addEventListener("input",drawCard)});
+["cMsgSel","cFont","cDecor"].forEach(function(id){$("#"+id).addEventListener("change",drawCard)});
+$("#cPhoto").addEventListener("change",function(e){loadImg(e.target.files[0],function(img){card.photo=img;drawCard()})});
+function cardCanvasAt(W,H){var cv=document.createElement("canvas");drawCardTo(cv,W,H);return cv}
+$("#dlSquare").onclick=function(){download(cardCanvasAt(1080,1080),"republic-day-card.png")};
+$("#dlStory").onclick=function(){download(cardCanvasAt(1080,1920),"republic-day-story.png")};
+$("#shareCard").onclick=function(){shareCanvas(cardCanvasAt(1080,1080),"republic-day-card.png","Happy Republic Day 🇮🇳",$("#cardHint"))};
+$("#copyCard").onclick=function(){var cv=cardCanvasAt(1080,1080);
+ if(navigator.clipboard&&window.ClipboardItem){cv.toBlob(function(b){navigator.clipboard.write([new ClipboardItem({"image/png":b})])
+  .then(function(){$("#cardHint").textContent="Image copy ho gayi — jahan chaaho paste karo.";confetti()})
+  .catch(function(){$("#cardHint").textContent="Copy nahi hua — Download use karo."})},"image/png")}
+ else{$("#cardHint").textContent="Is browser me copy-image nahi hai — Download ya Share use karo."}};
+drawCard();
+
 /* ---------- DP maker ---------- */
-var dpImg=null;
-function drawDP(){
-  var c=document.getElementById("dpCanvas"),ctx=c.getContext("2d");
-  var S=c.width,cx=S/2,cy=S/2;
-  ctx.clearRect(0,0,S,S);
-  /* tricolour ring background */
-  var g=ctx.createLinearGradient(0,0,0,S);
-  g.addColorStop(0,SAFFRON);g.addColorStop(0.5,"#ffffff");g.addColorStop(1,GREEN);
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,S/2,0,Math.PI*2);ctx.fill();
-  var inner=S/2-46;
-  ctx.save();
-  ctx.beginPath();ctx.arc(cx,cy,inner,0,Math.PI*2);ctx.clip();
-  if(dpImg){
-    var scale=Math.max((inner*2)/dpImg.width,(inner*2)/dpImg.height);
-    var w=dpImg.width*scale,h=dpImg.height*scale;
-    ctx.drawImage(dpImg,cx-w/2,cy-h/2,w,h);
-  }else{
-    ctx.fillStyle="#dfe7ec";ctx.fillRect(0,0,S,S);
-    ctx.fillStyle="#5b6a75";ctx.textAlign="center";
-    ctx.font="700 34px system-ui,sans-serif";
-    wrapText(ctx,"Upar se apni photo chuno",cx,cy-10,420,44);
-  }
-  ctx.restore();
-  ctx.strokeStyle=NAVY;ctx.lineWidth=5;
-  ctx.beginPath();ctx.arc(cx,cy,inner,0,Math.PI*2);ctx.stroke();
-  drawChakra(ctx,cx,44,30,NAVY);
-  if(document.getElementById("dpText").checked){
-    ctx.textAlign="center";
-    ctx.font="900 40px system-ui,-apple-system,'Segoe UI',sans-serif";
-    ctx.lineWidth=8;ctx.strokeStyle="rgba(16,24,32,0.85)";
-    ctx.strokeText("Happy Republic Day",cx,S-52);
-    ctx.fillStyle="#ffffff";
-    ctx.fillText("Happy Republic Day",cx,S-52);
-  }
+var FRAMES=["Tricolour Ring","Wave Bottom","Chakra Badge","Minimal"];
+var dp={img:null,frame:0,zoom:1,ox:0,oy:0};
+var frameChips=$("#frameChips");
+FRAMES.forEach(function(n,i){var b=document.createElement("button");b.type="button";b.textContent=n;
+ b.setAttribute("aria-pressed",i===0?"true":"false");b.onclick=function(){dp.frame=i;
+  frameChips.querySelectorAll("button").forEach(function(x,j){x.setAttribute("aria-pressed",j===i?"true":"false")});drawDp()};
+ frameChips.appendChild(b)});
+function drawDpTo(cv,S){var ctx=cv.getContext("2d");cv.width=S;cv.height=S;var u=S/640;
+ ctx.fillStyle="#0b1e3a";ctx.fillRect(0,0,S,S);
+ if(dp.img){ctx.save();ctx.filter="brightness("+$("#dpBright").value+"%) contrast("+$("#dpContrast").value+"%)";
+  var sc=Math.max(S/dp.img.width,S/dp.img.height)*dp.zoom,w=dp.img.width*sc,h=dp.img.height*sc;
+  ctx.drawImage(dp.img,(S-w)/2+dp.ox*S,(S-h)/2+dp.oy*S,w,h);ctx.restore()}
+ else{ctx.fillStyle="#ffffff";ctx.font="700 "+34*u+"px system-ui,sans-serif";ctx.textAlign="center";
+  ctx.fillText("Apni photo chuno",S/2,S/2);chakra(ctx,S/2,S/2-90*u,54*u,"rgba(255,255,255,.8)")}
+ var cx=S/2,cy=S/2;
+ if(dp.frame===0){ctx.lineWidth=34*u;var g=ctx.createLinearGradient(0,0,S,S);
+  g.addColorStop(0,"#ff9933");g.addColorStop(.5,"#ffffff");g.addColorStop(1,"#138808");ctx.strokeStyle=g;
+  ctx.beginPath();ctx.arc(cx,cy,S/2-20*u,0,Math.PI*2);ctx.stroke()}
+ else if(dp.frame===1){ctx.save();ctx.beginPath();ctx.arc(cx,cy,S/2,0,Math.PI*2);ctx.clip();
+  var cols=["#ff9933","#ffffff","#138808"];
+  cols.forEach(function(c,i){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,S*(.8+i*.07));
+   for(var x=0;x<=S;x+=16)ctx.lineTo(x,S*(.8+i*.07)+Math.sin(x/S*Math.PI*2)*16*u);
+   ctx.lineTo(S,S);ctx.lineTo(0,S);ctx.fill()});ctx.restore()}
+ else if(dp.frame===2){ctx.lineWidth=16*u;ctx.strokeStyle="#ffffff";ctx.beginPath();ctx.arc(cx,cy,S/2-10*u,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(S*.82,S*.82,74*u,0,Math.PI*2);ctx.fill();
+  chakra(ctx,S*.82,S*.82,58*u,"#0b1e3a")}
+ else{ctx.lineWidth=10*u;ctx.strokeStyle="#ff9933";ctx.beginPath();ctx.arc(cx,cy,S/2-8*u,Math.PI,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle="#138808";ctx.beginPath();ctx.arc(cx,cy,S/2-8*u,0,Math.PI);ctx.stroke()}
+ if($("#dpTextOn").checked){var txt=($("#dpText").value||"").trim()||"Happy Republic Day";
+  ctx.font="900 "+44*u+"px system-ui,sans-serif";ctx.textAlign="center";
+  var tw=ctx.measureText(txt).width,pad=30*u,bw=Math.min(S-40*u,tw+pad*2),bh=76*u,bx=(S-bw)/2,by=S-bh-30*u;
+  ctx.fillStyle="rgba(11,30,58,.82)";ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,38*u);else ctx.rect(bx,by,bw,bh);ctx.fill();
+  ctx.fillStyle="#ffffff";ctx.fillText(txt,S/2,by+bh/2+16*u,S-90*u)}
 }
-document.getElementById("dpPhoto").addEventListener("change",function(){
-  var f=this.files&&this.files[0];if(!f)return;
-  var url=URL.createObjectURL(f);
-  var img=new Image();
-  img.onload=function(){dpImg=img;drawDP();URL.revokeObjectURL(url);};
-  img.src=url;
-});
-document.getElementById("dpText").addEventListener("change",drawDP);
-document.getElementById("dpDownload").addEventListener("click",function(){
-  downloadCanvas("dpCanvas","republic-day-dp.png");
-});
-/* ---------- Wishes ---------- */
+function drawDp(){drawDpTo($("#dpCanvas"),640)}
+$("#dpPhoto").addEventListener("change",function(e){loadImg(e.target.files[0],function(img){dp.img=img;dp.ox=0;dp.oy=0;drawDp()})});
+$("#dpZoom").addEventListener("input",function(e){dp.zoom=e.target.value/100;drawDp()});
+["dpBright","dpContrast"].forEach(function(id){$("#"+id).addEventListener("input",drawDp)});
+$("#dpTextOn").addEventListener("change",drawDp);
+$("#dpText").addEventListener("input",drawDp);
+/* drag to position */
+(function(){var cv=$("#dpCanvas"),drag=null;
+ cv.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,ox:dp.ox,oy:dp.oy};cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener("pointermove",function(e){if(!drag)return;var r=cv.getBoundingClientRect();
+  dp.ox=drag.ox+(e.clientX-drag.x)/r.width;dp.oy=drag.oy+(e.clientY-drag.y)/r.height;
+  dp.ox=Math.max(-.6,Math.min(.6,dp.ox));dp.oy=Math.max(-.6,Math.min(.6,dp.oy));drawDp()});
+ ["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){drag=null})})})();
+function dpCanvasAt(S){var cv=document.createElement("canvas");drawDpTo(cv,S);return cv}
+$("#dlDp640").onclick=function(){download(dpCanvasAt(640),"republic-day-dp.png")};
+$("#dlDp1080").onclick=function(){download(dpCanvasAt(1080),"republic-day-dp-1080.png")};
+$("#shareDp").onclick=function(){shareCanvas(dpCanvasAt(1080),"republic-day-dp.png","Happy Republic Day 🇮🇳",$("#dpHint"))};
+drawDp();
+
+/* ---------- wishes ---------- */
 var WISHES=[
-"Happy Republic Day! 🇮🇳 Jai Hind, Jai Bharat.",
-"Wishing you and your family a proud and happy Republic Day — 26 January ki shubhkamnaye!",
-"Gantantra Diwas ki hardik shubhkamnaye! Samvidhan hi hamari taakat hai. Jai Hind 🇮🇳",
-"Sare jahan se achha, Hindustan hamara. Happy Republic Day!",
-"26 January ki dher saari badhaiyaan aapko aur aapke parivaar ko. Jai Hind!",
-"Proud to be Indian, today and every day. Happy Republic Day 2027!",
-"Desh ki mitti, desh ka maan — Happy Republic Day, mere dost!",
-"May our flag always fly high. Happy Republic Day! 🇮🇳",
-"Tirange ki shaan sada bani rahe. Gantantra Diwas mubarak ho!",
-"UAE se Bharat ko salaam — Happy Republic Day to everyone back home! 🇮🇳",
-"Ekta, azadi aur garv ka din — Happy Republic Day!",
-"Jai Hind! 26 January ki shubhkamnaye dil se."
-];
-var list=document.getElementById("wishList");
-WISHES.forEach(function(w){
-  var div=document.createElement("div");div.className="wish";
-  var p=document.createElement("p");p.textContent=w;div.appendChild(p);
-  var copy=document.createElement("button");copy.type="button";copy.textContent="📋 Copy";
-  copy.addEventListener("click",function(){
-    function done(){copy.textContent="✅ Copy ho gaya";setTimeout(function(){copy.textContent="📋 Copy";},1600);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(w).then(done,function(){fallback();});
-    }else fallback();
-    function fallback(){
-      var ta=document.createElement("textarea");ta.value=w;document.body.appendChild(ta);
-      ta.select();try{document.execCommand("copy");}catch(e){}
-      ta.remove();done();
-    }
-  });
-  div.appendChild(copy);
-  var wa=document.createElement("a");wa.className="wa";wa.textContent="💬 WhatsApp bhejo";
-  wa.href="https://wa.me/?text="+encodeURIComponent(w);
-  wa.target="_blank";wa.rel="noopener";
-  div.appendChild(wa);
-  list.appendChild(div);
-});
-drawCard();drawDP();
+ {t:"Gantantra Diwas ki hardik shubhkamnaye! Tiranga hamesha uncha rahe. 🇮🇳",c:["hi"]},
+ {t:"Happy Republic Day! May our nation keep rising, united and proud. Jai Hind!",c:["en"]},
+ {t:"Samvidhan ka samman, desh ka abhimaan. 26 January ki shubhkamnaye!",c:["hi","short"]},
+ {t:"UAE se Bharat ko Republic Day ki dher saari shubhkamnaye — dil hamesha Hindustani! 🇦🇪🇮🇳",c:["hi","uae"]},
+ {t:"Wishing you a proud and joyful Republic Day. Jai Hind! 🇮🇳",c:["en","short"]},
+ {t:"Desh ki mitti, desh ka maan — Happy Republic Day, mere Hindustan!",c:["hi","short"]},
+ {t:"From the UAE with love — Happy Republic Day to everyone back home in India! 🇮🇳",c:["en","uae"]},
+ {t:"26 January — samvidhan, ekta aur garv ka din. Shubhkamnaye!",c:["hi"]},
+ {t:"Freedom in mind, faith in words, pride in our hearts. Happy Republic Day!",c:["en"]},
+ {t:"Jai Hind! 🇮🇳",c:["hi","en","short"]},
+ {t:"Gulf me kaam, dil me Hindustan. Republic Day mubarak ho sabko!",c:["hi","uae","short"]},
+ {t:"May the tricolour always fly high and our dreams for India come true. Happy 26 January!",c:["en"]}];
+var wishFilter="all";
+function renderWishes(){var list=$("#wishList");list.innerHTML="";
+ WISHES.forEach(function(w,i){if(wishFilter!=="all"&&w.c.indexOf(wishFilter)<0)return;
+  var d=document.createElement("div");d.className="wish";d.dataset.i=i;
+  d.innerHTML="<p>"+esc(w.t)+"</p>";
+  var b=document.createElement("button");b.type="button";b.textContent="📋 Copy";
+  b.onclick=function(){var done=function(){b.textContent="✅ Copied";setTimeout(function(){b.textContent="📋 Copy"},1600)};
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(w.t).then(done).catch(done);
+   else{var ta=document.createElement("textarea");ta.value=w.t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy")}catch(e){}ta.remove();done()}};
+  var a=document.createElement("a");a.className="wa";a.target="_blank";a.rel="noopener";
+  a.href="https://wa.me/?text="+encodeURIComponent(w.t);a.textContent="WhatsApp ↗";
+  d.appendChild(b);d.appendChild(a);list.appendChild(d)})}
+$("#wishChips").querySelectorAll("button[data-f]").forEach(function(b){
+ b.onclick=function(){wishFilter=b.dataset.f;
+  $("#wishChips").querySelectorAll("button[data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+  renderWishes()}});
+$("#wishShuffle").onclick=function(){var vis=Array.prototype.slice.call(document.querySelectorAll(".wish"));
+ if(!vis.length)return;vis.forEach(function(v){v.classList.remove("hl")});
+ var pick=vis[Math.floor(Math.random()*vis.length)];pick.classList.add("hl");
+ pick.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"center"});confetti()};
+renderWishes();
 </script>
 </body></html>
