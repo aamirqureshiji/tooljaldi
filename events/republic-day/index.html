@@ -226,6 +226,20 @@ function wrapText(ctx,text,cx,y,maxW,lh,maxLines){var words=text.split(/\s+/),li
  words.forEach(function(w){var t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});
  if(line)lines.push(line);lines=lines.slice(0,maxLines||4);
  lines.forEach(function(l,i){ctx.fillText(l,cx,y+i*lh)});return lines.length}
+/* layout-fix-v3: measured text flow — blocks stack from actual line counts */
+function textLines(ctx,text,maxW){var words=String(text).split(/\s+/).filter(Boolean),lines=[],line="";
+ function pushWord(w){while(ctx.measureText(w).width>maxW&&w.length>1){var cut=w.length-1;
+   while(cut>1&&ctx.measureText(w.slice(0,cut)).width>maxW)cut--;
+   lines.push(w.slice(0,cut));w=w.slice(cut)}return w}
+ words.forEach(function(w){var t=line?line+" "+w:w;
+  if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=pushWord(w)}
+  else if(ctx.measureText(t).width>maxW){line=pushWord(w)}
+  else line=t});
+ if(line)lines.push(line);return lines.length?lines:[""]}
+function fitFontSize(ctx,text,weight,size,font,maxW,minSize){
+ while(size>minSize){ctx.font=weight+" "+size+"px "+font;
+  if(ctx.measureText(text).width<=maxW)break;size-=2}
+ ctx.font=weight+" "+size+"px "+font;return size}
 function circlePhoto(ctx,img,cx,cy,r){ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();
  var sc=Math.max(2*r/img.width,2*r/img.height);ctx.drawImage(img,cx-img.width*sc/2,cy-img.height*sc/2,img.width*sc,img.height*sc);ctx.restore();
  ctx.save();ctx.lineWidth=r*.07;var g=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
@@ -310,18 +324,45 @@ function drawCardTo(cv,W,H){
  else if(t===7){ctx.save();ctx.strokeStyle="#cbd5e1";ctx.setLineDash([14*u,12*u]);ctx.lineWidth=5*u;
   ctx.beginPath();ctx.arc(W/2,photoY,photoR,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
   ctx.fillStyle="#64748b";ctx.font="700 "+40*u+"px "+font;ctx.textAlign="center";ctx.fillText("Apni photo lagao",W/2,photoY+14*u);ctx.restore()}
- /* text */
- ctx.fillStyle=ink;ctx.textAlign="center";
- var titleY=t===7?H*.62:(card.photo?H*.44:H*.4);if(story)titleY=H*.52;if(t===6){ctx.textAlign="left";titleY=H*.34}
- ctx.font="900 "+(t===6?96:88)*u+"px "+font;
+ /* text — layout-fix-v3: title -> date -> message -> name, each placed
+    below the measured height of the block above it (no fixed offsets) */
+ ctx.fillStyle=ink;
  var tx=t===6?90*u:W/2;
- wrapText(ctx,"Happy Republic Day",tx,titleY,W-160*u,100*u,2);
- ctx.font="800 "+44*u+"px "+font;ctx.globalAlpha=.92;
- ctx.fillText("🇮🇳 26 January 🇮🇳",tx,titleY+(story?150:140)*u);ctx.globalAlpha=1;
- ctx.font="600 "+46*u+"px "+font;
- var msgY=titleY+(story?270:250)*u;
- var used=wrapText(ctx,msg,tx,msgY,W-200*u,62*u,4);
- if(name){ctx.font="italic 700 "+50*u+"px "+font;ctx.fillText("— "+name,tx,msgY+used*62*u+56*u)}
+ ctx.textAlign=t===6?"left":"center";
+ var titleMaxW=t===6?W-190*u:W-150*u,msgMaxW=t===6?W-210*u:W-190*u;
+ var titleBaseY=t===7?H*.60:(card.photo?H*.44:H*.4);
+ if(story)titleBaseY=H*.52;
+ if(t===6)titleBaseY=card.photo?H*.47:H*.34;
+ var nowD=new Date(),rdYear=nowD.getFullYear();
+ if(nowD>new Date(rdYear,0,26,23,59,59))rdYear++;
+ var dateText="\uD83C\uDDEE\uD83C\uDDF3 26 January "+rdYear+" \uD83C\uDDEE\uD83C\uDDF3";
+ var bottomLimit=t===7?H*.78:H-104*u;
+ var L=null,scale=1;
+ for(var attempt=0;attempt<12;attempt++){
+  var ts=fitFontSize(ctx,"Happy Republic Day","900",(t===6?96:88)*u*scale,font,titleMaxW,52*u);
+  ctx.font="900 "+ts+"px "+font;
+  var tLines=textLines(ctx,"Happy Republic Day",titleMaxW),tLH=ts*1.16;
+  var ds=fitFontSize(ctx,dateText,"800",44*u*scale,font,msgMaxW,28*u);
+  var dateY=titleBaseY+(tLines.length-1)*tLH+88*u*scale;
+  var ms=46*u*scale,mLines=null;
+  while(true){ctx.font="600 "+ms+"px "+font;mLines=textLines(ctx,msg,msgMaxW);
+   if(mLines.length<=(story?6:4)||ms<=31*u)break;ms-=3*u}
+  var mLH=ms*1.35,msgY=dateY+100*u*scale;
+  var ns=name?fitFontSize(ctx,"\u2014 "+name,"italic 700",50*u*scale,font,msgMaxW,28*u):0;
+  var nameY=name?msgY+(mLines.length-1)*mLH+90*u*scale:0;
+  var bottom=(name?nameY:msgY+(mLines.length-1)*mLH)+34*u;
+  L={ts:ts,tLines:tLines,tLH:tLH,ds:ds,dateY:dateY,ms:ms,mLines:mLines,mLH:mLH,
+     msgY:msgY,ns:ns,nameY:nameY,bottom:bottom,scale:scale};
+  if(bottom<=bottomLimit||scale<=0.52)break;
+  scale-=0.04;
+ }
+ ctx.font="900 "+L.ts+"px "+font;
+ L.tLines.forEach(function(l,i){ctx.fillText(l,tx,titleBaseY+i*L.tLH)});
+ ctx.font="800 "+L.ds+"px "+font;ctx.globalAlpha=.92;
+ ctx.fillText(dateText,tx,L.dateY);ctx.globalAlpha=1;
+ ctx.font="600 "+L.ms+"px "+font;
+ L.mLines.forEach(function(l,i){ctx.fillText(l,tx,L.msgY+i*L.mLH)});
+ if(name){ctx.font="italic 700 "+L.ns+"px "+font;ctx.fillText("\u2014 "+name,tx,L.nameY)}
  ctx.font="700 "+32*u+"px "+font;ctx.globalAlpha=.75;ctx.textAlign="center";
  ctx.fillText("ToolJaldi par free banaya",W/2,H-44*u);ctx.globalAlpha=1;
 }
@@ -370,11 +411,15 @@ function drawDpTo(cv,S){var ctx=cv.getContext("2d");cv.width=S;cv.height=S;var u
  else{ctx.lineWidth=10*u;ctx.strokeStyle="#ff9933";ctx.beginPath();ctx.arc(cx,cy,S/2-8*u,Math.PI,Math.PI*2);ctx.stroke();
   ctx.strokeStyle="#138808";ctx.beginPath();ctx.arc(cx,cy,S/2-8*u,0,Math.PI);ctx.stroke()}
  if($("#dpTextOn").checked){var txt=($("#dpText").value||"").trim()||"Happy Republic Day";
-  ctx.font="900 "+44*u+"px system-ui,sans-serif";ctx.textAlign="center";
-  var tw=ctx.measureText(txt).width,pad=30*u,bw=Math.min(S-40*u,tw+pad*2),bh=76*u,bx=(S-bw)/2,by=S-bh-30*u;
+  /* layout-fix-v3: shrink DP text to fit the pill, never squeeze/overflow */
+  var dsz=44*u;
+  while(dsz>22*u){ctx.font="900 "+dsz+"px system-ui,sans-serif";
+   if(ctx.measureText(txt).width<=S-150*u)break;dsz-=2*u}
+  ctx.font="900 "+dsz+"px system-ui,sans-serif";ctx.textAlign="center";
+  var tw=ctx.measureText(txt).width,pad=30*u,bw=Math.min(S-40*u,tw+pad*2),bh=dsz+34*u,bx=(S-bw)/2,by=S-bh-30*u;
   ctx.fillStyle="rgba(11,30,58,.82)";ctx.beginPath();
-  if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,38*u);else ctx.rect(bx,by,bw,bh);ctx.fill();
-  ctx.fillStyle="#ffffff";ctx.fillText(txt,S/2,by+bh/2+16*u,S-90*u)}
+  if(ctx.roundRect)ctx.roundRect(bx,by,bw,bh,bh/2);else ctx.rect(bx,by,bw,bh);ctx.fill();
+  ctx.fillStyle="#ffffff";ctx.fillText(txt,S/2,by+bh/2+dsz*.36)}
 }
 function drawDp(){drawDpTo($("#dpCanvas"),640)}
 $("#dpPhoto").addEventListener("change",function(e){loadImg(e.target.files[0],function(img){dp.img=img;dp.ox=0;dp.oy=0;drawDp()})});
