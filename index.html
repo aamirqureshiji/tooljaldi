@@ -813,6 +813,17 @@
   @keyframes aiPulse{50%{opacity:.25}}
   @media (prefers-reduced-motion: reduce){.ai-wrap .rec-dot{animation:none}}
   @media (max-width:520px){.ai-wrap .beforeafter{grid-template-columns:1fr}.ai-wrap .scorebar{grid-template-columns:minmax(70px,100px) 1fr 44px}}
+
+  .rd-banner{position:relative;display:flex;gap:14px;align-items:center;margin:18px 0 6px;padding:16px 44px 16px 18px;border-radius:18px;text-decoration:none;color:#14213d;background:linear-gradient(100deg,#fff3e0 0%,#ffffff 48%,#e6f6ec 100%);border:2px solid transparent;background-clip:padding-box;box-shadow:0 6px 22px rgba(20,33,61,.14);overflow:hidden}
+  .rd-banner::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,#f4932c 0 33%,#f5f5f5 33% 66%,#1a9e4b 66% 100%)}
+  .rd-banner:hover{transform:translateY(-1px)}
+  .rd-flag{font-size:40px;line-height:1;flex:none}
+  .rd-text{flex:1;min-width:0}
+  .rd-text b{display:block;font-size:clamp(17px,3.4vw,22px);line-height:1.25}
+  .rd-text span{display:block;margin-top:3px;font-size:14.5px;color:#3d4a63;line-height:1.45}
+  .rd-cta{flex:none;background:#14213d;color:#fff;font-weight:800;padding:11px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+  .rd-close{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(20,33,61,.08);color:#14213d;font-size:17px;line-height:1;cursor:pointer}
+  @media(max-width:560px){.rd-banner{padding:15px 40px 15px 14px;gap:10px}.rd-flag{font-size:30px}.rd-cta{display:none}}
 </style>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zwdkiaq3jn");</script>
 </head>
@@ -852,6 +863,12 @@
   <div class="ticker" aria-hidden="true"><span class="ticker-track" id="tickerTrack"></span></div>
 
   <main class="wrap">
+    <a class="rd-banner" id="rdBanner" href="events/republic-day/">
+      <span class="rd-flag" aria-hidden="true">🇮🇳</span>
+      <span class="rd-text"><b id="rdTitle">Republic Day Card Maker</b><span id="rdSub">Write your name, make a greeting card &amp; tricolour DP, send it on WhatsApp — free, no sign-up.</span></span>
+      <span class="rd-cta" id="rdCta">Make my card →</span>
+      <button class="rd-close" id="rdClose" type="button" aria-label="Dismiss">×</button>
+    </a>
     <section id="installPanel" class="install-panel" aria-label="Install ToolJaldi"><h3>📲 Add ToolJaldi to your home screen</h3><p>ToolJaldi opens like an app from your home screen — full screen, one tap away. (This single-file site cannot ship a true installable PWA package, so use your browser's Add to Home Screen — it works the same for daily use.)</p><p><strong>Android (Chrome):</strong></p><ol><li>Tap the ⋮ menu (top right)</li><li>Tap “Add to Home screen” / “Install app”</li><li>Tap “Add” — ToolJaldi icon appears on your home screen</li></ol><p><strong>iPhone (Safari):</strong></p><ol><li>Tap the Share button (square with arrow)</li><li>Scroll and tap “Add to Home Screen”</li><li>Tap “Add” — done</li></ol></section>
     <section id="favSection" style="display:none"><h2 class="section-head" id="favHead">⭐ Your favourites</h2><div class="fav-grid" id="favGrid"></div></section>
     <section id="recentSection" style="display:none"><h2 class="section-head" id="recentHead">🕘 Recently used</h2><div class="fav-grid" id="recentGrid"></div></section>
@@ -16836,6 +16853,17 @@ function applyLang(){
   var ib=$("#installBtn");if(ib)ib.textContent=u.install;
   $$(".lang-opt").forEach(function(b){var on=b.getAttribute("data-lang")===tjLang;b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on)});
   document.documentElement.lang=tjLang==="hi"?"hi":"en";
+  var rdB=$("#rdBanner");
+  if(rdB){
+    if(tjStore("tj_rd_dismissed"))rdB.style.display="none";
+    var hi2=tjLang==="hi";
+    var rt=$("#rdTitle"),rs=$("#rdSub"),rc=$("#rdCta");
+    if(rt)rt.textContent=hi2?"🇮🇳 Republic Day Card Maker":"🇮🇳 Republic Day Card Maker";
+    if(rs)rs.textContent=hi2?"Naam likho, greeting card aur tricolour DP banao, WhatsApp par bhejo — bilkul free, no sign-up.":"Write your name, make a greeting card & tricolour DP, send it on WhatsApp — free, no sign-up.";
+    if(rc)rc.textContent=hi2?"Card banao →":"Make my card →";
+    var rx=$("#rdClose");
+    if(rx&&!rx.dataset.bound){rx.dataset.bound="1";rx.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();tjStore("tj_rd_dismissed",1);rdB.style.display="none"})}
+  }
   renderGrid();
   if(typeof currentTool!=="undefined"&&currentTool&&typeof renderToolHelp==="function"){
     var ct=toolById(currentTool);
