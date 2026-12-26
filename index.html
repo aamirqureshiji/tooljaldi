@@ -197,6 +197,11 @@
   .btn.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--line)}
   .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
   .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .tj-fb{margin-top:22px}.tj-fb h3{margin:0 0 4px;font-size:19px}.tj-fb-stars{display:flex;gap:6px;margin:10px 0 4px}"
+".tj-fb-star{font-size:34px;line-height:1;background:none;border:0;padding:4px 2px;color:var(--muted);opacity:.45;min-height:48px;min-width:44px}"
+".tj-fb-star.on{opacity:1;color:#f5a623}.tj-fb textarea{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;"
+"background:var(--bg);color:inherit;padding:12px 14px;font-size:15px;margin-top:10px;resize:vertical}"
+".tj-fb .msg{margin-top:12px}
   .hint{font-size:13.5px;color:var(--muted);font-weight:550;line-height:1.5;margin-top:10px}
   .msg{border-radius:12px;padding:12px 16px;font-weight:700;font-size:14.5px;margin-top:14px;display:none;line-height:1.5;word-break:break-word}
   .msg.show{display:block}
@@ -950,6 +955,7 @@
   <div class="tool-actions" id="toolActions"></div>
   <div id="toolHelp"></div>
   <div id="toolBody"></div>
+  <div id="toolFeedback"></div>
   <section class="related">
     <h3>More free tools on ToolJaldi</h3>
     <div class="related-grid" id="relatedGrid"></div>
@@ -1643,6 +1649,7 @@ function showTool(t){
   document.title=t.name+" — ToolJaldi";
   if(typeof tjOnToolOpen==="function")tjOnToolOpen(t);
   if(typeof renderToolHelp==="function")renderToolHelp(t);
+  if(typeof renderToolFeedback==="function")renderToolFeedback(t);
   var body=$("#toolBody");body.innerHTML="";
   var libs=toolLibs(t);
   if(libs.length){
@@ -1664,6 +1671,79 @@ function showTool(t){
   bindCards($("#relatedGrid"));
   if(typeof syncStars==="function")syncStars();
   window.scrollTo(0,0);
+}
+
+
+/* ===== Rating + private feedback (shared, one per tool view) =====
+   No public comments, no invented aggregate ratings. The user's own
+   rating is remembered on their device only (localStorage tj_ratings).
+   Feedback goes privately to Amir via the site's published contact
+   channel (LinkedIn, same as contact/ page): text is copied and his
+   profile opens so the user can paste and send. No new personal
+   number/email is published here. */
+function tjFbText(hi,en){return (typeof tjLang!=="undefined"&&tjLang==="hi")?hi:en}
+function renderToolFeedback(t){
+  var box=$("#toolFeedback");if(!box||!t)return;
+  var ratings=tjStore("tj_ratings")||{};
+  var mine=ratings[t.id]||0;
+  var stars="";
+  for(var i=1;i<=5;i++){
+    stars+='<button type="button" class="tj-fb-star'+(i<=mine?" on":"")+'" data-star="'+i+'" aria-label="'+i+' star" aria-pressed="'+(i<=mine)+'">★</button>';
+  }
+  box.innerHTML='<div class="panel tj-fb">'
+    +'<h3>'+tjFbText("⭐ Ye tool kaisa laga?","⭐ How was this tool?")+'</h3>'
+    +'<p class="hint" style="margin-top:0">'+tjFbText(
+      "Star do aur chaaho to ek line likh do — kya kaam kiya, kya sudhar chahiye. Feedback sirf Amir ko jayega, public nahi hoga.",
+      "Give it a star rating and, if you like, one line — what worked, what should improve. Feedback goes only to Amir, never public.")+'</p>'
+    +'<div class="tj-fb-stars" role="group" aria-label="Rating">'+stars+'</div>'
+    +'<div class="hint tj-fb-saved" aria-live="polite">'+(mine?tjFbText("Aapki rating: "+mine+"/5 (is phone par saved)","Your rating: "+mine+"/5 (saved on this device)"):"")+'</div>'
+    +'<textarea class="tj-fb-text" rows="2" maxlength="500" placeholder="'+tjFbText(
+      "Feedback likho (optional) — jaise: photo compress ho gaya, quality achhi hai / ye button kaam nahi kiya…",
+      "Write feedback (optional) — e.g. photo compressed well / this button did not work…")+'"></textarea>'
+    +'<div class="btnrow"><button type="button" class="btn accent tj-fb-send">'
+    +tjFbText("Feedback bhejo","Send feedback")+'</button></div>'
+    +'<div class="msg tj-fb-msg" role="alert"></div>'
+    +'</div>';
+  var picked=mine;
+  $$(".tj-fb-star",box).forEach(function(b){
+    b.addEventListener("click",function(){
+      picked=parseInt(b.getAttribute("data-star"),10)||0;
+      var r=tjStore("tj_ratings")||{};r[t.id]=picked;tjStore("tj_ratings",r);
+      $$(".tj-fb-star",box).forEach(function(x){
+        var on=parseInt(x.getAttribute("data-star"),10)<=picked;
+        x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false");
+      });
+      var sv=$(".tj-fb-saved",box);
+      if(sv)sv.textContent=tjFbText("Aapki rating: "+picked+"/5 (is phone par saved)","Your rating: "+picked+"/5 (saved on this device)");
+    });
+  });
+  var send=$(".tj-fb-send",box);
+  send.addEventListener("click",function(){
+    var text=($(".tj-fb-text",box).value||"").trim();
+    var msg=$(".tj-fb-msg",box);
+    if(!picked&&!text){
+      msg.textContent=tjFbText("Pehle star do ya kuch likho, phir bhejo.","Please give a star rating or write something first.");
+      msg.className="msg tj-fb-msg show err";return;
+    }
+    var body="ToolJaldi feedback — "+t.name+(picked?" — Rating: "+picked+"/5":"")
+      +(text?"\n"+text:"")+"\nTool: https://aamirqureshiji.github.io/tooljaldi/?tool="+t.id;
+    function done(){
+      msg.textContent=tjFbText(
+        "Feedback copy ho gaya ✅ Ab LinkedIn khulega — wahan Amir ko message me paste karke bhej do. Dhanyavaad!",
+        "Feedback copied ✅ LinkedIn will open — paste it in a message to Amir and send. Thank you!");
+      msg.className="msg tj-fb-msg show ok";
+      window.open("https://www.linkedin.com/in/aamirqureshiji/","_blank","noopener");
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(body).then(done).catch(function(){
+        msg.textContent=body;msg.className="msg tj-fb-msg show";
+      });
+    }else{
+      var ta=document.createElement("textarea");ta.value=body;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy")}catch(e){}
+      document.body.removeChild(ta);done();
+    }
+  });
 }
 
 /* shared snippets */
@@ -17494,6 +17574,7 @@ function applyLang(){
   var ib=$("#installBtn");if(ib)ib.textContent=u.install;
   $$(".lang-opt").forEach(function(b){var on=b.getAttribute("data-lang")===tjLang;b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on)});
   document.documentElement.lang=tjLang==="hi"?"hi":"en";
+  if(typeof currentTool!=="undefined"&&currentTool&&typeof renderToolFeedback==="function"){var _ft=TOOLS.filter(function(x){return x.id===currentTool})[0];if(_ft&&$("#toolView").classList.contains("show"))renderToolFeedback(_ft)}
   var rdB=$("#rdBanner");
   if(rdB){
     if(tjStore("tj_rd_dismissed"))rdB.style.display="none";
