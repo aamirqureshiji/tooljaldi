@@ -19186,7 +19186,7 @@ var PACK_TOOLS=[
 {id:"namedatephoto",name:"Name + Date on Photo Maker",hi:"Photo Par Naam + Date Likho",cat:"formphoto",catLabel:"📝 FormPhoto India",tile:"#38b6d3",icon:"camera",isNew:true,desc:"Photo ke neeche naam aur date ki strip lagao — Kerala PSC, TNPSC aur sarkari forms ke liye, exact KB ke saath download.",keys:"name date on photo kerala psc tnpsc photo par naam date likhe photo name date strip"},
 {id:"declaration",name:"Handwritten Declaration Resizer (IBPS)",hi:"Declaration Resize Karo",cat:"formphoto",catLabel:"📝 FormPhoto India",tile:"#7c6cf0",icon:"signature",isNew:true,desc:"IBPS handwritten declaration ko 800×400 px, 50–100 KB me resize karo — minimum KB ke saath taaki form accept kare.",keys:"ibps declaration resize handwritten declaration 800x400 50kb bank form declaration upload"},
 {id:"photosheet",name:"Form Photo Sheet (8 Copies)",hi:"Photo Sheet — 8 Copy Ek Page Par",cat:"formphoto",catLabel:"📝 FormPhoto India",tile:"#7c6cf0",icon:"sheet",isNew:true,desc:"Repeat one photo into an A4 sheet — 4, 8 or 12 passport-size copies with cut lines. Download the sheet as a JPG.",keys:"photo sheet passport size copies print a4 studio photo 8 copy"},
-{id:"gulfcv",name:"Gulf CV Builder (Photo + Visa Status)",hi:"Gulf CV Banao Photo Ke Saath",cat:"gulfcv",catLabel:"🧳 Gulf Job CV",tile:"#38b6d3",icon:"resume",isNew:true,desc:"Professional Gulf CV in a clean 2-page format — centred header, summary, experience with dates, education and skills table. Optional photo, PDF download.",keys:"gulf cv uae dubai resume photo visa status nationality job cv maker biodata"},
+{id:"gulfcv",name:"Gulf CV Builder (Photo + Visa Status)",hi:"Gulf CV Banao Photo Ke Saath",cat:"gulfcv",catLabel:"🧳 Gulf Job CV",tile:"#38b6d3",icon:"resume",isNew:true,desc:"Professional Gulf CV with 5 formats — Professional, Modern, Sidebar, ATS Plain (job portals) and Gulf Photo. Same data, switch design anytime, optional photo, A4 PDF download.",keys:"gulf cv uae dubai resume photo visa status nationality job cv maker biodata"},
 {id:"coverletter",name:"Gulf Cover Letter Maker",hi:"Cover Letter Banao",cat:"gulfcv",catLabel:"🧳 Gulf Job CV",tile:"#ffd23f",icon:"invoice",isNew:true,desc:"Type the job, company and your experience — get a polite Gulf-style cover letter ready to copy or download.",keys:"cover letter job application uae gulf letter likho naukri"},
 {id:"salaryexpect",name:"Salary Expectation Calculator",hi:"Kitni Salary Maangu?",cat:"gulfcv",catLabel:"🧳 Gulf Job CV",tile:"#7ed491",icon:"gratuity",isNew:true,desc:"From your current salary, experience and city, get a sensible expected-salary range to quote in interviews — with the reasoning.",keys:"salary expectation expected kitni maangu hike interview uae dubai"},
 {id:"jobtracker",name:"Job Application Tracker",hi:"Job Application Tracker",cat:"gulfcv",catLabel:"🧳 Gulf Job CV",tile:"#ff6b4a",icon:"list",isNew:true,desc:"Keep every job application in one list — company, role, date, status. Saved on your phone, no sign-up.",keys:"job tracker application naukri list status applied interview follow up"},
@@ -19783,7 +19783,16 @@ BUILDERS.gulfcv=function(body){
   body.innerHTML=panel('<div class="cols"><div>'
     +'<div class="btnrow" style="margin-bottom:6px"><button class="btn accent" id="cvSample" style="flex:1">\uD83D\uDCC4 Sample bhar ke dekho</button>'
     +'<button class="btn secondary" id="cvClear" style="flex:1">Khali karo (Clear)</button></div>'
-    +'<p class="hint">Professional 2-page format \u2014 centred naam, summary, experience (title left, date right), education aur skills table. Sample data fictional hai; apna data bharo, preview saath-saath banega.</p>'
+    +'<p class="hint">Pehle CV format chuno, phir data bharo \u2014 format badalne par data nahi udega. Sample data fictional hai.</p>'
+    +'<div class="field"><label class="flabel">CV Format / Design chuno</label>'
+    +'<div id="cvFmts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">'
+    +'<button type="button" class="btn accent" data-fmt="pro" style="min-height:52px">1. Professional<br><small>Classic \u00B7 default</small></button>'
+    +'<button type="button" class="btn secondary" data-fmt="modern" style="min-height:52px">2. Modern<br><small>Colour header band</small></button>'
+    +'<button type="button" class="btn secondary" data-fmt="sidebar" style="min-height:52px">3. Sidebar<br><small>Two-column design</small></button>'
+    +'<button type="button" class="btn secondary" data-fmt="ats" style="min-height:52px">4. ATS Plain<br><small>Job portals ke liye best</small></button>'
+    +'<button type="button" class="btn secondary" data-fmt="gulf" style="min-height:52px">5. Gulf Photo<br><small>Photo + personal details</small></button>'
+    +'</div></div>'
+    +'<p class="hint" id="cvFmtHint">Professional: saaf classic format, har jagah chalega. Tip: Naukrigulf/Bayt/LinkedIn jaise online portals par <b>ATS Plain</b> bhejo (machine asani se padhti hai); HR ko seedha email/WhatsApp karna ho to <b>Modern / Sidebar / Gulf Photo</b> zyada achha dikhega.</p>'
     +dropHTML("cv","Photo add karo (optional)","Bina photo ke bhi CV bilkul sahi lagega \u2014 professional format me photo zaroori nahi","image/*")
     +'<div class="field-grid">'
     +tf("cvName","Full name",SAMPLE.name)
@@ -19862,41 +19871,139 @@ BUILDERS.gulfcv=function(body){
   function secHead(t){
     return '<div style="margin:20px 0 10px;border-bottom:1.5px solid #17202b;padding-bottom:4px;font-weight:800;letter-spacing:2.5px;font-size:13.5px">'+t+'</div>';
   }
-  function render(){
-    var name=(val("cvName")||"Your Name").toUpperCase();
-    var contact=[val("cvPhone"),val("cvEmail"),val("cvLoc")].filter(Boolean).join(" | ");
+  var cvFmt="pro";
+  function cvData(){
+    var certs=val("cvCerts").split("\n").map(function(s){return s.trim()}).filter(Boolean);
     var natLine=[val("cvNat"),val("cvLang")].filter(Boolean).join(" \u00B7 ");
     if(val("cvVisa"))natLine+=(natLine?" \u00B7 ":"")+val("cvVisa");
-    var photoHTML=photo?'<img src="'+photo.url+'" alt="CV photo" style="position:absolute;top:20px;right:20px;width:74px;height:92px;object-fit:cover;border:1px solid #ccc">':"";
-    var certs=val("cvCerts").split("\n").map(function(s){return s.trim()}).filter(Boolean);
-    $("#cvPrev",body).innerHTML='<div style="position:relative;background:#fff;color:#17202b;border:2px solid var(--line);border-radius:8px;padding:30px 34px;font-family:Georgia,\'Times New Roman\',serif;font-size:14px;line-height:1.55">'
-      +photoHTML
-      +'<div style="text-align:center;padding:0 '+(photo?"70px":"0")+'">'
-      +'<div style="font-size:23px;font-weight:700;letter-spacing:1.5px;line-height:1.25">'+esc(name)+'</div>'
-      +(val("cvTitle")?'<div style="font-size:14.5px;margin-top:4px">'+esc(val("cvTitle"))+'</div>':"")
-      +(contact?'<div style="font-size:13px;margin-top:5px">'+esc(contact)+'</div>':"")
-      +(val("cvLinkedin")?'<div style="font-size:13px">LinkedIn: '+esc(val("cvLinkedin"))+'</div>':"")
-      +(natLine?'<div style="font-size:13px">'+esc(natLine)+'</div>':"")
-      +(val("cvLicence")?'<div style="font-size:13px">'+esc(val("cvLicence"))+'</div>':"")
-      +'</div>'
-      +(val("cvSummary")?secHead("PROFESSIONAL SUMMARY")+'<p style="margin:0;text-align:justify">'+esc(val("cvSummary"))+'</p>':"")
-      +(exp.length?secHead("PROFESSIONAL EXPERIENCE")+exp.map(function(e){
-          var comp=[e.company,e.loc].filter(function(s){return s&&s.trim()}).join(", ");
-          return '<div style="margin-bottom:14px">'
-            +'<div style="display:flex;justify-content:space-between;gap:14px;align-items:baseline"><b>'+esc(e.role)+'</b><span style="white-space:nowrap;font-size:13px">'+esc(e.dates)+'</span></div>'
-            +(comp?'<div style="font-style:italic">'+esc(comp)+'</div>':"")
-            +'<ul style="margin:5px 0 0;padding-left:20px">'+e.points.split("\n").map(function(s){return s.trim()}).filter(Boolean).map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ul></div>';
-        }).join(""):"")
-      +(edu.length?secHead("EDUCATION")+edu.map(function(e){
-          return '<div style="margin-bottom:8px"><b>'+esc(e.deg)+'</b>'+(e.inst?'<br>'+esc(e.inst):"")+'</div>';
-        }).join(""):"")
-      +(skills.length?secHead("SKILLS &amp; TECHNICAL COMPETENCIES")
-        +'<table style="border-collapse:collapse;width:100%">'+skills.map(function(e){
-          return '<tr><td style="vertical-align:top;padding:3px 14px 3px 0;font-weight:700;white-space:nowrap">'+esc(e.label)+'</td><td style="vertical-align:top;padding:3px 0">'+esc(e.detail)+'</td></tr>';
-        }).join("")+'</table>':"")
-      +(certs.length?secHead("CERTIFICATIONS")+'<ul style="margin:0;padding-left:20px">'+certs.map(function(c){return "<li>"+esc(c)+"</li>"}).join("")+'</ul>':"")
-      +'<div style="text-align:center;margin-top:26px;font-size:10.5px;letter-spacing:3px;color:#555">'+esc(name+(val("cvLoc")?" \u00B7 "+val("cvLoc").toUpperCase():""))+'</div>'
-      +'</div><p class="hint" style="margin-top:10px">Live preview \u2014 PDF isi format me banega (A4, 1\u20132 page). Sample data hai to pehle apna bhar lo.</p>';
+    return {name:(val("cvName")||"Your Name"),nameUp:(val("cvName")||"Your Name").toUpperCase(),
+      title:val("cvTitle"),phone:val("cvPhone"),email:val("cvEmail"),loc:val("cvLoc"),
+      linkedin:val("cvLinkedin"),nat:val("cvNat"),lang:val("cvLang"),licence:val("cvLicence"),
+      visa:val("cvVisa"),summary:val("cvSummary"),certs:certs,natLine:natLine,
+      contact:[val("cvPhone"),val("cvEmail"),val("cvLoc")].filter(Boolean).join(" | ")};
+  }
+  function expHTML(d,accent){
+    if(!exp.length)return "";
+    return exp.map(function(e){
+      var comp=[e.company,e.loc].filter(function(s){return s&&s.trim()}).join(", ");
+      return '<div style="margin-bottom:14px">'
+        +'<div style="display:flex;justify-content:space-between;gap:14px;align-items:baseline"><b>'+esc(e.role)+'</b><span style="white-space:nowrap;font-size:13px'+(accent?";color:"+accent+";font-weight:700":"")+'">'+esc(e.dates)+'</span></div>'
+        +(comp?'<div style="font-style:italic">'+esc(comp)+'</div>':"")
+        +'<ul style="margin:5px 0 0;padding-left:20px">'+e.points.split("\n").map(function(s){return s.trim()}).filter(Boolean).map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ul></div>';
+    }).join("");
+  }
+  function eduHTML(){
+    return edu.map(function(e){return '<div style="margin-bottom:8px"><b>'+esc(e.deg)+'</b>'+(e.inst?'<br>'+esc(e.inst):"")+'</div>'}).join("");
+  }
+  function skillsTableHTML(){
+    return '<table style="border-collapse:collapse;width:100%">'+skills.map(function(e){
+      return '<tr><td style="vertical-align:top;padding:3px 14px 3px 0;font-weight:700;white-space:nowrap">'+esc(e.label)+'</td><td style="vertical-align:top;padding:3px 0">'+esc(e.detail)+'</td></tr>';
+    }).join("")+'</table>';
+  }
+  function certsHTML(d){
+    return '<ul style="margin:0;padding-left:20px">'+d.certs.map(function(c){return "<li>"+esc(c)+"</li>"}).join("")+'</ul>';
+  }
+  function render(){
+    var d=cvData(),html="";
+    var foot='<div style="text-align:center;margin-top:26px;font-size:10.5px;letter-spacing:3px;color:#555">'+esc(d.nameUp+(d.loc?" \u00B7 "+d.loc.toUpperCase():""))+'</div>';
+    if(cvFmt==="modern"){
+      var mh=function(t){return '<div style="margin:20px 0 10px;color:#0e7490;font-weight:800;letter-spacing:2px;font-size:13px;border-bottom:2px solid #22d3ee;padding-bottom:4px">'+t+'</div>'};
+      html='<div style="background:#fff;color:#17202b;border:2px solid var(--line);border-radius:8px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55">'
+        +'<div style="background:linear-gradient(120deg,#0f2a43,#0e7490);color:#fff;padding:26px 30px;display:flex;gap:18px;align-items:center">'
+        +(photo?'<img src="'+photo.url+'" alt="CV photo" style="width:84px;height:104px;object-fit:cover;border-radius:10px;border:2px solid #22d3ee;flex:none">':"")
+        +'<div><div style="font-size:25px;font-weight:800;line-height:1.2">'+esc(d.name)+'</div>'
+        +(d.title?'<div style="color:#a5f3fc;font-size:14.5px;margin-top:3px">'+esc(d.title)+'</div>':"")
+        +(d.contact?'<div style="font-size:12.5px;margin-top:7px">'+esc(d.contact)+'</div>':"")
+        +(d.linkedin?'<div style="font-size:12.5px">LinkedIn: '+esc(d.linkedin)+'</div>':"")
+        +(d.natLine?'<div style="font-size:12.5px">'+esc(d.natLine)+'</div>':"")
+        +(d.licence?'<div style="font-size:12.5px">'+esc(d.licence)+'</div>':"")
+        +'</div></div><div style="padding:6px 30px 28px">'
+        +(d.summary?mh("PROFESSIONAL SUMMARY")+'<p style="margin:0;text-align:justify">'+esc(d.summary)+'</p>':"")
+        +(exp.length?mh("PROFESSIONAL EXPERIENCE")+expHTML(d,"#0e7490"):"")
+        +(edu.length?mh("EDUCATION")+eduHTML():"")
+        +(skills.length?mh("SKILLS &amp; TECHNICAL COMPETENCIES")+skillsTableHTML():"")
+        +(d.certs.length?mh("CERTIFICATIONS")+certsHTML(d):"")
+        +foot+'</div></div>';
+    }else if(cvFmt==="sidebar"){
+      var sh=function(t){return '<div style="margin:18px 0 8px;color:#22d3ee;font-weight:800;letter-spacing:1.8px;font-size:12px;border-bottom:1px solid #33506e;padding-bottom:4px">'+t+'</div>'};
+      var mh2=function(t){return '<div style="margin:18px 0 10px;color:#0f2a43;font-weight:800;letter-spacing:2px;font-size:13px;border-bottom:2px solid #0e7490;padding-bottom:4px">'+t+'</div>'};
+      var sideLine=function(s){return s?'<div style="font-size:12.5px;margin:3px 0;word-break:break-word">'+esc(s)+'</div>':""};
+      html='<div style="background:#fff;color:#17202b;border:2px solid var(--line);border-radius:8px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;display:flex;align-items:stretch">'
+        +'<div style="background:#0f2a43;color:#e8f2f8;width:34%;flex:none;padding:24px 18px">'
+        +(photo?'<img src="'+photo.url+'" alt="CV photo" style="width:100%;max-width:130px;height:150px;object-fit:cover;border-radius:10px;border:2px solid #22d3ee;display:block;margin-bottom:14px">':"")
+        +sh("CONTACT")+sideLine(d.phone)+sideLine(d.email)+sideLine(d.loc)+(d.linkedin?sideLine("LinkedIn: "+d.linkedin):"")
+        +((d.nat||d.visa||d.lang||d.licence)?sh("PERSONAL")+sideLine(d.nat)+sideLine(d.visa)+sideLine(d.lang)+sideLine(d.licence):"")
+        +(skills.length?sh("SKILLS")+skills.map(function(e){return '<div style="margin-bottom:9px"><b style="font-size:12.5px;color:#fff">'+esc(e.label)+'</b><div style="font-size:12px">'+esc(e.detail)+'</div></div>'}).join(""):"")
+        +(edu.length?sh("EDUCATION")+edu.map(function(e){return '<div style="margin-bottom:9px"><b style="font-size:12.5px;color:#fff">'+esc(e.deg)+'</b>'+(e.inst?'<div style="font-size:12px">'+esc(e.inst)+'</div>':"")+'</div>'}).join(""):"")
+        +(d.certs.length?sh("CERTIFICATIONS")+d.certs.map(function(c){return sideLine("- "+c)}).join(""):"")
+        +'</div>'
+        +'<div style="flex:1;padding:26px 26px 28px;min-width:0">'
+        +'<div style="font-size:25px;font-weight:800;color:#0f2a43;line-height:1.2">'+esc(d.name)+'</div>'
+        +(d.title?'<div style="color:#0e7490;font-size:14.5px;font-weight:700;margin-top:3px">'+esc(d.title)+'</div>':"")
+        +(d.summary?mh2("PROFESSIONAL SUMMARY")+'<p style="margin:0;text-align:justify">'+esc(d.summary)+'</p>':"")
+        +(exp.length?mh2("PROFESSIONAL EXPERIENCE")+expHTML(d,"#0e7490"):"")
+        +foot+'</div></div>';
+    }else if(cvFmt==="ats"){
+      var ah=function(t){return '<div style="margin:18px 0 8px;font-weight:700;font-size:14px;letter-spacing:1px">'+t+'</div>'};
+      html='<div style="background:#fff;color:#111;border:2px solid var(--line);border-radius:8px;padding:30px 34px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55">'
+        +'<div style="font-size:22px;font-weight:700">'+esc(d.name)+'</div>'
+        +(d.title?'<div>'+esc(d.title)+'</div>':"")
+        +(d.contact?'<div>'+esc(d.contact)+'</div>':"")
+        +(d.linkedin?'<div>LinkedIn: '+esc(d.linkedin)+'</div>':"")
+        +(d.natLine?'<div>'+esc(d.natLine)+'</div>':"")
+        +(d.licence?'<div>'+esc(d.licence)+'</div>':"")
+        +(d.summary?ah("PROFESSIONAL SUMMARY")+'<p style="margin:0">'+esc(d.summary)+'</p>':"")
+        +(exp.length?ah("PROFESSIONAL EXPERIENCE")+exp.map(function(e){
+            var comp=[e.company,e.loc].filter(function(s){return s&&s.trim()}).join(", ");
+            return '<div style="margin-bottom:12px"><b>'+esc(e.role)+'</b>'+(e.dates?' - '+esc(e.dates):"")
+              +(comp?'<br>'+esc(comp):"")
+              +'<ul style="margin:4px 0 0;padding-left:20px">'+e.points.split("\n").map(function(s){return s.trim()}).filter(Boolean).map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ul></div>';
+          }).join(""):"")
+        +(edu.length?ah("EDUCATION")+eduHTML():"")
+        +(skills.length?ah("SKILLS")+skills.map(function(e){return '<div><b>'+esc(e.label)+':</b> '+esc(e.detail)+'</div>'}).join(""):"")
+        +(d.certs.length?ah("CERTIFICATIONS")+certsHTML(d):"")
+        +'</div>';
+    }else if(cvFmt==="gulf"){
+      var gh=function(t){return '<div style="margin:20px 0 10px;background:#0f2a43;color:#fff;font-weight:800;letter-spacing:2px;font-size:13px;padding:6px 12px;border-radius:4px">'+t+'</div>'};
+      var prow=function(k,v){return v?'<tr><td style="padding:4px 14px 4px 0;font-weight:700;white-space:nowrap;vertical-align:top">'+k+'</td><td style="padding:4px 0;vertical-align:top">'+esc(v)+'</td></tr>':""};
+      html='<div style="background:#fff;color:#17202b;border:2px solid var(--line);border-radius:8px;padding:28px 32px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55">'
+        +'<div style="display:flex;gap:20px;align-items:flex-start;border-bottom:3px solid #0e7490;padding-bottom:16px">'
+        +(photo?'<img src="'+photo.url+'" alt="CV photo" style="width:104px;height:130px;object-fit:cover;border:2px solid #0f2a43;flex:none">'
+               :'<div style="width:104px;height:130px;flex:none;border:2px dashed #94a3b8;color:#64748b;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:6px">Photo<br>(optional)</div>')
+        +'<div style="min-width:0"><div style="font-size:24px;font-weight:800;color:#0f2a43;line-height:1.2">'+esc(d.nameUp)+'</div>'
+        +(d.title?'<div style="color:#0e7490;font-weight:700;margin-top:3px">'+esc(d.title)+'</div>':"")
+        +'<table style="border-collapse:collapse;margin-top:10px;font-size:13px">'
+        +prow("Phone / WhatsApp",d.phone)+prow("Email",d.email)+prow("Location",d.loc)
+        +prow("LinkedIn",d.linkedin)+prow("Nationality",d.nat)+prow("Visa Status",d.visa)
+        +prow("Languages",d.lang)+prow("Driving Licence",d.licence)
+        +'</table></div></div>'
+        +(d.summary?gh("PROFESSIONAL SUMMARY")+'<p style="margin:0;text-align:justify">'+esc(d.summary)+'</p>':"")
+        +(exp.length?gh("PROFESSIONAL EXPERIENCE")+expHTML(d,"#0e7490"):"")
+        +(edu.length?gh("EDUCATION")+eduHTML():"")
+        +(skills.length?gh("SKILLS &amp; TECHNICAL COMPETENCIES")+skillsTableHTML():"")
+        +(d.certs.length?gh("CERTIFICATIONS")+certsHTML(d):"")
+        +foot+'</div>';
+    }else{
+      var photoHTML=photo?'<img src="'+photo.url+'" alt="CV photo" style="position:absolute;top:20px;right:20px;width:74px;height:92px;object-fit:cover;border:1px solid #ccc">':"";
+      html='<div style="position:relative;background:#fff;color:#17202b;border:2px solid var(--line);border-radius:8px;padding:30px 34px;font-family:Georgia,\'Times New Roman\',serif;font-size:14px;line-height:1.55">'
+        +photoHTML
+        +'<div style="text-align:center;padding:0 '+(photo?"70px":"0")+'">'
+        +'<div style="font-size:23px;font-weight:700;letter-spacing:1.5px;line-height:1.25">'+esc(d.nameUp)+'</div>'
+        +(d.title?'<div style="font-size:14.5px;margin-top:4px">'+esc(d.title)+'</div>':"")
+        +(d.contact?'<div style="font-size:13px;margin-top:5px">'+esc(d.contact)+'</div>':"")
+        +(d.linkedin?'<div style="font-size:13px">LinkedIn: '+esc(d.linkedin)+'</div>':"")
+        +(d.natLine?'<div style="font-size:13px">'+esc(d.natLine)+'</div>':"")
+        +(d.licence?'<div style="font-size:13px">'+esc(d.licence)+'</div>':"")
+        +'</div>'
+        +(d.summary?secHead("PROFESSIONAL SUMMARY")+'<p style="margin:0;text-align:justify">'+esc(d.summary)+'</p>':"")
+        +(exp.length?secHead("PROFESSIONAL EXPERIENCE")+expHTML(d,""):"")
+        +(edu.length?secHead("EDUCATION")+eduHTML():"")
+        +(skills.length?secHead("SKILLS &amp; TECHNICAL COMPETENCIES")+skillsTableHTML():"")
+        +(d.certs.length?secHead("CERTIFICATIONS")+certsHTML(d):"")
+        +foot+'</div>';
+    }
+    var fmtName={pro:"Professional",modern:"Modern",sidebar:"Sidebar",ats:"ATS Plain",gulf:"Gulf Photo"}[cvFmt];
+    $("#cvPrev",body).innerHTML=html+'<p class="hint" style="margin-top:10px">Live preview ('+fmtName+' format) \u2014 PDF isi format me banega (A4, 1\u20132 page). Sample data hai to pehle apna bhar lo.</p>';
   }
   function fillAll(d){
     setVal("cvName",d.name);setVal("cvTitle",d.headline);setVal("cvPhone",d.phone);
@@ -19917,117 +20024,231 @@ BUILDERS.gulfcv=function(body){
   $("#cvAddEdu",body).addEventListener("click",function(){edu.push({deg:"",inst:""});renderEduForm();render()});
   $("#cvAddSkill",body).addEventListener("click",function(){skills.push({label:"",detail:""});renderSkillForm();render()});
   pkOn(body,["cvName","cvTitle","cvPhone","cvEmail","cvLoc","cvLinkedin","cvNat","cvLang","cvLicence","cvVisa","cvSummary","cvCerts"],render);
+  $$("#cvFmts [data-fmt]",body).forEach(function(b){b.addEventListener("click",function(){
+    cvFmt=b.getAttribute("data-fmt");
+    $$("#cvFmts [data-fmt]",body).forEach(function(x){x.className="btn "+(x===b?"accent":"secondary")});
+    var hints={pro:"Professional: saaf classic format, har jagah chalega.",
+      modern:"Modern: colour header band wala stylish format \u2014 HR ko email/WhatsApp karne ke liye badhiya.",
+      sidebar:"Sidebar: two-column design, contact/skills side me \u2014 direct email/WhatsApp ke liye badhiya.",
+      ats:"ATS Plain: bilkul simple, photo/table nahi \u2014 Naukrigulf, Bayt, LinkedIn jaise online portals ke liye sabse safe, machine asani se padhti hai.",
+      gulf:"Gulf Photo: photo aur personal details (nationality, visa, licence) upar saaf dikhte hain \u2014 Gulf employers ko ye pasand aata hai."};
+    var fh=$("#cvFmtHint",body);if(fh)fh.innerHTML=hints[cvFmt]+" Tip: portal par ATS Plain, HR ko seedha bhejna ho to Modern/Sidebar/Gulf Photo.";
+    render();toast("Format: "+b.textContent.split("\n")[0].trim());
+  })});
   renderExpForm();renderEduForm();renderSkillForm();render();
   $("#cvDl",body).addEventListener("click",function(){
     if(typeof PDFLib==="undefined"){showMsg("cvMsg","PDF library load nahi hui \u2014 ek baar internet check karke phir try karo. Details page par safe hain.");return}
     hideMsg("cvMsg");
+    var d=cvData(),fmt=cvFmt;
     PDFLib.PDFDocument.create().then(function(doc){
-      return Promise.all([doc.embedFont(PDFLib.StandardFonts.TimesRoman),doc.embedFont(PDFLib.StandardFonts.TimesRomanBold),doc.embedFont(PDFLib.StandardFonts.TimesRomanItalic)])
+      var serif=(fmt==="pro");
+      return Promise.all([
+        doc.embedFont(serif?PDFLib.StandardFonts.TimesRoman:PDFLib.StandardFonts.Helvetica),
+        doc.embedFont(serif?PDFLib.StandardFonts.TimesRomanBold:PDFLib.StandardFonts.HelveticaBold),
+        doc.embedFont(serif?PDFLib.StandardFonts.TimesRomanItalic:PDFLib.StandardFonts.HelveticaOblique)])
       .then(function(fonts){
         var font=fonts[0],bold=fonts[1],italic=fonts[2];
-        var W=595,H=842,M=56,y=H-52;
-        var ink=PDFLib.rgb(0.09,0.13,0.17),grey=PDFLib.rgb(0.35,0.38,0.42);
+        var W=595,H=842,M=56;
+        var ink=PDFLib.rgb(0.09,0.13,0.17),grey=PDFLib.rgb(0.35,0.38,0.42),
+            navy=PDFLib.rgb(0.06,0.16,0.26),teal=PDFLib.rgb(0.05,0.45,0.56),
+            cyan=PDFLib.rgb(0.13,0.83,0.93),white=PDFLib.rgb(1,1,1),
+            sideTxt=PDFLib.rgb(0.91,0.95,0.97);
         var pages=[];
         function clean(s){return String(s||"").replace(/\u2013|\u2014/g,"-").replace(/\u00B7/g,"-").replace(/[^\x20-\x7E]/g,"").trim()}
-        function newPage(){var p=doc.addPage([W,H]);pages.push(p);y=H-52;return p}
-        var page=newPage();
-        function need(h){if(y-h<64)page=newPage()}
+        function getPage(i){
+          while(pages.length<=i){var p=doc.addPage([W,H]);pages.push(p);
+            if(fmt==="sidebar")p.drawRectangle({x:0,y:0,width:185,height:H,color:navy});
+          }
+          return pages[i];
+        }
+        function Col(x,w,top){return{x:x,w:w,pi:0,y:top||(H-52)}}
+        function need(c,h){if(c.y-h<64){c.pi++;c.y=H-52;getPage(c.pi)}}
         function wrap(s,f,size,maxW){
           var words=clean(s).split(/\s+/).filter(Boolean),lines=[],line="";
           words.forEach(function(wd){var t=line?line+" "+wd:wd;
             if(f.widthOfTextAtSize(t,size)>maxW&&line){lines.push(line);line=wd}else line=t});
           if(line)lines.push(line);return lines.length?lines:[""];
         }
-        function text(s,f,size,x,maxW,lh,color){
-          wrap(s,f,size,maxW||(W-2*M)).forEach(function(l){need(lh||size+4.5);
-            page.drawText(l,{x:x||M,y:y,size:size,font:f,color:color||ink});y-=(lh||size+4.5)});
+        function text(c,s,f,size,lh,color,dx){
+          wrap(s,f,size,c.w-(dx||0)).forEach(function(l){need(c,lh||size+4.5);
+            getPage(c.pi).drawText(l,{x:c.x+(dx||0),y:c.y,size:size,font:f,color:color||ink});c.y-=(lh||size+4.5)});
         }
-        function centered(s,f,size,lh,color,pad){
-          wrap(s,f,size,W-2*M-(pad||0)).forEach(function(l){need(lh||size+4.5);
+        function centered(c,s,f,size,lh,color,pad){
+          wrap(s,f,size,c.w-(pad||0)).forEach(function(l){need(c,lh||size+4.5);
             var w=f.widthOfTextAtSize(l,size);
-            page.drawText(l,{x:(W-w)/2,y:y,size:size,font:f,color:color||ink});y-=(lh||size+4.5)});
+            getPage(c.pi).drawText(l,{x:c.x+(c.w-w)/2,y:c.y,size:size,font:f,color:color||ink});c.y-=(lh||size+4.5)});
         }
-        function head(s){
-          y-=14;need(34);
-          var spaced=s.split("").join(" ");
-          page.drawText(spaced,{x:M,y:y,size:11.5,font:bold,color:ink});y-=7;
-          page.drawLine({start:{x:M,y:y},end:{x:W-M,y:y},thickness:1.1,color:ink});y-=18;
+        function head(c,s){
+          c.y-=14;need(c,36);
+          if(fmt==="modern"||fmt==="sidebar"){
+            getPage(c.pi).drawText(s,{x:c.x,y:c.y,size:11.5,font:bold,color:fmt==="sidebar"&&c.x<100?cyan:teal});c.y-=7;
+            getPage(c.pi).drawLine({start:{x:c.x,y:c.y},end:{x:c.x+c.w,y:c.y},thickness:1.4,color:fmt==="sidebar"&&c.x<100?PDFLib.rgb(0.2,0.31,0.43):cyan});c.y-=18;
+          }else if(fmt==="gulf"){
+            c.y+=5;
+            getPage(c.pi).drawRectangle({x:c.x,y:c.y-6,width:c.w,height:22,color:navy});
+            getPage(c.pi).drawText(s,{x:c.x+10,y:c.y,size:11.5,font:bold,color:white});c.y-=30;
+          }else if(fmt==="ats"){
+            getPage(c.pi).drawText(s,{x:c.x,y:c.y,size:12,font:bold,color:ink});c.y-=18;
+          }else{
+            getPage(c.pi).drawText(s.split("").join(" "),{x:c.x,y:c.y,size:11.5,font:bold,color:ink});c.y-=7;
+            getPage(c.pi).drawLine({start:{x:c.x,y:c.y},end:{x:c.x+c.w,y:c.y},thickness:1.1,color:ink});c.y-=18;
+          }
         }
-        var name=(val("cvName")||"Your Name").toUpperCase();
-        var pad=photo?170:0;
-        centered(name,bold,20,25,ink,pad);
-        if(val("cvTitle"))centered(val("cvTitle"),font,12.5,17,ink,pad);
-        var contact=[val("cvPhone"),val("cvEmail"),val("cvLoc")].filter(Boolean).join("  |  ");
-        if(contact)centered(contact,font,11,15,ink,pad);
-        if(val("cvLinkedin"))centered("LinkedIn: "+val("cvLinkedin"),font,11,15,ink,pad);
-        var natLine=[val("cvNat"),val("cvLang")].filter(Boolean).join("  -  ");
-        if(val("cvVisa"))natLine+=(natLine?"  -  ":"")+val("cvVisa");
-        if(natLine)centered(natLine,font,11,15,ink,pad);
-        if(val("cvLicence"))centered(val("cvLicence"),font,11,15,ink,pad);
-        function finish(photoImg){
-          if(photoImg)pages[0].drawImage(photoImg,{x:W-M-82,y:H-52-102+20,width:82,height:102});
-          if(val("cvSummary")){head("PROFESSIONAL SUMMARY");text(val("cvSummary"),font,11.5,M,W-2*M,15.5)}
-          if(exp.length){
-            head("PROFESSIONAL EXPERIENCE");
-            exp.forEach(function(e){
-              need(46);
-              var dates=clean(e.dates),dw=dates?font.widthOfTextAtSize(dates,11):0;
-              wrap(e.role,bold,12,W-2*M-(dw?dw+16:0)).forEach(function(l,i){
-                need(16);
-                page.drawText(l,{x:M,y:y,size:12,font:bold,color:ink});
-                if(i===0&&dates)page.drawText(dates,{x:W-M-dw,y:y,size:11,font:font,color:ink});
-                y-=16;
-              });
-              var comp=[e.company,e.loc].filter(function(s){return s&&s.trim()}).join(", ");
-              if(comp)text(comp,italic,11.5,M,W-2*M,15);
-              e.points.split("\n").map(function(s){return s.trim()}).filter(Boolean).forEach(function(p){
-                var lines=wrap(p,font,11.5,W-2*M-18);
-                lines.forEach(function(l,i){need(15.5);
-                  if(i===0)page.drawText("-",{x:M+4,y:y,size:11.5,font:font,color:ink});
-                  page.drawText(l,{x:M+18,y:y,size:11.5,font:font,color:ink});y-=15.5});
-              });
-              y-=8;
+        function expBlock(c){
+          exp.forEach(function(e){
+            need(c,46);
+            var dates=clean(e.dates),dw=(dates&&fmt!=="ats")?font.widthOfTextAtSize(dates,11):0;
+            var roleTxt=fmt==="ats"?(e.role+(e.dates?" - "+e.dates:"")):e.role;
+            wrap(roleTxt,bold,12,c.w-(dw?dw+16:0)).forEach(function(l,i){
+              need(c,16);
+              getPage(c.pi).drawText(l,{x:c.x,y:c.y,size:12,font:bold,color:ink});
+              if(i===0&&dw)getPage(c.pi).drawText(dates,{x:c.x+c.w-dw,y:c.y,size:11,font:font,color:(fmt==="modern"||fmt==="sidebar"||fmt==="gulf")?teal:ink});
+              c.y-=16;
             });
-          }
-          if(edu.length){
-            head("EDUCATION");
-            edu.forEach(function(e){need(32);text(e.deg,bold,11.5,M,W-2*M,15);
-              if(e.inst)text(e.inst,font,11.5,M,W-2*M,15);y-=5});
-          }
-          if(skills.length){
-            head("SKILLS & TECHNICAL COMPETENCIES");
-            skills.forEach(function(e){
-              var lines=wrap(e.detail,font,11.5,W-2*M-150);
-              need(Math.max(15.5,lines.length*15.5));
-              page.drawText(clean(e.label).slice(0,26),{x:M,y:y,size:11,font:bold,color:ink});
-              lines.forEach(function(l){need(15.5);
-                page.drawText(l,{x:M+150,y:y,size:11.5,font:font,color:ink});y-=15.5});
-              y-=2;
+            var comp=[e.company,e.loc].filter(function(s){return s&&s.trim()}).join(", ");
+            if(comp)text(c,comp,italic,11.5,15);
+            e.points.split("\n").map(function(s){return s.trim()}).filter(Boolean).forEach(function(p){
+              wrap(p,font,11.5,c.w-18).forEach(function(l,i){need(c,15.5);
+                if(i===0)getPage(c.pi).drawText("-",{x:c.x+4,y:c.y,size:11.5,font:font,color:ink});
+                getPage(c.pi).drawText(l,{x:c.x+18,y:c.y,size:11.5,font:font,color:ink});c.y-=15.5});
             });
-          }
-          var certs=val("cvCerts").split("\n").map(function(s){return s.trim()}).filter(Boolean);
-          if(certs.length){
-            head("CERTIFICATIONS");
-            certs.forEach(function(c){text("-  "+c,font,11.5,M+4,W-2*M-4,15.5)});
-          }
-          var foot=clean(name+(val("cvLoc")?"  -  "+val("cvLoc").toUpperCase():"")).split("").join(" ");
-          pages.forEach(function(p){
-            var w=font.widthOfTextAtSize(foot,8);
-            if(w<W-2*M)p.drawText(foot,{x:(W-w)/2,y:36,size:8,font:font,color:grey});
+            c.y-=8;
           });
+        }
+        function eduBlock(c,color){
+          edu.forEach(function(e){need(c,32);text(c,e.deg,bold,11.5,15,color);
+            if(e.inst)text(c,e.inst,font,11.5,15,color);c.y-=5});
+        }
+        function skillsBlock(c){
+          if(fmt==="ats"){
+            skills.forEach(function(e){text(c,e.label+": "+e.detail,font,11.5,15.5)});
+            return;
+          }
+          skills.forEach(function(e){
+            var lines=wrap(e.detail,font,11.5,c.w-150);
+            need(c,Math.max(15.5,lines.length*15.5));
+            getPage(c.pi).drawText(clean(e.label).slice(0,26),{x:c.x,y:c.y,size:11,font:bold,color:ink});
+            lines.forEach(function(l){need(c,15.5);
+              getPage(c.pi).drawText(l,{x:c.x+150,y:c.y,size:11.5,font:font,color:ink});c.y-=15.5});
+            c.y-=2;
+          });
+        }
+        function certsBlock(c,color){
+          d.certs.forEach(function(cert){text(c,"-  "+cert,font,11.5,15.5,color)});
+        }
+        function mainSections(c,skipEduSkillsCerts){
+          if(d.summary){head(c,"PROFESSIONAL SUMMARY");text(c,d.summary,font,11.5,15.5)}
+          if(exp.length){head(c,"PROFESSIONAL EXPERIENCE");expBlock(c)}
+          if(!skipEduSkillsCerts){
+            if(edu.length){head(c,"EDUCATION");eduBlock(c)}
+            if(skills.length){head(c,fmt==="ats"?"SKILLS":"SKILLS & TECHNICAL COMPETENCIES");skillsBlock(c)}
+            if(d.certs.length){head(c,"CERTIFICATIONS");certsBlock(c)}
+          }
+        }
+        function finish(photoImg){
+          getPage(0);
+          if(fmt==="sidebar"){
+            var side=Col(24,140,H-52),main=Col(210,W-210-42,H-52);
+            if(photoImg){getPage(0).drawImage(photoImg,{x:24,y:H-52-150,width:120,height:150});side.y=H-52-166}
+            head(side,"CONTACT");
+            [d.phone,d.email,d.loc,d.linkedin?("LinkedIn: "+d.linkedin):""].filter(Boolean)
+              .forEach(function(s){text(side,s,font,10.5,14,sideTxt)});
+            if(d.nat||d.visa||d.lang||d.licence){head(side,"PERSONAL");
+              [d.nat,d.visa,d.lang,d.licence].filter(Boolean).forEach(function(s){text(side,s,font,10.5,14,sideTxt)})}
+            if(skills.length){head(side,"SKILLS");
+              skills.forEach(function(e){text(side,e.label,bold,10.5,14,white);text(side,e.detail,font,10,13,sideTxt);side.y-=6})}
+            if(edu.length){head(side,"EDUCATION");
+              edu.forEach(function(e){text(side,e.deg,bold,10.5,14,white);
+                if(e.inst)text(side,e.inst,font,10,13,sideTxt);side.y-=6})}
+            if(d.certs.length){head(side,"CERTIFICATIONS");certsBlock(side,sideTxt)}
+            text(main,d.name,bold,22,27,navy);
+            if(d.title)text(main,d.title,bold,12.5,17,teal);
+            mainSections(main,true);
+          }else if(fmt==="modern"){
+            var c=Col(M,W-2*M,H-52);
+            var bandH=photoImg?150:132;
+            getPage(0).drawRectangle({x:0,y:H-bandH,width:W,height:bandH,color:navy});
+            getPage(0).drawRectangle({x:0,y:H-bandH-4,width:W,height:4,color:cyan});
+            var hx=M,hw=W-2*M;
+            if(photoImg){getPage(0).drawImage(photoImg,{x:M,y:H-bandH+18,width:92,height:114});hx=M+112;hw=W-hx-M}
+            var hc=Col(hx,hw,H-44);
+            text(hc,d.name,bold,21,26,white);
+            if(d.title)text(hc,d.title,font,12.5,17,PDFLib.rgb(0.65,0.95,0.99));
+            if(d.contact)text(hc,d.contact,font,10.5,14,white);
+            if(d.linkedin)text(hc,"LinkedIn: "+d.linkedin,font,10.5,14,white);
+            if(d.natLine)text(hc,d.natLine,font,10.5,14,white);
+            if(d.licence)text(hc,d.licence,font,10.5,14,white);
+            c.y=H-bandH-26;
+            mainSections(c,false);
+          }else if(fmt==="gulf"){
+            var c2=Col(M,W-2*M,H-52);
+            var topY=c2.y;
+            if(photoImg)getPage(0).drawImage(photoImg,{x:M,y:topY-130,width:104,height:130});
+            else{
+              getPage(0).drawRectangle({x:M,y:topY-130,width:104,height:130,borderColor:grey,borderWidth:1.2});
+              getPage(0).drawText("Photo",{x:M+34,y:topY-62,size:11,font:font,color:grey});
+              getPage(0).drawText("(optional)",{x:M+26,y:topY-78,size:9,font:font,color:grey});
+            }
+            var ic=Col(M+124,W-2*M-124,topY);
+            text(ic,d.nameUp,bold,19,24,navy);
+            if(d.title)text(ic,d.title,bold,12.5,17,teal);
+            ic.y-=4;
+            [["Phone / WhatsApp",d.phone],["Email",d.email],["Location",d.loc],["LinkedIn",d.linkedin],
+             ["Nationality",d.nat],["Visa Status",d.visa],["Languages",d.lang],["Driving Licence",d.licence]]
+            .forEach(function(r){
+              if(!r[1])return;
+              need(ic,15);
+              getPage(ic.pi).drawText(r[0],{x:ic.x,y:ic.y,size:10.5,font:bold,color:ink});
+              var lines=wrap(r[1],font,10.5,ic.w-118);
+              lines.forEach(function(l,i){if(i>0)need(ic,14);
+                getPage(ic.pi).drawText(l,{x:ic.x+118,y:ic.y,size:10.5,font:font,color:ink});ic.y-=14});
+            });
+            c2.y=Math.min(topY-140,ic.y-2);
+            getPage(0).drawLine({start:{x:M,y:c2.y+8},end:{x:W-M,y:c2.y+8},thickness:2.2,color:teal});
+            mainSections(c2,false);
+          }else if(fmt==="ats"){
+            var c3=Col(M,W-2*M,H-52);
+            text(c3,d.name,bold,20,25,ink);
+            if(d.title)text(c3,d.title,font,12,16);
+            if(d.contact)text(c3,d.contact,font,11,15);
+            if(d.linkedin)text(c3,"LinkedIn: "+d.linkedin,font,11,15);
+            if(d.natLine)text(c3,d.natLine,font,11,15);
+            if(d.licence)text(c3,d.licence,font,11,15);
+            mainSections(c3,false);
+          }else{
+            var c4=Col(M,W-2*M,H-52);
+            var pad=photoImg?170:0;
+            centered(c4,d.nameUp,bold,20,25,ink,pad);
+            if(d.title)centered(c4,d.title,font,12.5,17,ink,pad);
+            var contact=[d.phone,d.email,d.loc].filter(Boolean).join("  |  ");
+            if(contact)centered(c4,contact,font,11,15,ink,pad);
+            if(d.linkedin)centered(c4,"LinkedIn: "+d.linkedin,font,11,15,ink,pad);
+            if(d.natLine)centered(c4,d.natLine,font,11,15,ink,pad);
+            if(d.licence)centered(c4,d.licence,font,11,15,ink,pad);
+            if(photoImg)getPage(0).drawImage(photoImg,{x:W-M-82,y:H-52-102+20,width:82,height:102});
+            mainSections(c4,false);
+          }
+          if(fmt!=="ats"){
+            var foot=clean(d.nameUp+(d.loc?"  -  "+d.loc.toUpperCase():"")).split("").join(" ");
+            pages.forEach(function(p){
+              var w=font.widthOfTextAtSize(foot,8);
+              if(w<W-2*M)p.drawText(foot,{x:(fmt==="sidebar"?(210+(W-210-42-w)/2):(W-w)/2),y:36,size:8,font:font,color:grey});
+            });
+          }
           return doc.save();
         }
-        if(photo){
-          var c=pkDrawTo(photo.img,328,408,"cover",false);
-          return canvasBlob(c,"image/jpeg",0.9).then(function(b){return b.arrayBuffer()})
+        if(photo&&fmt!=="ats"){
+          var dims={pro:[328,408],modern:[368,456],sidebar:[480,600],gulf:[416,520]}[fmt]||[328,408];
+          var cv=pkDrawTo(photo.img,dims[0],dims[1],"cover",false);
+          return canvasBlob(cv,"image/jpeg",0.9).then(function(b){return b.arrayBuffer()})
             .then(function(buf){return doc.embedJpg(buf)}).then(finish);
         }
         return finish(null);
       });
     }).then(function(bytes){
       downloadBlob(new Blob([bytes],{type:"application/pdf"}),
-        (val("cvName")||"gulf-cv").replace(/\(sample\)/i,"").trim().replace(/\s+/g,"-").toLowerCase()+"-cv.pdf");
-      toast("CV PDF downloaded");
+        (val("cvName")||"gulf-cv").replace(/\(sample\)/i,"").trim().replace(/\s+/g,"-").toLowerCase()+"-cv-"+fmt+".pdf");
+      toast("CV PDF downloaded ("+fmt+" format)");
     }).catch(function(){showMsg("cvMsg","PDF is browser me nahi ban paya. Chrome try karo, ya preview ka screenshot le lo.")});
   });
 };
@@ -21281,7 +21502,7 @@ examage:{hi:["Apni date of birth dalo.","Notice me di gayi cutoff date dalo.","M
 formcheck:{hi:["Exam chuno — SSC, UPSC, Bank ya Railway.","Jo documents taiyaar hain unpar tick karo.","Printable checklist download karke documents ke saath rakho.","SSC list me 10 documents hain — 10/10 tick matlab form ke liye pura taiyaar."],en:["Pick the exam — SSC, UPSC, Bank or Railway.","Tick the documents you have ready.","Download the printable checklist and keep it with your documents.","The SSC list has 10 documents — 10/10 ticked means fully ready."]},
 thumbprint:{hi:["Safed kagaz par baayein angoothe ka nishan lagakar photo lo.","Size preset chuno ya px/KB khud likho.","Resize dabao — saaf black-and-white thumb impression download hoga.","Common size: 240×240 px, 45 KB ke neeche."],en:["Take a left-thumb impression on white paper and photograph it.","Pick a size preset or type px/KB yourself.","Tap Resize — download a clear black-and-white impression.","Common size: 240×240 px, under 45 KB."]},
 photosheet:{hi:["Ek saaf photo choose karo.","Copies chuno — 8 sabse common hai.","Sheet banao aur JPG download karke print karwao.","8 passport-size copies ek A4 page par, cut lines ke saath."],en:["Choose one clear photo.","Pick copies — 8 is most common.","Make the sheet, download the JPG and get it printed.","8 passport-size copies on one A4 page with cut lines."]},
-gulfcv:{hi:["Sample bhar ke dekho dabao — professional format turant dikhega (sample data fictional hai).","Apna naam, headline, contact, summary bharo; har job ke bullet points ek line me ek likho.","+ Add job / education / skill se rows badhao; photo optional hai.","Download CV (PDF) dabao — A4 PDF taiyaar, WhatsApp par HR ko bhejo."],en:["Tap Sample to see the professional format instantly (sample data is fictional).","Fill your name, headline, contact and summary; one bullet point per line for each job.","Use + Add job / education / skill for more rows; photo is optional.","Tap Download CV (PDF) — A4 PDF ready to WhatsApp to HR."]},
+gulfcv:{hi:["Upar se CV format chuno — Professional, Modern, Sidebar, ATS Plain ya Gulf Photo. Format badalne par data nahi udega.","Sample bhar ke dekho dabao — format turant dikhega (sample data fictional hai). Apna naam, headline, contact, summary bharo; har job ke bullet points ek line me ek likho.","+ Add job / education / skill se rows badhao; photo optional hai (ATS Plain me photo nahi aata).","Naukrigulf/Bayt/LinkedIn portal par ATS Plain bhejo; HR ko email/WhatsApp karna ho to Modern/Sidebar/Gulf Photo. Phir Download CV (PDF) dabao."],en:["Pick a CV format at the top — Professional, Modern, Sidebar, ATS Plain or Gulf Photo. Switching format keeps your data.","Tap Sample to see the format instantly (sample data is fictional). Fill your name, headline, contact and summary; one bullet point per line for each job.","Use + Add job / education / skill for more rows; photo is optional (ATS Plain has no photo).","Use ATS Plain for Naukrigulf/Bayt/LinkedIn portals; Modern/Sidebar/Gulf Photo for direct email/WhatsApp to HR. Then tap Download CV (PDF)."]},
 coverletter:{hi:["Job, company aur experience bharo.","Letter khud ban jayega — padh kar check karo.","Copy karo ya .txt download karke CV ke saath bhejo.","4 saal experience + Facilities Coordinator role = taiyaar professional letter."],en:["Fill job, company and experience.","The letter writes itself — read it once.","Copy it or download .txt and send with your CV.","4 years experience + Facilities Coordinator role = ready professional letter."]},
 salaryexpect:{hi:["Abhi ki salary aur experience likho.","Job ka sheher aur change type chuno.","Range milegi — interview me wahi range bolo.","Salary AED 5,000, 4 saal experience, Dubai → AED 5,750–6,750, target AED 6,200."],en:["Enter current salary and experience.","Pick the job city and change type.","You get a range — quote that range in the interview.","Salary AED 5,000, 4 yrs experience, Dubai → AED 5,750–6,750, target AED 6,200."]},
 jobtracker:{hi:["Company, role aur date likhkar Add dabao.","Interview ho to status badal do.","7 din reply na aaye to tool follow-up yaad dilayega.","Har application ek list me — bhoolne ka chance khatm."],en:["Type company, role, date and tap Add.","Update the status when you get an interview.","No reply in 7 days? The tool reminds you to follow up.","Every application in one list — nothing forgotten."]},
