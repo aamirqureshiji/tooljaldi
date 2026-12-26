@@ -1677,10 +1677,8 @@ function showTool(t){
 /* ===== Rating + private feedback (shared, one per tool view) =====
    No public comments, no invented aggregate ratings. The user's own
    rating is remembered on their device only (localStorage tj_ratings).
-   Feedback goes privately to Amir via the site's published contact
-   channel (LinkedIn, same as contact/ page): text is copied and his
-   profile opens so the user can paste and send. No new personal
-   number/email is published here. */
+   Feedback goes privately to Amir on WhatsApp (one-tap wa.me link,
+   number made public with his explicit approval 2026-12-26). */
 function tjFbText(hi,en){return (typeof tjLang!=="undefined"&&tjLang==="hi")?hi:en}
 function renderToolFeedback(t){
   var box=$("#toolFeedback");if(!box||!t)return;
@@ -1693,15 +1691,15 @@ function renderToolFeedback(t){
   box.innerHTML='<div class="panel tj-fb">'
     +'<h3>'+tjFbText("⭐ Ye tool kaisa laga?","⭐ How was this tool?")+'</h3>'
     +'<p class="hint" style="margin-top:0">'+tjFbText(
-      "Star do aur chaaho to ek line likh do — kya kaam kiya, kya sudhar chahiye. Feedback sirf Amir ko jayega, public nahi hoga.",
-      "Give it a star rating and, if you like, one line — what worked, what should improve. Feedback goes only to Amir, never public.")+'</p>'
+      "Star do aur chaaho to ek line likh do — kya kaam kiya, kya sudhar chahiye. Feedback WhatsApp par sirf Amir ko jayega, public nahi hoga.",
+      "Give it a star rating and, if you like, one line — what worked, what should improve. Feedback goes to Amir on WhatsApp only, never public.")+'</p>'
     +'<div class="tj-fb-stars" role="group" aria-label="Rating">'+stars+'</div>'
     +'<div class="hint tj-fb-saved" aria-live="polite">'+(mine?tjFbText("Aapki rating: "+mine+"/5 (is phone par saved)","Your rating: "+mine+"/5 (saved on this device)"):"")+'</div>'
     +'<textarea class="tj-fb-text" rows="2" maxlength="500" placeholder="'+tjFbText(
       "Feedback likho (optional) — jaise: photo compress ho gaya, quality achhi hai / ye button kaam nahi kiya…",
       "Write feedback (optional) — e.g. photo compressed well / this button did not work…")+'"></textarea>'
     +'<div class="btnrow"><button type="button" class="btn accent tj-fb-send">'
-    +tjFbText("Feedback bhejo","Send feedback")+'</button></div>'
+    +tjFbText("💬 WhatsApp par feedback bhejo","💬 Send feedback on WhatsApp")+'</button></div>'
     +'<div class="msg tj-fb-msg" role="alert"></div>'
     +'</div>';
   var picked=mine;
@@ -1725,24 +1723,13 @@ function renderToolFeedback(t){
       msg.textContent=tjFbText("Pehle star do ya kuch likho, phir bhejo.","Please give a star rating or write something first.");
       msg.className="msg tj-fb-msg show err";return;
     }
-    var body="ToolJaldi feedback — "+t.name+(picked?" — Rating: "+picked+"/5":"")
+    var body="ToolJaldi feedback \u2014 "+t.name+(picked?" \u2014 Rating: "+picked+"/5":"")
       +(text?"\n"+text:"")+"\nTool: https://aamirqureshiji.github.io/tooljaldi/?tool="+t.id;
-    function done(){
-      msg.textContent=tjFbText(
-        "Feedback copy ho gaya ✅ Ab LinkedIn khulega — wahan Amir ko message me paste karke bhej do. Dhanyavaad!",
-        "Feedback copied ✅ LinkedIn will open — paste it in a message to Amir and send. Thank you!");
-      msg.className="msg tj-fb-msg show ok";
-      window.open("https://www.linkedin.com/in/aamirqureshiji/","_blank","noopener");
-    }
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(body).then(done).catch(function(){
-        msg.textContent=body;msg.className="msg tj-fb-msg show";
-      });
-    }else{
-      var ta=document.createElement("textarea");ta.value=body;document.body.appendChild(ta);
-      ta.select();try{document.execCommand("copy")}catch(e){}
-      document.body.removeChild(ta);done();
-    }
+    msg.textContent=tjFbText(
+      "WhatsApp khul raha hai \u2705 Wahan bas Send dabana hai. Dhanyavaad!",
+      "Opening WhatsApp \u2705 Just tap Send there. Thank you!");
+    msg.className="msg tj-fb-msg show ok";
+    window.open("https://wa.me/971543973735?text="+encodeURIComponent(body),"_blank","noopener");
   });
 }
 
