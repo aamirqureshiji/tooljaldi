@@ -342,6 +342,11 @@
   .page-tile.deleted{opacity:.45;border-style:dashed;box-shadow:none}
   .page-tile.deleted b{text-decoration:line-through}
   .page-tile-actions{display:flex;gap:6px;margin-top:9px}
+  .rt-tile{cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+  .rt-thumb{display:flex;align-items:center;justify-content:center;width:100%;min-height:120px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .rt-canvas{max-width:100%;height:auto;display:block}
+  .rt-loading{color:#666;font-size:12px;font-weight:650;padding:18px 6px;text-align:center}
+  .rt-rot{font-weight:800}
   /* ---------- Document builders (invoice & resume) ---------- */
   .doc-layout{display:grid;grid-template-columns:1.02fr .98fr;gap:28px;align-items:start}
   @media(max-width:900px){.doc-layout{grid-template-columns:1fr}}
@@ -1182,7 +1187,7 @@ var TOOLS=[
   desc:"Extract pages by range — like 1-3, 5, 8- — into one PDF, or split into a separate PDF for each range.",
   keys:"split pdf extract pages separate pdf page range remove pages"},
  {id:"rotatepdf",name:"Rotate PDF",cat:"pdf",catLabel:"PDF",tile:"#ffd23f",icon:"rotate",
-  desc:"Rotate all pages or just selected ones by 90° or 180° — perfect for sideways scans. No quality loss.",
+  desc:"Rotate all pages or just selected ones by 90° or 180° — with a live page preview, tap a page to rotate only that page. Perfect for sideways scans, no quality loss.",
   keys:"rotate pdf turn pages sideways scan orientation fix"},
  {id:"organizepdf",name:"Organize PDF",cat:"pdf",catLabel:"PDF",tile:"#7c6cf0",icon:"organize",
   desc:"Reorder pages and delete the ones you do not need, then save a clean new PDF. Page sizes and orientation shown for every page.",
@@ -4496,11 +4501,82 @@ BUILDERS.rotatepdf=function(body){
     +'<div id="rtResult" style="margin-top:16px"></div>'
     +'<p class="hint">Rotation is added to each page’s existing rotation, so sideways scans come out upright without losing quality.</p>'
     +'</div></div>'
+    +'<div id="rtPreviewWrap" style="display:none;margin-top:22px">'
+    +'<label class="flabel" style="margin:0">Page preview — tap a page to rotate only that page</label>'
+    +'<p class="hint" id="rtPreviewNote" style="margin:8px 0 12px"></p>'
+    +'<div class="page-tiles" id="rtPreview"></div></div>'
   );
   var state={file:null,bytes:null,pages:0},rtQueue=[];
+  var rtPdf=null,rtPageRot={},rtPreviewToken=0,rtPreviewReady=false;
+  var RT_PREVIEW_MAX=20;
+  function rtSpecSet(){
+    var spec=$("#rtPages",body).value.trim();
+    if(!spec)return null;
+    try{return parsePageRanges(spec,state.pages)}catch(e){return null}
+  }
+  function rtExtraFor(i){
+    if(Object.prototype.hasOwnProperty.call(rtPageRot,i))return rtPageRot[i];
+    var set=rtSpecSet();
+    if(set&&set.indexOf(i)<0)return 0;
+    return angle;
+  }
+  async function rtPaintTile(tile,i,token){
+    var extra=rtExtraFor(i);
+    var rotEl=tile.querySelector(".rt-rot");
+    if(rotEl)rotEl.textContent=extra?("↻ "+extra+"°"):"No rotation";
+    var thumb=tile.querySelector(".rt-thumb");
+    try{
+      var page=await rtPdf.getPage(i+1);
+      if(token!==rtPreviewToken)return;
+      var totalRot=(((page.rotate||0)+extra)%360+360)%360;
+      var vp1=page.getViewport({scale:1,rotation:totalRot});
+      var scale=Math.min(1,260/Math.max(1,vp1.width));
+      var vp=page.getViewport({scale:scale,rotation:totalRot});
+      var c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(vp.width));c.height=Math.max(1,Math.round(vp.height));
+      c.className="rt-canvas";
+      var ctx=c.getContext("2d");
+      ctx.fillStyle="#ffffff";ctx.fillRect(0,0,c.width,c.height);
+      await page.render({canvasContext:ctx,viewport:vp}).promise;
+      if(token!==rtPreviewToken)return;
+      thumb.innerHTML="";thumb.appendChild(c);
+    }catch(e){
+      if(token===rtPreviewToken)thumb.innerHTML='<span class="rt-loading">Preview nahi ban paya — rotation phir bhi chalega</span>';
+    }
+  }
+  async function rtRenderPreview(){
+    var token=++rtPreviewToken;
+    var wrap=$("#rtPreviewWrap",body),grid=$("#rtPreview",body),note=$("#rtPreviewNote",body);
+    if(!rtPdf||!state.bytes){
+      wrap.style.display="none";grid.innerHTML="";rtPreviewReady=false;return;
+    }
+    wrap.style.display="";rtPreviewReady=true;
+    var total=state.pages,show=Math.min(total,RT_PREVIEW_MAX);
+    note.textContent=(rtQueue.length>1
+        ?"Preview shows the first file only — in bulk, the same angle/pages setting applies to every file. "
+        :"")
+      +"Preview shows how pages will look after rotation. Tap a page to turn only that page by 90°."
+      +(total>show?" Showing first "+show+" of "+total+" pages so your phone stays fast — rotation still applies to all selected pages.":"");
+    grid.innerHTML="";
+    for(var i=0;i<show;i++){
+      if(token!==rtPreviewToken)return;
+      var tile=document.createElement("button");
+      tile.type="button";tile.className="page-tile rt-tile";
+      tile.setAttribute("data-rt-page",String(i));
+      tile.setAttribute("aria-label","Page "+(i+1)+" preview. Tap to rotate only this page by 90 degrees");
+      tile.innerHTML='<span class="page-tile-num">Page '+(i+1)+'</span>'
+        +'<span class="rt-thumb"><span class="rt-loading">Loading…</span></span>'
+        +'<span class="rt-rot"></span>';
+      grid.appendChild(tile);
+      await rtPaintTile(tile,i,token);
+      await tick();
+    }
+  }
   var angle=90;
   bindDropzone(body,"rtDz","rtFile",async function(files){
     rtQueue=files;
+    rtPageRot={};rtPdf=null;rtPreviewReady=false;rtPreviewToken++;
+    $("#rtPreviewWrap",body).style.display="none";$("#rtPreview",body).innerHTML="";
     hideMsg("rtMsg");$("#rtResult",body).innerHTML="";
     if(pdfLibMissing()){showMsg("rtMsg",PDF_LIB_MSG);return}
     try{
@@ -4512,8 +4588,11 @@ BUILDERS.rotatepdf=function(body){
         +'<span class="file-meta"><b>'+esc(files[0].name)+'</b><span>'
         +state.pages+" page"+(state.pages===1?"":"s")+" · "+fmtBytes(files[0].size)+'</span></span></div></div>';
       $("#rtRotate",body).disabled=false;
+      try{ if(!pdfJsMissing())rtPdf=await openPdfJs(bytes); }catch(e2){ rtPdf=null; }
+      rtRenderPreview();
     }catch(e){
-      state={file:null,bytes:null,pages:0};
+      state={file:null,bytes:null,pages:0};rtPdf=null;rtPreviewReady=false;rtPreviewToken++;
+      $("#rtPreviewWrap",body).style.display="none";$("#rtPreview",body).innerHTML="";
       $("#rtInfo",body).innerHTML="";
       $("#rtRotate",body).disabled=true;
       showMsg("rtMsg",pdfErrorText(e,files[0].name));
@@ -4523,23 +4602,52 @@ BUILDERS.rotatepdf=function(body){
     var b=e.target.closest("[data-angle]");if(!b)return;
     angle=parseInt(b.getAttribute("data-angle"),10);
     $$("[data-angle]",body).forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    rtPageRot={};
+    rtRenderPreview();
   });
-  async function rtProcessOne(file,bytes,pages){
+  var rtPagesTimer=null;
+  $("#rtPages",body).addEventListener("input",function(){
+    clearTimeout(rtPagesTimer);
+    rtPagesTimer=setTimeout(rtRenderPreview,450);
+  });
+  $("#rtPreview",body).addEventListener("click",function(e){
+    var tile=e.target.closest("[data-rt-page]");if(!tile||!rtPdf)return;
+    var i=parseInt(tile.getAttribute("data-rt-page"),10);
+    rtPageRot[i]=(rtExtraFor(i)+90)%360;
+    rtPaintTile(tile,i,rtPreviewToken);
+  });
+  async function rtProcessOne(file,bytes,pages,usePreview){
     var doc=await PDFLib.PDFDocument.load(bytes);
     var spec=$("#rtPages",body).value.trim();
     var indices=spec?parsePageRanges(spec,pages):doc.getPageIndices();
     var pgs=doc.getPages();
-    for(var i=0;i<indices.length;i++){
-      var page=pgs[indices[i]];
-      var current=page.getRotation().angle||0;
-      page.setRotation(PDFLib.degrees((current+angle)%360));
-      if(i%20===19)await tick();
+    var rotated=0,detail;
+    if(usePreview&&rtPreviewReady){
+      for(var j=0;j<pgs.length;j++){
+        var extra=rtExtraFor(j)%360;
+        if(extra){
+          var pg=pgs[j];
+          pg.setRotation(PDFLib.degrees(((pg.getRotation().angle||0)+extra)%360));
+          rotated++;
+        }
+        if(j%20===19)await tick();
+      }
+      detail=rotated+" page"+(rotated===1?"":"s")+" rotated as shown in preview";
+    }else{
+      for(var i=0;i<indices.length;i++){
+        var page=pgs[indices[i]];
+        var current=page.getRotation().angle||0;
+        page.setRotation(PDFLib.degrees((current+angle)%360));
+        if(i%20===19)await tick();
+      }
+      rotated=indices.length;
+      detail=rotated+" page"+(rotated===1?"":"s")+" rotated "+angle+"°";
     }
     doc.setProducer("ToolJaldi");
     var out=await doc.save();
     return {blob:new Blob([out],{type:"application/pdf"}),
       name:file.name.replace(/\.pdf$/i,"")+"-rotated.pdf",
-      detail:indices.length+" page"+(indices.length===1?"":"s")+" rotated "+angle+"° · "+fmtBytes(out.length)};
+      detail:detail+" · "+fmtBytes(out.length)};
   }
   $("#rtRotate",body).addEventListener("click",async function(){
     hideMsg("rtMsg");$("#rtResult",body).innerHTML="";
@@ -4554,7 +4662,7 @@ BUILDERS.rotatepdf=function(body){
         },"tooljaldi-rotated-pdfs.zip");
       }else{
         setPdfProgress(body,"rtProg",50,"Rotating pages…");
-        var r=await rtProcessOne(state.file,state.bytes,state.pages);
+        var r=await rtProcessOne(state.file,state.bytes,state.pages,true);
         hidePdfProgress(body,"rtProg");
         $("#rtResult",body).innerHTML=pdfResultHTML(r.name,r.detail);
         bindPdfDownload(body,new Uint8Array(await r.blob.arrayBuffer()),r.name);
@@ -22280,7 +22388,7 @@ EXAMPLES["examphoto"]={"hi": ["Ek file chuno, ya bulk ke liye ek saath bahut saa
 EXAMPLES["examsign"]={"hi": ["Ek file chuno, ya bulk ke liye ek saath bahut saari files select karo — signature form size me karo.", "Settings set karo: exam preset chuno. Bulk me yahi settings sab files par ek-ek karke lagengi.", "Bulk button / action dabao. Har file ki progress list me dikhegi, har result ka alag Download milega, aur last me 'Sab ek ZIP me download karo' bhi.", "Example: 5 files ek saath select karo → sab process hokar ek ZIP me mil jayengi. Ek hi file select karne par purana single wala flow hi chalega."], "en": ["Choose one file, or select many files at once for bulk — resize the signature.", "Set the options. In bulk, the same settings apply to every file, one by one.", "Tap the bulk/action button. Each file shows progress in a list, every result gets its own Download, plus a 'Download all as one ZIP' at the end.", "Example: select 5 files together → all processed into one ZIP. Selecting a single file keeps the original single-file flow."]};
 EXAMPLES["thumbprint"]={"hi": ["Ek file chuno, ya bulk ke liye ek saath bahut saari files select karo — thumb impression form size me karo.", "Settings set karo: preset chuno. Bulk me yahi settings sab files par ek-ek karke lagengi.", "Bulk button / action dabao. Har file ki progress list me dikhegi, har result ka alag Download milega, aur last me 'Sab ek ZIP me download karo' bhi.", "Example: 5 files ek saath select karo → sab process hokar ek ZIP me mil jayengi. Ek hi file select karne par purana single wala flow hi chalega."], "en": ["Choose one file, or select many files at once for bulk — resize the thumb impression.", "Set the options. In bulk, the same settings apply to every file, one by one.", "Tap the bulk/action button. Each file shows progress in a list, every result gets its own Download, plus a 'Download all as one ZIP' at the end.", "Example: select 5 files together → all processed into one ZIP. Selecting a single file keeps the original single-file flow."]};
 EXAMPLES["splitpdf"]={"hi": ["Ek file chuno, ya bulk ke liye ek saath bahut saari files select karo — PDF ke pages nikalo.", "Settings set karo: page range likho, jaise 1-3. Bulk me yahi settings sab files par ek-ek karke lagengi.", "Bulk button / action dabao. Har file ki progress list me dikhegi, har result ka alag Download milega, aur last me 'Sab ek ZIP me download karo' bhi.", "Example: 5 files ek saath select karo → sab process hokar ek ZIP me mil jayengi. Ek hi file select karne par purana single wala flow hi chalega."], "en": ["Choose one file, or select many files at once for bulk — extract pages.", "Set the options. In bulk, the same settings apply to every file, one by one.", "Tap the bulk/action button. Each file shows progress in a list, every result gets its own Download, plus a 'Download all as one ZIP' at the end.", "Example: select 5 files together → all processed into one ZIP. Selecting a single file keeps the original single-file flow."]};
-EXAMPLES["rotatepdf"]={"hi": ["Ek file chuno, ya bulk ke liye ek saath bahut saari files select karo — PDF rotate karo.", "Settings set karo: angle chuno. Bulk me yahi settings sab files par ek-ek karke lagengi.", "Bulk button / action dabao. Har file ki progress list me dikhegi, har result ka alag Download milega, aur last me 'Sab ek ZIP me download karo' bhi.", "Example: 5 files ek saath select karo → sab process hokar ek ZIP me mil jayengi. Ek hi file select karne par purana single wala flow hi chalega."], "en": ["Choose one file, or select many files at once for bulk — rotate the PDF.", "Set the options. In bulk, the same settings apply to every file, one by one.", "Tap the bulk/action button. Each file shows progress in a list, every result gets its own Download, plus a 'Download all as one ZIP' at the end.", "Example: select 5 files together → all processed into one ZIP. Selecting a single file keeps the original single-file flow."]};
+EXAMPLES["rotatepdf"]={"hi": ["Ek file chuno, ya bulk ke liye ek saath bahut saari files select karo — PDF rotate karo.", "Settings set karo: angle chuno — neeche page preview me dikhega pages kaise ghumenge. Kisi ek page ko alag ghumana hai to preview me us page par tap karo. Bulk me yahi settings sab files par ek-ek karke lagengi.", "Bulk button / action dabao. Har file ki progress list me dikhegi, har result ka alag Download milega, aur last me 'Sab ek ZIP me download karo' bhi.", "Example: 5 files ek saath select karo → sab process hokar ek ZIP me mil jayengi. Ek hi file select karne par purana single wala flow hi chalega."], "en": ["Choose one file, or select many files at once for bulk — rotate the PDF.", "Set the options — the page preview below shows how pages will turn. Tap a page in the preview to rotate only that page. In bulk, the same settings apply to every file, one by one.", "Tap the bulk/action button. Each file shows progress in a list, every result gets its own Download, plus a 'Download all as one ZIP' at the end.", "Example: select 5 files together → all processed into one ZIP. Selecting a single file keeps the original single-file flow."]};
 EXAMPLES["stamppdf"]={"hi": ["Ek file chuno, ya bulk ke liye ek saath bahut saari files select karo — page number / watermark lagao.", "Settings set karo: position ya watermark set karo. Bulk me yahi settings sab files par ek-ek karke lagengi.", "Bulk button / action dabao. Har file ki progress list me dikhegi, har result ka alag Download milega, aur last me 'Sab ek ZIP me download karo' bhi.", "Example: 5 files ek saath select karo → sab process hokar ek ZIP me mil jayengi. Ek hi file select karne par purana single wala flow hi chalega."], "en": ["Choose one file, or select many files at once for bulk — add page numbers / watermark.", "Set the options. In bulk, the same settings apply to every file, one by one.", "Tap the bulk/action button. Each file shows progress in a list, every result gets its own Download, plus a 'Download all as one ZIP' at the end.", "Example: select 5 files together → all processed into one ZIP. Selecting a single file keeps the original single-file flow."]};
 EXAMPLES["compresspdf"]={"hi": ["Ek file chuno, ya bulk ke liye ek saath bahut saari files select karo — PDF compress karo.", "Settings set karo: level ya target KB chuno. Bulk me yahi settings sab files par ek-ek karke lagengi.", "Bulk button / action dabao. Har file ki progress list me dikhegi, har result ka alag Download milega, aur last me 'Sab ek ZIP me download karo' bhi.", "Example: 5 files ek saath select karo → sab process hokar ek ZIP me mil jayengi. Ek hi file select karne par purana single wala flow hi chalega."], "en": ["Choose one file, or select many files at once for bulk — compress the PDF.", "Set the options. In bulk, the same settings apply to every file, one by one.", "Tap the bulk/action button. Each file shows progress in a list, every result gets its own Download, plus a 'Download all as one ZIP' at the end.", "Example: select 5 files together → all processed into one ZIP. Selecting a single file keeps the original single-file flow."]};
 EXAMPLES["pdfjpg"]={"hi": ["Ek file chuno, ya bulk ke liye ek saath bahut saari files select karo — PDF pages ko images banao.", "Settings set karo: format aur quality chuno. Bulk me yahi settings sab files par ek-ek karke lagengi.", "Bulk button / action dabao. Har file ki progress list me dikhegi, har result ka alag Download milega, aur last me 'Sab ek ZIP me download karo' bhi.", "Example: 5 files ek saath select karo → sab process hokar ek ZIP me mil jayengi. Ek hi file select karne par purana single wala flow hi chalega."], "en": ["Choose one file, or select many files at once for bulk — convert pages to images.", "Set the options. In bulk, the same settings apply to every file, one by one.", "Tap the bulk/action button. Each file shows progress in a list, every result gets its own Download, plus a 'Download all as one ZIP' at the end.", "Example: select 5 files together → all processed into one ZIP. Selecting a single file keeps the original single-file flow."]};
