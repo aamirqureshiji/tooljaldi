@@ -1,6 +1,50 @@
 {
-  "generatedAt": "2026-12-27T19:45:57.532Z",
+  "generatedAt": "2026-12-28T11:27:36.277Z",
   "jobs": [
+    {
+      "title": "Sales Executive",
+      "company": "Black Grey",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/6706197406263852574",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "title": "Staff Data Scientist",
+      "company": "GCS Recruitment",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-8111215189968259367",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "title": "Data Researcher",
+      "company": "Business Umbrella",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/5201093200198189048",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "title": "Admin Officer",
+      "company": "dnata",
+      "location": "Dubai",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-7222418825584799633",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-28T00:00:00.000Z"
+    },
     {
       "title": "Data Architect",
       "company": "Blackstone Eit",
@@ -11,28 +55,6 @@
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-27T17:12:49.357Z"
-    },
-    {
-      "title": "Customer Success Manager",
-      "company": "Accentureon Consulting LLC",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-5900822469656053711",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-27T08:36:28.603Z"
-    },
-    {
-      "title": "Accountant",
-      "company": "Tiber Lake LLC",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/4853116267822737878",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-27T00:00:00.000Z"
     },
     {
       "title": "Sales Executive",
@@ -68,28 +90,6 @@
       "updated": "2026-12-27T00:00:00.000Z"
     },
     {
-      "title": "Operations Analyst (PS) [Project Admin/Coordinator]",
-      "company": "Infor",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/6116972409880448308",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-27T00:00:00.000Z"
-    },
-    {
-      "title": "International Facilities Operations Manager",
-      "company": "Reliance Consultancy LLC",
-      "location": "Dubai",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/1883643243523812807",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-26T04:22:55.583Z"
-    },
-    {
       "title": "Sales Executive",
       "company": "Pglube",
       "location": "United Arab Emirates",
@@ -107,17 +107,6 @@
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/465878802059053428",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-26T00:00:00.000Z"
-    },
-    {
-      "title": "Sales Executive",
-      "company": "Middle East Optical",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-774593558909963567",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-26T00:00:00.000Z"
@@ -222,12 +211,12 @@
       "updated": "2026-12-25T00:00:00.000Z"
     },
     {
-      "title": "Sales Executive",
-      "company": "Alrasikhoon",
+      "title": "PPC & Materials Lead",
+      "company": "Vertiv",
       "location": "United Arab Emirates",
       "salary": "",
       "type": "",
-      "link": "https://ae.jooble.org/jdp/-6259964884872594040",
+      "link": "https://ae.jooble.org/jdp/7966659541833931317",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-25T00:00:00.000Z"
@@ -239,17 +228,6 @@
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/632349757426187658",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-25T00:00:00.000Z"
-    },
-    {
-      "title": "UAE Operations & Compliance Admin Lead",
-      "company": "Premier Group",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-7546586512055357481",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-25T00:00:00.000Z"
@@ -299,23 +277,12 @@
       "updated": "2026-12-24T00:00:00.000Z"
     },
     {
-      "title": "Sales Executive",
-      "company": "Frappe",
+      "title": "Sales Advisor",
+      "company": "Al Tayer Group",
       "location": "United Arab Emirates",
       "salary": "",
       "type": "",
-      "link": "https://ae.jooble.org/jdp/-1185695541735273829",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-24T00:00:00.000Z"
-    },
-    {
-      "title": "Data Governance Manager",
-      "company": "Al Ghurair",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-2288872367548456989",
+      "link": "https://ae.jooble.org/jdp/3151003951357231749",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-24T00:00:00.000Z"
@@ -338,6 +305,17 @@
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/3004819021480562032",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-24T00:00:00.000Z"
+    },
+    {
+      "title": "Admin/Accountant",
+      "company": "FBI Flensburg Investments",
+      "location": "Dubai",
+      "salary": "AED4500 - 6500 per month",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-115347459037183491",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-24T00:00:00.000Z"
@@ -431,28 +409,6 @@
       "updated": "2026-12-23T00:00:00.000Z"
     },
     {
-      "title": "Sales Executive",
-      "company": "Black Grey",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/6706197406263852574",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-23T00:00:00.000Z"
-    },
-    {
-      "title": "Staff Data Scientist",
-      "company": "GCS Recruitment",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-8111215189968259367",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-23T00:00:00.000Z"
-    },
-    {
       "title": "Driver - Light Vehicle",
       "company": "Apparel",
       "location": "United Arab Emirates",
@@ -506,6 +462,17 @@
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "title": "Executive - Talent & Performance",
+      "company": "Apparel",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-4849618539614790346",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-22T16:19:15.437Z"
     },
     {
       "title": "Customer Support Specialist",
@@ -596,6 +563,17 @@
       "updated": "2026-12-22T00:00:00.000Z"
     },
     {
+      "title": "Senior Executive - Ecommerce",
+      "company": "Apparel",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-968572173484836288",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-22T00:00:00.000Z"
+    },
+    {
       "title": "Vice President-General Contract-Procurement-Data Center",
       "company": "DAMAC",
       "location": "United Arab Emirates",
@@ -645,7 +623,7 @@
       "location": "Dubai",
       "salary": "",
       "type": "",
-      "link": "https://ae.jooble.org/jdp/3030620863661853221",
+      "link": "https://ae.jooble.org/jdp/-7339492721819893061",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-22T00:00:00.000Z"
@@ -706,6 +684,17 @@
       "updated": "2026-12-21T04:38:30.499Z"
     },
     {
+      "title": "Executive Driver",
+      "company": "ADIB Candidate Experience site",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-8822664170942364446",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-21T00:00:00.000Z"
+    },
+    {
       "title": "Home Finance Advisor (Outsource) HV",
       "company": "ADIB Candidate Experience site",
       "location": "United Arab Emirates",
@@ -728,12 +717,12 @@
       "updated": "2026-12-21T00:00:00.000Z"
     },
     {
-      "title": "Executive Driver",
-      "company": "ADIB Candidate Experience site",
+      "title": "Human Resources Executive",
+      "company": "IHG",
       "location": "United Arab Emirates",
       "salary": "",
       "type": "",
-      "link": "https://ae.jooble.org/jdp/-8822664170942364446",
+      "link": "https://ae.jooble.org/jdp/-3558992875493322130",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-21T00:00:00.000Z"
@@ -767,17 +756,6 @@
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/-4659155540345592450",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-21T00:00:00.000Z"
-    },
-    {
-      "title": "Human Resources Executive",
-      "company": "IHG",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-3558992875493322130",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-21T00:00:00.000Z"
@@ -833,6 +811,17 @@
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/-3106217445585868790",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "title": "IT & Facilities Manager Analyst Duba",
+      "company": "Mizuho",
+      "location": "Dubai",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/4283399912208384964",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-20T00:00:00.000Z"
@@ -1058,6 +1047,17 @@
       "updated": "2026-12-17T00:00:00.000Z"
     },
     {
+      "title": "Office Coordinator",
+      "company": "Edwards Lifesciences Sarl [Switzerland]",
+      "location": "Dubai",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/678347347377239622",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-17T00:00:00.000Z"
+    },
+    {
       "title": "Site Engineer - Facility Management - Dubai",
       "company": "Sisco Jobs",
       "location": "Dubai",
@@ -1075,17 +1075,6 @@
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/4842117574101459964",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-17T00:00:00.000Z"
-    },
-    {
-      "title": "Office Coordinator",
-      "company": "Edwards Lifesciences Sarl [Switzerland]",
-      "location": "Dubai",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/678347347377239622",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-17T00:00:00.000Z"
@@ -1289,12 +1278,34 @@
       "updated": "2026-12-14T00:00:00.000Z"
     },
     {
+      "title": "Manager - Operations & Support Services/Al Ain British Academy (Immediate Start)",
+      "company": "Aldar Education",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/8693558978947309520",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-14T00:00:00.000Z"
+    },
+    {
       "title": "Secondary Principal - August 2027",
       "company": "Al Ain English Speaking School (AAESS)",
       "location": "Al Ain",
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/2324977743711856400",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "title": "Recruitment Internship for Fresh Graduate / Work Experience Trainee - Remote Job \"URGENT HIRING\"",
+      "company": "Reap HR Consultancy",
+      "location": "Al Ain",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/5993100454580093972",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-14T00:00:00.000Z"
@@ -1378,14 +1389,14 @@
     },
     {
       "title": "Facility Coordinator",
-      "company": "KitchenPark",
+      "company": "ATOMS Careers page",
       "location": "Dubai",
       "salary": "",
       "type": "",
-      "link": "https://ae.jooble.org/jdp/-2778775669907521105",
+      "link": "https://ae.jooble.org/jdp/4045091232196821281",
       "source": "Jooble",
       "country": "uae",
-      "updated": "2026-12-11T09:35:30.887Z"
+      "updated": "2026-12-11T09:33:00.678Z"
     },
     {
       "title": "Sr. Customer Success Manager",
@@ -1636,17 +1647,6 @@
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/6457860799992726802",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-08T00:00:00.000Z"
-    },
-    {
-      "title": "Asset Finance Specialist",
-      "company": "ADIB Candidate Experience site",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/78712636965061360",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-08T00:00:00.000Z"
