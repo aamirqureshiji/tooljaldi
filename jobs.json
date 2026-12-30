@@ -1,6 +1,39 @@
 {
-  "generatedAt": "2026-12-30T10:43:18.041Z",
+  "generatedAt": "2026-12-30T23:49:17.416Z",
   "jobs": [
+    {
+      "title": "HR Data Analyst",
+      "company": "ADIB Candidate Experience site",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-3601648880514236875",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-30T14:02:47.413Z"
+    },
+    {
+      "title": "Finance Intern / Trainee",
+      "company": "HILTON",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/2390938180752349437",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-30T13:43:05.891Z"
+    },
+    {
+      "title": "Manager Finance-Data Center",
+      "company": "DAMAC",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/9066084343484427176",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-30T13:43:05.797Z"
+    },
     {
       "title": "Senior Data Modeler",
       "company": "RemoFirst",
@@ -35,12 +68,34 @@
       "updated": "2026-12-30T02:50:04.498Z"
     },
     {
+      "title": "Coordinator-Facilities Management Soft Services",
+      "company": "",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-1229532219159528523",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
       "title": "Engineering Manager - Data API",
       "company": "Supabase",
       "location": "United Arab Emirates",
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/-7798894909230297224",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "title": "Event Admin",
+      "company": "Marriott International",
+      "location": "Dubai",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-156619941009594725",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-30T00:00:00.000Z"
@@ -255,6 +310,17 @@
       "updated": "2026-12-26T00:00:00.000Z"
     },
     {
+      "title": "Technical Architect",
+      "company": "ADIB Candidate Experience site",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-3392713131723422957",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-25T13:53:59.426Z"
+    },
+    {
       "title": "Deskside Support Specialist",
       "company": "ENBD Recruitment Team",
       "location": "United Arab Emirates",
@@ -264,17 +330,6 @@
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-25T13:51:52.132Z"
-    },
-    {
-      "title": "Finance Intern / Trainee",
-      "company": "Hilton",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/1960164808835912621",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-25T13:46:18.467Z"
     },
     {
       "title": "Sales Executive",
@@ -387,23 +442,23 @@
       "updated": "2026-12-24T00:00:00.000Z"
     },
     {
-      "title": "Inspector - Sewer",
-      "company": "AECOM",
-      "location": "Al Ain",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/753657572491808906",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-24T00:00:00.000Z"
-    },
-    {
       "title": "Commercial Manager",
       "company": "AECOM",
       "location": "Al Ain",
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/2015086729701768976",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-24T00:00:00.000Z"
+    },
+    {
+      "title": "Inspector - Sewer",
+      "company": "AECOM",
+      "location": "Al Ain",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/753657572491808906",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-24T00:00:00.000Z"
@@ -530,50 +585,6 @@
       "updated": "2026-12-23T00:00:00.000Z"
     },
     {
-      "title": "Facilities Manager - French Nationals - Dubai",
-      "company": "N.A.S.H",
-      "location": "Dubai",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/7287267508390022324",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-22T17:43:20.839Z"
-    },
-    {
-      "title": "Account Manager",
-      "company": "Urban Ridge Supplies",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/3911810725513036289",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-22T17:39:41.131Z"
-    },
-    {
-      "title": "Business Setup & PRO Lead",
-      "company": "OSOME",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-8521600846537256217",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-22T17:30:28.264Z"
-    },
-    {
-      "title": "Technical Supervisor - Facility Management",
-      "company": "Chalhoub Group",
-      "location": "Dubai",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-1566632972212909528",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-22T17:24:23.914Z"
-    },
-    {
       "title": "Customer Relations Officer.RBU- Dubai Internet City.41.Retail Banking Group",
       "company": "Mashreq",
       "location": "United Arab Emirates",
@@ -646,17 +657,6 @@
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/8753045058719768600",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-22T00:00:00.000Z"
-    },
-    {
-      "title": "Manager Finance-Data Center",
-      "company": "DAMAC",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/2974769978186301254",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-22T00:00:00.000Z"
@@ -739,6 +739,17 @@
       "updated": "2026-12-22T00:00:00.000Z"
     },
     {
+      "title": "Manager - Facilities (Viva) job in Dubai at Viva",
+      "company": "Viva",
+      "location": "Dubai",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/408318862322824812",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-22T00:00:00.000Z"
+    },
+    {
       "title": "UAEN Only - VP, Operational Emissions",
       "company": "Mashreq",
       "location": "United Arab Emirates",
@@ -759,6 +770,17 @@
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-21T13:50:03.378Z"
+    },
+    {
+      "title": "Driver",
+      "company": "Galadari Brothers",
+      "location": "United Arab Emirates",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/-3860541628860201719",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-21T13:42:20.053Z"
     },
     {
       "title": "Migris Driver / Hiab Operator - UAE (through Crescent Careers)",
@@ -899,6 +921,17 @@
       "salary": "AED5500 - 8000 per month",
       "type": "",
       "link": "https://ae.jooble.org/jdp/-1180179327863722020",
+      "source": "Jooble",
+      "country": "uae",
+      "updated": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "title": "Facilities Supervisor - Kitchen and Laundry Equipment",
+      "company": "Atlantis",
+      "location": "Dubai",
+      "salary": "",
+      "type": "",
+      "link": "https://ae.jooble.org/jdp/7696379046216300473",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-20T00:00:00.000Z"
@@ -1168,17 +1201,6 @@
       "updated": "2026-12-16T00:00:00.000Z"
     },
     {
-      "title": "The Platform Studios | Facilities Supervisor (Emiratisation)",
-      "company": "Arada",
-      "location": "Dubai",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/3181585608022690294",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-15T19:22:04.847Z"
-    },
-    {
       "title": "Receptionist",
       "company": "Al Tayer Group",
       "location": "United Arab Emirates",
@@ -1306,17 +1328,6 @@
       "salary": "",
       "type": "",
       "link": "https://ae.jooble.org/jdp/6216335477522365473",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-14T00:00:00.000Z"
-    },
-    {
-      "title": "Driver",
-      "company": "Galadari Brothers",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-3103288745626192731",
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-14T00:00:00.000Z"
@@ -1529,17 +1540,6 @@
       "source": "Jooble",
       "country": "uae",
       "updated": "2026-12-10T13:44:52.367Z"
-    },
-    {
-      "title": "Coordinator-Facilities Management Soft Services",
-      "company": "",
-      "location": "United Arab Emirates",
-      "salary": "",
-      "type": "",
-      "link": "https://ae.jooble.org/jdp/-2593851092487216030",
-      "source": "Jooble",
-      "country": "uae",
-      "updated": "2026-12-10T00:00:00.000Z"
     },
     {
       "title": "Sales Executive - Proactive Corporate",
